@@ -83,7 +83,7 @@ function contar(el, ms = 700) {
     cuadro = requestAnimationFrame(sigue);
   };
   // el scroll elige pescado y luego carne; también se puede tocar cualquiera de los tres
-  svg.paso = s => { const n = s < 1.63 ? -1 : s < 2.08 ? 1 : 0; if (n !== tramo) { tramo = n; elegir(n); } };
+  svg.paso = s => { const n = s < 2.63 ? -1 : s < 3.08 ? 1 : 0; if (n !== tramo) { tramo = n; elegir(n); } };
   filas.forEach((f, i) => f.addEventListener('click', () => elegir(i)));
   pinta(NADA);
 })();
@@ -94,7 +94,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const rig = pista.querySelector('.rig'), tel = pista.querySelector('.tel'), barraRiel = pista.querySelector('.riel');
   const lado = pista.classList.contains('espejo') ? -1 : 1;
   const FIN = +pista.dataset.fin;
-  const pantallas = $('.pant img'), riel = $('.riel i'), pant = pista.querySelector('.pant');
+  const pantallas = $('.pant>img'), riel = $('.riel i'), pant = pista.querySelector('.pant');
   const tramo = el => el.dataset.v.split(',').map(Number);
   const escenas = $('.escena').map(el => { const [a, b] = tramo(el); return { el, a, b }; });
   const piezas = $('.pz').map(el => {
@@ -122,6 +122,9 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const nombre = pista.querySelector('.nombre'), marcas = $('.marcas').map(el => ({ el, v: tramo(el) })), toques = $('.toque').map(el => ({ el, t: +el.dataset.t }));
   let entra = 1, sale = 0, px = 0, py = 0;
   const vivo = pista.querySelector('.vivo'), base = vivo && pantallas.findIndex(im => im.compareDocumentPosition(vivo) & 4 && im.nextElementSibling === vivo);
+  // rollo: una captura larga que baja dentro del teléfono con el scroll
+  const rollos = $('.rollo').map(el => { const [a, b] = tramo(el); return { el, a, b, n: pantallas.indexOf(el.previousElementSibling) }; });
+  const top5 = $('.top5 li');
   let crudo = 0, sc = 0; const plato = pista.querySelector('.p-detec');
   let meta = 0, s = null, act = -1, corriendo = false, alto = 1, ancho = 1;
 
@@ -170,6 +173,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       });
     }
     vivo?.paso?.(s);
+    rollos.forEach(({ el, a, b, n: i }) => { el.className = 'rollo' + (i < n ? ' antes' : i > n ? ' luego' : ''); el.style.setProperty('--y', lim((sc - a) / (b - a)).toFixed(4)); });
+    top5.forEach((el, i) => el.classList.toggle('on', i === Math.min(4, Math.max(0, Math.floor(s / .3)))));
     const vis = (a, b) => Math.min(a < 0 ? 1 : suave(a, a + .1, s), 1 - suave(b - .08, b, s));
     const ver = (el, v) => { el.style.visibility = v < .01 ? 'hidden' : 'visible'; el.style.opacity = v; };
     piezas.forEach(p => {
@@ -209,7 +214,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     barraRiel.style.opacity = suave(-.1, .04, s);
   }
   // las pantallas se precargan apenas termina de cargar la página
-  addEventListener('load', () => pantallas.forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }));
+  addEventListener('load', () => [...pantallas, ...$('.rollo img')].forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }));
   addEventListener('scroll', leer, { passive: true });
   addEventListener('resize', medir);
   if (matchMedia('(hover:hover) and (min-width:961px)').matches) pista.addEventListener('pointermove', e => {
