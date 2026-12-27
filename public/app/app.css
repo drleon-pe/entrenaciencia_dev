@@ -438,7 +438,7 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .demo .pz:has(>.rec){width:calc(var(--col)*1.22)} .demo .pz.p-detec{width:calc(var(--col)*1.04)} .demo .pz.p-dia{width:calc(var(--col)*.98)}
   .demo .p-disco{width:calc(var(--col)*.66)} .demo .p-disco2{width:calc(var(--col)*.34)} .p-disco .disco{font-size:calc(var(--col)*.06)} .p-disco2 .disco{font-size:calc(var(--col)*.034)}
   .demo .p-sup{width:calc(var(--col)*.5);margin-inline:calc(var(--col)*.14)} .demo .p-lupa{width:calc(var(--col)*.9)}
-  .demo .p-ondas{display:flex;height:calc(var(--col)*.5)} .demo .p-gota{display:flex} .p-gota p{display:block;font-size:13px} .p-gota svg{width:34%}
+  .demo .p-ondas{display:flex;height:calc(var(--col)*.5)} .demo .p-gota{display:flex} .p-gota p{display:block;font-size:13px} .p-gota svg{width:34%} .p-gota b{font-size:1.32em}
   .demo .p-conecta{display:grid} .p-conecta b{font-size:14px} .demo .p-menu b{font-size:17px} .demo .p-menu li{font-size:clamp(10.5px,calc(var(--col)*.07),17px)}
   .caja{display:block;width:var(--col);left:calc(100% + 16px);font-size:clamp(12.5px,3.35vw,19px);line-height:1.4} .caja b{font-size:1.04em;line-height:1.3;letter-spacing:-.03em} .caja em{margin-top:4px}
   .espejo .caja{left:auto;right:calc(100% + 16px)} .caja::before{right:calc(100% + 3px);width:11px} .espejo .caja::before{left:calc(100% + 3px)}
