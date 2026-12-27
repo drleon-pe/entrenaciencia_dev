@@ -8,7 +8,7 @@ const OFERTA = {
   precio: 'US$ 14.99',
   duracion: '3 meses',
   fecha: 'primera semana de febrero de 2027',
-  garantia: '',       // ej. 'Te devolvemos el 100% si…'
+  garantia: 'Úsala 14 días. Si no es para ti, te devolvemos el 100%.', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
   checkout: ''        // enlace de pago de Hotmart
 };
 
@@ -16,6 +16,9 @@ document.querySelectorAll('[data-ph]').forEach(el => {
   const v = OFERTA[el.dataset.ph];
   if (v) { el.textContent = v; el.classList.remove('ph'); }
 });
+
+// celular acostado: teléfono al lado del texto, como en escritorio
+const ACOSTADO = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)');
 
 /* ---------- números que corren hasta su valor ---------- */
 function contar(el, ms = 700) {
@@ -279,7 +282,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     pide = false;
     const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     // punto de lectura: el centro en escritorio; debajo del reloj en celular
-    const movil = innerWidth < 961, y = movil ? reloj.getBoundingClientRect().bottom + innerHeight * .07 : innerHeight / 2;
+    const movil = innerWidth < 961 && !ACOSTADO.matches, y = movil ? reloj.getBoundingClientRect().bottom + innerHeight * .07 : innerHeight / 2;
     const P = li.map(l => { const b = l.getBoundingClientRect(); return movil ? b.top + 36 : b.top + b.height / 2; });
     let i = 0; while (i < ULT && P[i + 1] <= y) i++;
     let f = i < ULT ? Math.min(1, Math.max(0, (y - P[i]) / (P[i + 1] - P[i]))) : 0;

@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Unbounded:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&text=Saludyfitnes%20&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&text=Saludyfitnes%20&display=block" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp">
-<link rel="stylesheet" href="/app/app.css?v=115">
+<link rel="stylesheet" href="/app/app.css?v=123">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('demo')</script>
 </head>
 <body>
@@ -212,7 +212,7 @@
       <div class="caja" data-v="0.05,0.55" data-r="4,34.6,92,17.6"><div><b>Nada de sumar de memoria</b><em>Cada comida que registras lo actualiza</em></div></div>
       <div class="caja" data-v="0.66,1.02" data-r="5,31,80,15"><div><b>Hablas como siempre</b><em>Sin buscar cada alimento en una lista</em></div></div>
       <div class="caja" data-v="1.1,1.47" data-r="8,13,85,4.4"><div><b>¿Viene en paquete?</b><em>También lee el código o la etiqueta</em></div></div>
-      <div class="caja" data-v="2.1,2.52" data-sin-marco data-r="6.5,32.3,42.5,13.8"><div><b>Freír suma calorías</b><em>El mismo pavo cambia según cómo se cocina</em></div></div>
+      <div class="caja" data-v="2.1,2.52" data-sin-marco data-r="6.5,32.3,42.5,13.8"><div><b>Freír suma calorías</b><em>El pavo cambia según cómo se cocina</em></div></div>
       <div class="caja" data-v="2.6,3.07" data-r="19,28.2,37.5,8.2"><div><b>Se suma solo a tu día</b><em>Y tu widget también se actualiza</em></div></div>
       <div class="caja" data-v="2.63,3.07" data-r="5,60.2,90,9.2"><div><b>¿Comiste la mitad?</b><em>Cambias la porción y se recalcula</em></div></div>
       <div class="caja" data-v="3.15,3.72" data-r="8,35.6,84,9.6"><div><b>Parte de tu peso real</b><em>No de una fórmula que nunca cambia</em></div></div>
@@ -277,7 +277,7 @@
       <div class="caja" data-v="0.68,1.16" data-r="51,80,44.8,6.2"><div><b>¿Justo ahora no puedes?</b><em>Te lo recuerda en media hora</em></div></div>
       <div class="caja" data-v="1.32,1.87" data-r="5.5,40.2,89,14.6"><div><b>Un día perdido no arruina el mes</b><em>Lo marcas mañana y sigues</em></div></div>
       <div class="caja" data-v="2,2.46" data-r="3,43,94,15.5"><div><b>Aparte y con receta</b><em>La app no receta ni cambia tu dosis</em></div></div>
-      <div class="caja" data-v="2.6,3.17" data-sin-marco data-r="7,38,86,22"><div><b>Llévalo a tu consulta</b><em>Tu médico ve la fecha y el sitio de cada dosis</em></div></div>
+      <div class="caja" data-v="2.6,3.17" data-sin-marco data-r="7,38,86,22"><div><b>Llévalo a tu consulta</b><em>Tu médico ve cada fecha y sitio</em></div></div>
       <div class="caja" data-v="2.6,3.17" data-sin-marco data-r="53.4,83.7,39.5,5.7"><div><b>Hoy toca el muslo derecho</b><em>No lo usas desde el 28 de octubre</em></div></div>
     </div></div>
   </div>
@@ -525,6 +525,7 @@
     <p class="compara">Solo si reservas antes de que salga la app. Después costará US$ 15 al mes o US$ 80 al año.</p>
     <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
     <p class="mini">Un solo pago. No se renueva solo.</p>
+    <p class="garantia" hidden><span data-ph="garantia"></span></p>
     <p class="mini" id="aviso" role="status"></p>
   </div>
   <div class="of-tel" aria-hidden="true">
@@ -540,7 +541,6 @@
     <div class="hoy"><h3>Hoy reservas</h3><p>Te llega la confirmación a tu correo.</p></div>
     <div class="sale"><h3>En febrero empiezan tus 3 meses</h3><p>La app sale la <span data-ph="fecha">primera semana de febrero de 2027</span> y te avisamos. El tiempo corre desde ese día, no desde que pagas.</p></div>
   </div>
-  <p class="garantia" hidden><span data-ph="garantia"></span></p>
 </section>
 
 <!-- ============ PREGUNTAS ============ -->
@@ -551,7 +551,7 @@
     <details><summary>¿Funciona en iPhone y Android?</summary><p><span class="ph">Teléfonos disponibles al lanzar: por definir</span></p></details>
     <details><summary>¿Qué pasa después de pagar?</summary><p>Hotmart te envía el comprobante y nosotros te confirmamos tu reserva por correo. Cuando salga la app, te escribimos a esa misma dirección con tu acceso.</p></details>
     <details><summary>¿Qué pasa cuando terminan mis 3 meses?</summary><p>No se te cobra nada de forma automática. Si quieres seguir, eliges entre US$ 15 al mes o US$ 80 al año.</p></details>
-    <details><summary>¿Qué pasa si me arrepiento?</summary><p><span class="ph" data-ph="garantia">Condiciones de reembolso por definir</span></p></details>
+    <details><summary>¿Qué pasa si me arrepiento?</summary><p>Tienes <strong>14 días desde que empiezas a usar la app</strong>, no desde que pagas. Si no es para ti, nos escribes a <a href="mailto:contacto@entrenaciencia.com">contacto@entrenaciencia.com</a> y te devolvemos el 100%.</p></details>
     <details><summary>¿La foto acierta siempre?</summary><p>No. Es un cálculo aproximado, porque una foto no muestra el aceite ni lo que hay debajo. Por eso ves cada ingrediente por separado y puedes corregirlo.</p></details>
     <details><summary>¿Reemplaza a mi médico o nutricionista?</summary><p>No. La app no diagnostica ni trata enfermedades. Si tienes una condición médica, estás embarazada o has tenido un trastorno de la conducta alimentaria, consulta primero con tu profesional de salud.</p></details>
   </div>
@@ -566,6 +566,6 @@
 </footer>
 
 <div class="barra" id="barra"><span><b>Preventa: 3 meses</b><em class="ph" data-ph="precio">Precio por definir</em></span><a class="btn btn-s" href="#reserva">Reservar</a></div>
-<script src="/app/app.js?v=115" defer></script>
+<script src="/app/app.js?v=123" defer></script>
 </body>
 </html>
