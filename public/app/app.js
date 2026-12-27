@@ -41,18 +41,22 @@ function contar(el, ms = 700) {
   requestAnimationFrame(paso);
 }
 
+/* en el iPhone la ventana crece al encogerse la barra de Safari; la escena mide lo mismo siempre */
+const recorrido = p => p.offsetHeight - p.querySelector('.escenario').offsetHeight;
+const lugar = (p, x) => p.offsetTop + (x + +p.dataset.intro) / (+p.dataset.fin + +p.dataset.intro) * recorrido(p);
+
 /* lleva al primer paso ya abierto de una sección, no al tramo en que cruza su nombre */
 function llegar(id) {
   const p = document.getElementById(id);
   if (!document.documentElement.classList.contains('demo') || !p.dataset.fin) { p.scrollIntoView(); return true; }
-  scrollTo(0, p.offsetTop + (p.dataset.paradas.split(',').map(Number).find(x => x > 0) + +p.dataset.intro) / (+p.dataset.fin + +p.dataset.intro) * (p.offsetHeight - innerHeight));
+  scrollTo(0, lugar(p, p.dataset.paradas.split(',').map(Number).find(x => x > 0)));
   return true;
 }
 
 /* ---------- portada: la barra de la app trae cada teléfono al frente ---------- */
 (() => {
   const caja = document.querySelector('.abanico'), tels = [...caja.children], tabs = [...document.querySelectorAll('.tabs button')], rasgos = [...document.querySelectorAll('.flexi')], N = tels.length;
-  let act = 0, pasos = 0, reloj, x0 = null;
+  let act = 0, espera = 0, x0 = null; const barraTabs = document.querySelector('.tabs');
   const ir = n => {
     act = (n + N) % N;
     tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); });
@@ -61,18 +65,19 @@ function llegar(id) {
   };
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
   const DESTINO = ['entrenamiento', 'nutricion', 'suplementos', 'progreso', 'coach'];
-  const elegir = n => { clearInterval(reloj); ir(n); };
+  const elegir = n => { espera = Date.now() + 7000; barraTabs.classList.add('quieta'); ir(n); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
-  document.querySelector('.baja').addEventListener('click', e => { if (llegar('entrenamiento')) e.preventDefault(); });
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
   tels.forEach((t, i) => t.addEventListener('click', () => tocar(i)));
   caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   caja.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
-  // da dos vueltas para presentar las cinco partes y descansa en la primera; se detiene mientras el mouse está encima
-  if (document.documentElement.classList.contains('demo')) reloj = setInterval(() => {
-    if (document.hidden || scrollY > innerHeight * .6 || document.querySelector('.rasgos:hover,.tabs:hover')) return;
-    ir(act + 1); if (++pasos === N * 2) clearInterval(reloj);
-  }, 3600);
+  // cada 2 segundos pasa a la siguiente parte; si eliges una, espera antes de seguir
+  setInterval(() => {
+    const quieto = Date.now() < espera || !!document.querySelector('.tabs:hover');
+    barraTabs.classList.toggle('quieta', quieto);
+    if (quieto || document.hidden || scrollY > innerHeight * .6) return;
+    ir(act + 1);
+  }, 2000);
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
@@ -157,6 +162,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     lista.forEach(ubicar);
   };
   let antes = 0, listo = true, espera; // las cajas esperan a que la pantalla termine de entrar
+  const escenario = pista.querySelector('.escenario'), textos = pista.querySelector('.textos'); let zPortada = 1, bajaPortada = 0;
   let INTRO = .35, pie = false; // tramo inicial en que cruza el nombre; de pie dura más porque es una portada completa
   const nombre = pista.querySelector('.nombre'), marcas = $('.marcas').map(el => ({ el, v: tramo(el) })), toques = $('.toque').map(el => ({ el, t: +el.dataset.t }));
   let entra = 1, sale = 0, px = 0, py = 0;
@@ -174,7 +180,12 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   };
   const medir = () => {
     pie = DEPIE(); INTRO = pie ? .8 : .35; pista.dataset.intro = INTRO; paradas = pie ? todas.filter(p => p > 0) : todas;
-    alto = pista.offsetHeight - innerHeight; ancho = rig.offsetWidth; acomodar(); leer();
+    alto = recorrido(pista); ancho = rig.offsetWidth; acomodar();
+    if (pie && nombre) { // portada: el teléfono entero cabe entre el nombre y la flecha
+      const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = textos.offsetTop - 38 + parseFloat(getComputedStyle(escenario).getPropertyValue('--pie')) - 60;
+      zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
+    }
+    leer();
   };
   const leer = () => {
     const y = scrollY - pista.offsetTop;
@@ -240,9 +251,9 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     // el teléfono gira apenas entre escenas y queda de frente cuando hay que leerlo
     const gira = Math.sin(s * 2 * Math.PI) * -5 * lado;
     // entra girando desde abajo y se va inclinándose; quieto, sigue apenas al puntero
-    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? -.3 : .22) * q - .12 * sale, alCentro = pie ? q * (innerWidth / 2 - rig.offsetLeft) : 0;
+    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? 1 - zPortada : .22) * q - .12 * sale, alCentro = pie ? q * (innerWidth / 2 - rig.offsetLeft) : 0;
     // de pie el teléfono asoma abajo durante la portada y sube a su lugar cuando el nombre se va
-    const baja = pie ? `${(q * (innerHeight * .27) + (1 - entra) * 60).toFixed(1)}px` : `${(q * 22 - sale * 6).toFixed(2)}%`;
+    const baja = pie ? `${(q * bajaPortada + (1 - entra) * 60).toFixed(1)}px` : `${(q * 7 - sale * 6).toFixed(2)}%`;
     tel.style.transform = `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(gira + q * (pie ? 9 : 42) * lado + px * 5).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 24) - sale * 20 - py * 4).toFixed(2)}deg) rotateZ(${(-q * (pie ? 2 : 7) * lado).toFixed(2)}deg)`;
     if (nombre && pie) { // portada: primero el ícono, luego el nombre; se van hacia arriba antes de que suba el teléfono
       const va = suave(-.52, -.3, s), v = 1 - va;
@@ -356,3 +367,28 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   const t = document.querySelector('.tramo');
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { t.classList.add('lleno'); o.disconnect(); } }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(t);
 }
+
+/* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
+(() => {
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), pie = document.querySelector('.pie'), compra = document.querySelector('#reserva .btn');
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.unir,.equipo,.oferta,.faq')], horas = [...document.querySelectorAll('.dia li')], reloj = document.querySelector('.reloj');
+  const arriba = el => el.getBoundingClientRect().top + scrollY;
+  const paradas = () => {
+    const H = innerHeight, movil = DEPIE();
+    return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
+      ...horas.map(l => movil ? arriba(l) + 38 - (96 + reloj.offsetHeight + H * .07) : arriba(l) + l.offsetHeight / 2 - H / 2),
+      ...bloques.map(b => arriba(b) - 24)].sort((a, b) => a - b);
+  };
+  f.addEventListener('click', e => {
+    e.preventDefault();
+    if (scrollY < innerHeight * .5) return llegar('entrenamiento');
+    const y = paradas().find(p => p > scrollY + 30);
+    scrollTo({ top: y ?? document.documentElement.scrollHeight, behavior: document.documentElement.classList.contains('calma') ? 'auto' : 'smooth' });
+  });
+  const ver = () => {
+    const H = innerHeight, b = compra.getBoundingClientRect();
+    f.classList.toggle('fuera', pie.getBoundingClientRect().top < H - 70 || (b.top < H && b.bottom > H - 90));
+    f.classList.toggle('sobre', barra.classList.contains('ver'));
+  };
+  addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+})();
