@@ -8,7 +8,12 @@ const nextConfig: NextConfig = {
   // Landing del curso (sitio estático en public/neurociencia/, copiado con scripts/sync-vsl.sh).
   // /neurociencia sirve su index.html, que manda a la versión de celular o escritorio.
   async rewrites() {
-    return [{ source: '/neurociencia', destination: '/neurociencia/index.html' }];
+    return [
+      { source: '/neurociencia', destination: '/neurociencia/index.html' },
+      // Landing de la app (sitio estático en public/app/), solo demo.
+      { source: '/app', destination: '/app/index.html' },
+      { source: '/app/gracias', destination: '/app/gracias.html' },
+    ];
   },
   // La dirección anterior /vsl sigue funcionando: redirige a /neurociencia (anuncios y links ya compartidos).
   async redirects() {
