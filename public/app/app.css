@@ -423,17 +423,26 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
 }
 
 /* ---------- celular y tableta de pie: portada por sección y entradas una por una ---------- */
-.nota{display:none}
 @media (max-width:960px) and (min-height:501px),(max-width:960px) and (orientation:portrait){
   .demo .demo-pista{height:calc(100svh*(1 + (var(--fin) + .45)*1.35))}
   .demo .nombre,.demo #entrenamiento .nombre,.demo #suplementos .nombre{left:0;right:0;width:auto;top:calc(var(--cab) + 9svh);text-align:center;font-size:min(11.4vw,72px)}
   .demo #entrenamiento .nombre{font-size:min(8.6vw,66px)} .demo #suplementos .nombre{font-size:min(10vw,70px)}
   .nombre .ju{display:inline-block;transition:opacity .5s,translate .8s cubic-bezier(.16,1,.3,1)} .nombre:not(.ya) .ju{translate:0 30px;opacity:0}
-  .halo{inset:4% -20%;background:radial-gradient(closest-side,rgba(var(--luz,35,211,255),.2),transparent)}
-  .turno{display:grid;margin-top:9px} .turno>*{grid-area:1/1;transition:opacity .32s,translate .5s cubic-bezier(.16,1,.3,1)}
-  .demo .turno p{margin:0} .escena:not(.lista) .turno p,.turno p.cede{opacity:0;translate:0 14px}
-  .nota{display:block;opacity:0;translate:0 14px} .nota.on{opacity:1;translate:0 0;transition-delay:.12s}
-  .nota b{display:block;font:700 17px/1.35 var(--tit);letter-spacing:-.03em;color:#fff} .nota em{display:block;margin-top:5px;font:400 15.5px/1.5 Poppins,sans-serif;color:var(--txt2)}
+  .halo{inset:6% -30%;background:radial-gradient(closest-side,rgba(var(--luz,35,211,255),.2),transparent)}
+  /* teléfono completo a un lado y, en la columna que queda, las notas y piezas del escritorio */
+  .demo .rig{--w:min(54vw,calc((var(--libre) - 14px)/2.1072));--col:calc(100vw - var(--w) - 46px);left:calc(16px + var(--w)/2);top:calc(var(--cab) + 8px);translate:-50% 0}
+  .demo .espejo .rig{left:calc(100vw - 16px - var(--w)/2)}
+  .demo .campo{-webkit-mask-image:none;mask-image:none}
+  .demo .pz{display:block;left:calc(100% + 16px);width:var(--col)} .demo .espejo .pz{left:auto;right:calc(100% + 16px)}
+  .demo .pz.lejos,.demo .pz.solo-movil,.conecta-m{display:none}
+  .demo .pz:has(>.rec){width:calc(var(--col)*1.22)} .demo .pz.p-detec{width:calc(var(--col)*1.04)} .demo .pz.p-dia{width:calc(var(--col)*.98)}
+  .demo .p-disco{width:calc(var(--col)*.66)} .demo .p-disco2{width:calc(var(--col)*.34)} .p-disco .disco{font-size:calc(var(--col)*.06)} .p-disco2 .disco{font-size:calc(var(--col)*.034)}
+  .demo .p-sup{width:calc(var(--col)*.5);margin-inline:calc(var(--col)*.14)} .demo .p-lupa{width:calc(var(--col)*.9)}
+  .demo .p-ondas{display:flex;height:calc(var(--col)*.5)} .demo .p-gota{display:flex} .p-gota p{display:block;font-size:13px} .p-gota svg{width:34%}
+  .demo .p-conecta{display:grid} .p-conecta b{font-size:14px} .demo .p-menu b{font-size:17px} .demo .p-menu li{font-size:clamp(10.5px,calc(var(--col)*.07),17px)}
+  .caja{display:block;width:var(--col);left:calc(100% + 16px);font-size:clamp(12.5px,3.35vw,19px);line-height:1.4} .caja b{font-size:1.04em;line-height:1.3;letter-spacing:-.03em} .caja em{margin-top:4px}
+  .espejo .caja{left:auto;right:calc(100% + 16px)} .caja::before{right:calc(100% + 3px);width:11px} .espejo .caja::before{left:calc(100% + 3px)}
+  .caja.suelta::before,.caja.muda{display:none}
 }
 
 /* «Reducir movimiento»: mismo recorrido, guiado por el dedo; sin bucles y con cambios por fundido */

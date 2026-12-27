@@ -131,23 +131,31 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     el.style.top = (y + h / 2) + '%';
     // última pantalla que ya empezó cuando la caja entra
     const n = pantallas.reduce((m, im, i) => +im.dataset.s <= Math.max(a, 0) ? i : m, 0);
-    return { el, foco, a, b, n };
+    return { el, foco, a, b, n, y: y + h / 2 };
   });
   const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const suave = (a, b, v) => { const t = lim((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  // de pie no hay lugar a los lados: las notas entran una por una donde estaba el párrafo
-  const notas = escenas.flatMap(({ el, a, b }) => {
-    const p = el.querySelector('p'), primera = pista.dataset.paradas.split(',').map(Number).find(x => x > Math.max(a, 0));
-    if (!p) return [];
-    const turno = document.createElement('div'); turno.className = 'turno'; p.replaceWith(turno); turno.append(p);
-    let fin = primera;
-    return cajas.filter(k => k.el.textContent.trim() && k.a >= a && k.b <= b + .01).sort((x, y) => x.a - y.a).flatMap(k => {
-      if (k.a < fin) return []; // la primera parada es del párrafo, y una sola nota por pantalla
-      fin = k.b - .02;
-      const n = document.createElement('div'); n.className = 'nota'; n.setAttribute('aria-hidden', 'true'); n.innerHTML = k.el.firstElementChild.innerHTML;
-      turno.append(n); return [{ n, p, a: k.a, b: k.b }];
-    });
-  });
+  // de pie, las mismas notas y piezas del escritorio van en una columna junto al teléfono: cada una busca su hueco
+  const acomodar = () => {
+    const H = rig.offsetHeight, puestos = [];
+    piezas.forEach(p => { p.el.style.top = ''; p.fuera = false; }); cajas.forEach(k => { k.el.style.top = k.y + '%'; k.fuera = false; k.el.classList.remove('suelta'); });
+    if (!pie) return;
+    const lista = [...cajas.filter(k => k.el.offsetHeight).map(k => ({ k, h: k.el.offsetHeight, y: k.y / 100 * H - k.el.offsetHeight / 2 })),
+      ...piezas.filter(p => p.el.offsetHeight).map(k => ({ k, h: k.el.offsetHeight, y: k.el.offsetTop, pz: 1 }))];
+    const ubicar = o => {
+      const vecinos = puestos.filter(q => Math.min(q.k.b, o.k.b) - Math.max(q.k.a, o.k.a) > .06), aire = 16;
+      const cabe = y => y >= 0 && y + o.h <= H && vecinos.every(q => y + o.h + aire <= q.t || y >= q.t + q.h + aire);
+      const t = [lim(o.y, 0, H - o.h), 0, H - o.h, ...vecinos.flatMap(q => [q.t - o.h - aire, q.t + q.h + aire])].filter(cabe).sort((m, n) => Math.abs(m - o.y) - Math.abs(n - o.y))[0];
+      if (t === undefined) {
+        const sobra = o.pz && vecinos.find(q => !q.pz && q.k.foco.hidden);
+        if (sobra) { sobra.k.fuera = true; puestos.splice(puestos.indexOf(sobra), 1); return ubicar(o); }
+        o.k.fuera = true; return;
+      }
+      o.t = t; puestos.push(o); o.k.el.style.top = (o.pz ? t : t + o.h / 2).toFixed(1) + 'px';
+      if (!o.pz) o.k.el.classList.toggle('suelta', Math.abs(t - o.y) > o.h * .5);
+    };
+    lista.forEach(ubicar);
+  };
   let antes = 0, listo = true, espera; // las cajas esperan a que la pantalla termine de entrar
   let INTRO = .35, pie = false; // tramo inicial en que cruza el nombre; de pie dura más porque es una portada completa
   const nombre = pista.querySelector('.nombre'), marcas = $('.marcas').map(el => ({ el, v: tramo(el) })), toques = $('.toque').map(el => ({ el, t: +el.dataset.t }));
@@ -166,7 +174,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   };
   const medir = () => {
     pie = DEPIE(); INTRO = pie ? .8 : .35; pista.dataset.intro = INTRO; paradas = pie ? todas.filter(p => p > 0) : todas;
-    alto = pista.offsetHeight - innerHeight; ancho = rig.offsetWidth; leer();
+    alto = pista.offsetHeight - innerHeight; ancho = rig.offsetWidth; acomodar(); leer();
   };
   const leer = () => {
     const y = scrollY - pista.offsetTop;
@@ -191,10 +199,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       el.style.opacity = v;
       el.style.transform = `translate3d(0,${(((1 - e) - f) * (innerWidth < 961 ? 16 : 40)).toFixed(1)}px,0)`;
       el.style.visibility = v < .02 ? 'hidden' : 'visible';
-      el.classList.toggle('lista', s > Math.max(a, 0) + (a < 0 ? .06 : .1));
     });
-    const dice = pie && notas.find(k => s > k.a - .02 && s < k.b + .02);
-    notas.forEach(k => k.n.classList.toggle('on', k === dice)); notas.forEach(k => k.p.classList.toggle('cede', !!dice && dice.p === k.p));
     let n = 0; pantallas.forEach((im, i) => { if (s >= +im.dataset.s) n = i; });
     if (n !== act) {
       if (act >= 0) { listo = false; clearTimeout(espera); espera = setTimeout(() => { listo = true; pintar(); }, 430); }
@@ -211,11 +216,11 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     const vis = (a, b) => Math.min(a < 0 ? 1 : suave(a, a + .1, s), 1 - suave(b - .08, b, s));
     const ver = (el, v) => { el.style.visibility = v < .01 ? 'hidden' : 'visible'; el.style.opacity = v; };
     piezas.forEach(p => {
-      const v = vis(p.a, p.b) * (pie ? suave(-.04, .16, s) : 1), u = ancho / 100, f = 1 - v, sale = s > (p.a + p.b) / 2;
+      const v = p.fuera ? 0 : vis(p.a, p.b) * (pie ? suave(-.04, .16, s) : 1), u = ancho / 100, f = 1 - v, sale = s > (p.a + p.b) / 2;
       ver(p.el, v); p.el.classList.toggle('on', v > .01);
       if (v < .01) return;
       // profundidad: lo cercano se mueve más que lo lejano, con el scroll y con el puntero
-      const fin = Math.min(p.b, FIN), q = lim((s - p.a) / (fin - p.a)), d = p.z * u, k = p.tilt;
+      const fin = Math.min(p.b, FIN), q = lim((s - p.a) / (fin - p.a)), d = p.z * u * (pie ? .3 : 1), k = pie ? p.tilt?.map(n => n * .35) : p.tilt;
       const x = p.x * u * f - px * d * 9, y = (sale ? -40 : p.y) * u * f + (.5 - q) * d * 16 - py * d * 6;
       const g = k ? ` perspective(${(ancho * 3).toFixed(0)}px) rotateX(${(k[0] + (k[2] - k[0]) * q).toFixed(2)}deg) rotateY(${(k[1] + (k[3] - k[1]) * q).toFixed(2)}deg)` : '';
       p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)${g} rotate(${(p.giro * (s - p.a) * .5).toFixed(2)}deg) scale(${(1 - .3 * f).toFixed(3)})`;
@@ -228,18 +233,17 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     toques.forEach(({ el, t }) => { const o = lim((s - t + .13) / .13); ver(el, o > 0 && s < t ? Math.min(1, o * 4) : 0); el.style.setProperty('--o', o.toFixed(3)); });
     cajas.forEach(c => {
       const v = listo && c.n === act ? vis(c.a, c.b) : 0;
-      ver(c.el, v); ver(c.foco, v);
+      ver(c.el, c.fuera ? 0 : v); ver(c.foco, v);
       c.el.style.setProperty('--v', v.toFixed(3));
     });
     marcas.forEach(({ el, v: [a, b] }) => { const v = listo ? vis(a, b) : 0; ver(el, v); el.classList.toggle('ya', v > .01); });
     // el teléfono gira apenas entre escenas y queda de frente cuando hay que leerlo
     const gira = Math.sin(s * 2 * Math.PI) * -5 * lado;
     // entra girando desde abajo y se va inclinándose; quieto, sigue apenas al puntero
-    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - .22 * q - .12 * sale;
+    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? -.3 : .22) * q - .12 * sale, alCentro = pie ? q * (innerWidth / 2 - rig.offsetLeft) : 0;
     // de pie el teléfono asoma abajo durante la portada y sube a su lugar cuando el nombre se va
     const baja = pie ? `${(q * (innerHeight * .27) + (1 - entra) * 60).toFixed(1)}px` : `${(q * 22 - sale * 6).toFixed(2)}%`;
-    if (pie) campo.style.setProperty('--pie', `${(206 * (1 - suave(0, .55, q))).toFixed(0)}px`); else campo.style.removeProperty('--pie');
-    tel.style.transform = `translate3d(0,${baja},0) scale(${z.toFixed(3)}) rotateY(${(gira + q * (pie ? 9 : 42) * lado + px * 5).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 24) - sale * 20 - py * 4).toFixed(2)}deg) rotateZ(${(-q * (pie ? 2 : 7) * lado).toFixed(2)}deg)`;
+    tel.style.transform = `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(gira + q * (pie ? 9 : 42) * lado + px * 5).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 24) - sale * 20 - py * 4).toFixed(2)}deg) rotateZ(${(-q * (pie ? 2 : 7) * lado).toFixed(2)}deg)`;
     if (nombre && pie) { // portada: primero el ícono, luego el nombre; se van hacia arriba antes de que suba el teléfono
       const va = suave(-.52, -.3, s), v = 1 - va;
       nombre.style.opacity = v; nombre.style.visibility = v < .01 ? 'hidden' : 'visible';
@@ -257,6 +261,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   // las pantallas se precargan apenas termina de cargar la página
   addEventListener('load', () => [...pantallas, ...$('.rollo img')].forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }));
   addEventListener('scroll', leer, { passive: true });
+  document.fonts?.ready.then(medir); addEventListener('load', medir); // letras e imágenes cambian los altos de la columna
   addEventListener('resize', medir);
   if (matchMedia('(hover:hover) and (min-width:961px)').matches) pista.addEventListener('pointermove', e => {
     px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
