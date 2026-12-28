@@ -684,8 +684,10 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 .autobaja{display:none}
 @media (max-width:700px) and (min-height:501px){.pt .autobaja{display:block;position:absolute;inset:calc(var(--p)*.026);overflow:hidden;border-radius:13.4%/6.2%;background:#05070B} .pt .autobaja img{position:absolute;inset:0 0 auto;width:100%;height:auto;border-radius:0} .autobaja .est{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .al .autobaja img:first-child{animation:baja-sola 10s linear both}}
-@keyframes baja-sola{0%,9%{transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)} 17%,35%{transform:translateY(-5.6%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 43%,55%{transform:translateY(-27.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 63%,73%{transform:translateY(-42.1%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 81%,100%{transform:translateY(-60%)}}
-.calma .al .autobaja img:first-child{animation:none;transform:translateY(-5.6%)}
+@keyframes baja-sola{0%,15%{transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)} 24%,41%{transform:translateY(-15.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 49%,62%{transform:translateY(-34.3%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 70%,82%{transform:translateY(-50.1%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 90%,100%{transform:translateY(-80.8%);animation-timing-function:cubic-bezier(.6,0,.2,1)} }
+@keyframes baja-sola-alto{0%,15%{transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)} 24%,41%{transform:translateY(-15.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 49%,62%{transform:translateY(-34.3%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 70%,82%{transform:translateY(-50.1%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 90%,100%{transform:translateY(-66.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} }
+@media (max-width:700px) and (min-height:720px){.al .autobaja img:first-child{animation-name:baja-sola-alto}}
+.calma .al .autobaja img:first-child{animation:none;transform:translateY(-15.2%)}
 /* los datos viajan de cada logo al teléfono */
 .v-apps i{display:none}
 @media (max-width:700px) and (min-height:501px){.v-apps i{--l:calc(50% - var(--p)/2 - 30px);display:block;position:absolute;bottom:calc(100% + var(--y));width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#23D3FF 70%,#E9FBFF);box-shadow:0 0 12px 1px rgba(35,211,255,.55);opacity:0}
