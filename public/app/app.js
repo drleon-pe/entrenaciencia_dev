@@ -64,7 +64,7 @@ function llegar(id) {
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
   };
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
-  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'progreso', 'equipo'];
+  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'equipo'];
   const elegir = n => { ir(n); contar10(); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));

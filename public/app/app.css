@@ -848,3 +848,6 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 .oferta.clara :focus-visible{outline-color:#080C11}
 /* sobre el blanco, la cabecera termina en un borde limpio en vez de una sombra */
 .cab.corta::before{height:var(--cab);background:var(--noche)}
+/* hero con cinco partes */
+.portada .tabs{grid-template-columns:repeat(5,minmax(0,1fr));width:min(620px,calc(100vw - 32px))}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){.portada .tabs{width:min(100%,420px)}}
