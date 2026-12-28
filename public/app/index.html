@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="preventa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kinesis x Entrena con Ciencia: toda tu salud en una aplicación</title>
-<meta name="description" content="Qué entrenar, qué peso usar y cuánto comer, en una sola app. Sale la primera semana de febrero de 2027. Reserva 3 meses por US$ 14.99.">
+<meta name="description" content="Qué entrenar, qué peso usar y cuánto comer, en una sola app. Sale la primera semana de febrero de 2027. Preventa: 3 meses por US$ 14.99 hasta el 31 de enero.">
 <meta name="robots" content="noindex"><!-- BORRADOR: quitar al publicar -->
 <!-- tarjeta al compartir el enlace; cambiar el dominio al publicar -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_LA">
 <meta property="og:site_name" content="Entrena con Ciencia">
 <meta property="og:title" content="Kinesis x Entrena con Ciencia">
-<meta property="og:description" content="Toda tu salud en una aplicación basada en ciencia. Sale en febrero de 2027: reserva 3 meses por US$ 14.99.">
+<meta property="og:description" content="Toda tu salud en una aplicación basada en ciencia. Sale en febrero de 2027. Preventa: 3 meses por US$ 14.99 hasta el 31 de enero.">
 <meta property="og:url" content="https://entrenaciencia-dev-git-demo-entrena-con-ciencia.vercel.app/app">
 <meta property="og:image" content="https://entrenaciencia-dev-git-demo-entrena-con-ciencia.vercel.app/app/img/tarjeta-kinesis.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,14 +27,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp" imagesrcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" imagesizes="(max-width:960px) 181px, 786px">
-<link rel="stylesheet" href="/app/app.css?v=154">
+<link rel="stylesheet" href="/app/app.css?v=155">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
-<script>document.documentElement.classList.add('est-'+(/estilo=blanco/.test(location.search)?'blanco':'titanio'))</script>
+<script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
 <body>
 <a class="saltar" href="#reserva">Ir a la preventa</a>
 
 <header class="cab">
+  <a class="franja" href="#reserva"><span class="fr-t"><b>Preventa</b><span><i>3 meses por</i> US$ 14.99</span></span><span class="fr-c"><span class="fr-e">Cierra en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
   <a class="marca" href="#inicio" aria-label="Kinesis, ir al inicio"><img decoding="async" class="ka" src="/app/img/k-estela.svg" alt="" width="39" height="44"></a>
   <a class="btn btn-s" href="#reserva">Reservar</a>
 </header>
@@ -565,12 +566,13 @@
 <!-- ============ OFERTA: el pase de acceso ============ -->
 <section class="oferta" id="reserva" aria-labelledby="t-of">
   <div class="of">
-    <h2 id="t-of">Tres meses de Kinesis por el precio de uno</h2>
-    <div class="pasev" aria-hidden="true"><p><b>3 meses</b><span>por el precio de uno</span></p><img src="/app/img/k-oscura.svg" alt="" width="210" height="236"><p class="pie-c"><span class="kin">kinesis<b>.</b></span><span>Febrero 2027</span></p></div>
+    <h2 id="t-of">Preventa: 3&nbsp;meses por el precio de uno</h2>
+    <div class="pasev" aria-hidden="true"><p><b>3 meses</b><span>precio de preventa</span></p><img src="/app/img/k-oscura.svg" alt="" width="210" height="236"><p class="pie-c"><span class="kin">kinesis<b>.</b></span><span>Febrero 2027</span></p></div>
     <div class="of-p">
-      <p class="precio"><span class="ph" data-ph="precio">Precio por definir</span><s>US$ 45</s></p>
-      <p class="compara">Un solo pago por 3 meses, y no se renueva solo. Cuando salga la app costará US$&nbsp;15 al mes o US$&nbsp;80 al año.</p>
-      <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
+      <p class="precio"><span class="ph" data-ph="precio">Precio por definir</span><s>US$ 45</s><em class="ahorro">Ahorras US$ 30</em></p>
+      <p class="compara"><strong>Pagas hoy el precio de preventa y la usas desde febrero.</strong> Es un solo pago y no se renueva solo. Después costará US$&nbsp;15 al mes o US$&nbsp;80 al año.</p>
+      <div class="cierra"><p>La preventa cierra el <b>domingo 31 de enero</b></p><div class="cuenta" role="timer" aria-label="Tiempo que queda de preventa"><span class="cuenta-u"><b data-t="d">--</b>días</span><span class="cuenta-u"><b data-t="h">--</b>horas</span><span class="cuenta-u"><b data-t="m">--</b>min</span><span class="cuenta-u"><b data-t="s">--</b>seg</span></div></div>
+      <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar en preventa<small>El precio sube el 1 de febrero</small></span></a>
       <p class="mini" id="aviso" role="status"></p>
       <p class="acepta">Al reservar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
       <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 12l2.600 2.600 4.800-5.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ph="garantia"></span></p>
@@ -586,9 +588,9 @@
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2l8.500 3.200v6.300c0 5.200-3.700 9-8.500 10.500-4.800-1.500-8.500-5.300-8.500-10.500V5.200zM10.700 7v3.700H7v2.600h3.700V17h2.600v-3.700H17v-2.600h-3.700V7z"/></svg><p><b>Criterio clínico</b>Medicina, nutrición y psicología detrás de la app</p></li>
       </ul>
   <ol class="fechas">
-    <li><b>Hoy</b>Reservas y te llega la confirmación</li>
-    <li><b><span data-ph="fecha">primera semana de febrero de 2027</span></b>Sale la app y te enviamos tu acceso</li>
-    <li><b>Desde ese día</b>Empiezan a correr tus 3 meses</li>
+    <li><b>Hoy</b>Reservas a precio de preventa y te llega la confirmación</li>
+    <li><b>31 de enero</b>Cierra la preventa y el precio sube</li>
+    <li><b><span data-ph="fecha">primera semana de febrero de 2027</span></b>Sale la app, te enviamos tu acceso y empiezan tus 3 meses</li>
   </ol>
 </section>
 
@@ -596,6 +598,7 @@
 <section class="faq">
   <h2>Preguntas frecuentes</h2>
   <div>
+    <details><summary>¿Por qué cuesta menos ahora?</summary><p>Porque pagas antes de poder usarla. <strong>El precio de preventa es solo para quien reserva antes del lanzamiento</strong> y termina el 31 de enero. Después, esos mismos 3 meses costarán US$ 45.</p></details>
     <details><summary>¿Puedo usar la app hoy?</summary><p>Todavía no. Está en desarrollo y las pantallas que ves son del diseño, así que algunos detalles pueden cambiar. Las personas de las fotos se crearon con inteligencia artificial. Sale la <span class="ph" data-ph="fecha">fecha por definir</span>.</p></details>
     <details><summary>¿Funciona en iPhone y Android?</summary><p><span class="ph">Teléfonos disponibles al lanzar: por definir</span></p></details>
     <details><summary>¿Qué pasa después de pagar?</summary><p>Hotmart te envía el comprobante y nosotros te confirmamos tu reserva por correo. Cuando salga la app, te escribimos a esa misma dirección con tu acceso.</p></details>
@@ -613,7 +616,7 @@
     <div class="fin-t">
       <h2>Que una semana difícil no te saque del plan</h2>
       <p>Tu entrenamiento, tu comida y tu coach en una sola app, desde febrero de 2027.</p>
-      <a class="btn" href="#reserva"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
+      <a class="btn" href="#reserva"><span>Reservar en preventa<small>El precio sube el 1 de febrero</small></span></a>
     </div>
     <div class="fin-tel" aria-hidden="true">
       <div class="iphone"><img decoding="async" loading="lazy" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"></div>
@@ -636,6 +639,6 @@
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span><b>Preventa: 3 meses</b><em class="ph" data-ph="precio">Precio por definir</em></span><a class="btn btn-s" href="#reserva">Reservar</a></div>
-<script src="/app/app.js?v=154" defer></script>
+<script src="/app/app.js?v=155" defer></script>
 </body>
 </html>

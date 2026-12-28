@@ -14,6 +14,7 @@ const OFERTA = {
   lanzamiento: 'US$ 45',   // lo que costarían 3 meses al precio normal; de ahí baja el número al entrar
   precio: 'US$ 14.99',
   duracion: '3 meses',
+  cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
   fecha: 'primera semana de febrero de 2027',
   garantia: 'Úsala 14 días. Si no es para ti, te devolvemos el 100%.', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
   checkout: ''        // enlace de pago de Hotmart
@@ -367,6 +368,22 @@ if (OFERTA.checkout) {
   document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
 } else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
+/* ---------- cuenta regresiva: fecha fija, igual para todos ---------- */
+(() => {
+  const fin = Date.parse(OFERTA.cierra), raiz = document.documentElement, partes = ['d', 'h', 'm', 's'].map(k => document.querySelectorAll(`.cuenta [data-t="${k}"]`));
+  let reloj;
+  const marca = () => {
+    const q = Math.ceil((fin - Date.now()) / 1000);
+    if (q <= 0) { // al terminar no queda ninguna promesa vencida en pantalla
+      clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La preventa de Kinesis terminó';
+      document.querySelectorAll('#comprar,.pie .btn').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
+      dispatchEvent(new Event('resize')); return;
+    }
+    [q / 86400, q / 3600 % 24, q / 60 % 60, q % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); partes[i].forEach(e => { if (e.textContent !== t) e.textContent = t; }); });
+  };
+  reloj = setInterval(marca, 1000); marca();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) marca(); });
+})();
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
   const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.acepta'), compara = document.querySelector('.compara'), fondo = document.querySelector('.base');
