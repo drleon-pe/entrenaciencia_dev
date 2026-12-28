@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kinesis x Entrena con Ciencia: toda tu salud en una aplicación</title>
-<meta name="description" content="Qué entrenar, qué peso usar y cuánto comer, en una sola app. Sale el 1 de febrero de 2027. Preventa: 3 meses por US$ 14.99 hasta el 31 de enero.">
+<title>Kinesis x Entrena con Ciencia: todo tu fitness en una aplicación</title>
+<meta name="description" content="Qué entrenar, qué peso usar y cuánto comer, en una sola app. Sale el 1 de febrero de 2027. Miembros fundadores: US$ 20 el primer año, hasta el 31 de enero.">
 <meta name="robots" content="noindex"><!-- BORRADOR: quitar al publicar -->
 <!-- tarjeta al compartir el enlace; cambiar el dominio al publicar -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_LA">
 <meta property="og:site_name" content="Entrena con Ciencia">
 <meta property="og:title" content="Kinesis x Entrena con Ciencia">
-<meta property="og:description" content="Toda tu salud en una aplicación basada en ciencia. Sale el 1 de febrero de 2027. Preventa: 3 meses por US$ 14.99 hasta el 31 de enero.">
+<meta property="og:description" content="Todo tu fitness en una aplicación basada en ciencia. Sale el 1 de febrero de 2027. Miembros fundadores: US$ 20 el primer año, hasta el 31 de enero.">
 <meta property="og:url" content="https://entrenaciencia-dev-git-demo-entrena-con-ciencia.vercel.app/app">
-<meta property="og:image" content="https://entrenaciencia-dev-git-demo-entrena-con-ciencia.vercel.app/app/img/tarjeta-kinesis-2.jpg?v=2">
+<meta property="og:image" content="https://entrenaciencia-dev-git-demo-entrena-con-ciencia.vercel.app/app/img/tarjeta-kinesis-3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp" imagesrcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" imagesizes="(max-width:960px) 181px, 786px">
-<link rel="stylesheet" href="/app/app.css?v=247">
+<link rel="stylesheet" href="/app/app.css?v=248">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -35,7 +35,7 @@
 <a class="saltar" href="#reserva">Ir a la preventa</a>
 
 <header class="cab">
-  <a class="franja" href="#reserva"><span class="fr-t"><b>Preventa: ahorra US$ 30</b><span>en tus primeros 3 meses</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
+  <a class="franja" href="#reserva"><span class="fr-t"><b>Fundadores: US$ 20 por un año</b><span>en vez de US$ 80</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
   <a class="marca" href="#inicio" aria-label="Kinesis, ir al inicio"><span class="kl" aria-hidden="true"><b>k</b><i>inesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></span></a>
   <a class="btn btn-s" href="#reserva">Reserva ya</a>
 </header>
@@ -43,71 +43,79 @@
 <main>
 <!-- ============ PORTADA: presenta la app entera; la barra es la misma de la app ============ -->
 <section class="portada" id="inicio">
-  <h1><span class="firma"><span class="gran" aria-label="Kinesis"><i>kinesis</i><b class="es"><img decoding="async" src="/app/img/estela.svg" alt=""></b></span> <span class="por"><u class="x">×</u><img decoding="async" src="/app/img/isotipo.webp" alt="" width="52" height="52"><span>Entrena <em>con Ciencia</em></span></span></span> <span class="chico">Toda tu salud en una aplicación basada en ciencia</span></h1>
+  <h1><span class="firma"><span class="gran" aria-label="Kinesis"><i>kinesis</i><b class="es"><img decoding="async" src="/app/img/estela.svg" alt=""></b></span> <span class="por"><u class="x">×</u><img decoding="async" src="/app/img/isotipo.webp" alt="" width="52" height="52"><span>Entrena <em>con Ciencia</em></span></span></span> <span class="chico">Todo tu fitness en una aplicación basada en ciencia</span></h1>
   <div class="tabs" role="group" aria-label="Partes de la app">
     <button type="button" aria-pressed="true" aria-label="Ver Entrenamiento"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><span>Entrenar</span></button>
     <button type="button" aria-pressed="false" aria-label="Ver Nutrición"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></button>
+    <button type="button" aria-pressed="false" aria-label="Ver Coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></button>
     <button type="button" aria-pressed="false" aria-label="Ver Suplementos"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.600 3.600 0 0 0-5.100-5.100z"/></svg><span>Suplementos</span></button>
     <button type="button" aria-pressed="false" aria-label="Ver Progreso"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><span>Progreso</span></button>
-    <button type="button" aria-pressed="false" aria-label="Ver Coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></button>
+    <button type="button" aria-pressed="false" aria-label="Ver Equipo médico"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/></svg><span>Equipo</span></button>
   </div>
   <div class="rasgos">
-    <p class="flexi on"><span class="semana7" aria-hidden="true"><i class="e"><u><svg viewBox="0 0 24 24"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.5" y="5.5" width="4" height="13" rx="2"/><rect x="8" y="10.5" width="8" height="3" rx="1.5"/><rect x="15.5" y="5.5" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.5"/></svg></u>L</i><i class=""><u></u>M</i><i class="hueco"><u></u>M</i><i class=""><u></u>J</i><i class="e"><u><svg viewBox="0 0 24 24"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.5" y="5.5" width="4" height="13" rx="2"/><rect x="8" y="10.5" width="8" height="3" rx="1.5"/><rect x="15.5" y="5.5" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.5"/></svg></u>V</i><i class="m"><u><svg viewBox="0 0 24 24"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.5" y="5.5" width="4" height="13" rx="2"/><rect x="8" y="10.5" width="8" height="3" rx="1.5"/><rect x="15.5" y="5.5" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.5"/></svg></u>S</i><i class=""><u></u>D</i></span><span><b>Flexibilidad constante</b> Si tu semana cambia, todo se ajusta.</span></p>
-    <p class="flexi"><span class="v-voz" aria-hidden="true"><u><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><img decoding="async" src="/app/img/plato.webp" alt="" width="40" height="40"></span><span><b>Tus calorías en segundos</b> Lo dictas o lo escribes, y le tomas una foto.</span></p>
-    <p class="flexi"><span class="v-ios" aria-hidden="true"><img src="/app/img/icono-kinesis.svg" alt="" width="36" height="36"><span><strong>Recordatorio</strong>5 g de creatina en el almuerzo</span><time>ahora</time><em><i>Ya la tomé</i><i>Repetir en 30 min</i></em></span><span><b>Ninguna toma se te pasará</b> La app te avisa cuando toca.</span></p>
-    <p class="flexi"><span class="v-apps" aria-hidden="true"><img decoding="async" src="/app/img/logo-salud.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-health-connect.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-garmin.svg" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-oura.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-strava.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-whoop.webp" alt="" width="40" height="40"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Mide tu progreso con tu reloj</b> Sus datos llegan solos a tu progreso.</span></p>
-    <p class="flexi"><span class="v-chat" aria-hidden="true"><svg class="chispa" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><q><s>¿Qué pido en una parrilla?</s></q><u><svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="#04121A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></u></span><span><b>Te acompaña cada día</b> Le cuentas qué pasa y te da una salida.</span></p>
+    <p class="flexi on"><span class="v-apps" aria-hidden="true"><img decoding="async" src="/app/img/logo-salud.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-health-connect.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-garmin.svg" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-oura.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-strava.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-whoop.webp" alt="" width="40" height="40"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Programas personalizados</b> Con progresión automática y los datos de tu reloj.</span></p>
+    <p class="flexi"><span class="v-voz" aria-hidden="true"><u><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><img decoding="async" src="/app/img/plato.webp" alt="" width="40" height="40"></span><span><b>Cuenta tus calorías en segundos</b> Dictas o escribes lo que comiste, y le tomas una foto.</span></p>
+    <p class="flexi"><span class="v-chat" aria-hidden="true"><svg class="chispa" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><q><s>Me voy de viaje</s></q><u><svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="#04121A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></u></span><span><b>Flexibilidad constante en tu programa</b> Le cuentas qué pasa y tu plan se adapta.</span></p>
+    <p class="flexi"><span class="v-ios" aria-hidden="true"><img src="/app/img/icono-kinesis.svg" alt="" width="36" height="36"><span><strong>Recordatorio</strong>5 g de creatina en el almuerzo</span><time>ahora</time><em><i>Ya la tomé</i><i>Repetir en 30 min</i></em></span><span><b>Que no se te pase ninguna dosis</b> La app te avisa cuando toca.</span></p>
+    <p class="flexi"><span class="v-barras" aria-hidden="true"><i style="--h:34"></i><i style="--h:42"></i><i style="--h:40"></i><i style="--h:55"></i><i style="--h:62"></i><i style="--h:74"></i><i style="--h:92"></i></span><span><b>Mira cuánto avanzas</b> Tu fuerza, tu peso y los datos de tu reloj.</span></p>
+    <p class="flexi"><span class="v-caras" aria-hidden="true"><img src="/app/img/eq-gonzalo-2.webp?v=3" alt="" width="800" height="800" decoding="async"><img src="/app/img/eq-rafaela.webp" alt="" width="800" height="800" decoding="async"><img src="/app/img/eq-anapaula.webp" alt="" width="800" height="800" decoding="async"></span><span><b>Tu equipo médico te acompaña</b> Con teoría y recomendaciones.</span></p>
   </div>
   <div class="abanico">
     <div class="pt" style="--d:0;--a:0"><img decoding="async" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy, con cada ejercicio" width="786" height="1704"></div>
     <div class="pt" style="--d:1;--a:1"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/nutricion-kcal.webp?v=2"><img decoding="async" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Calorías, macros y agua del día" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
+    <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-coach.webp"><img decoding="async" src="/app/img/coach.webp?v=6" srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
+    <div class="pt" style="--d:3;--a:3"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:-2;--a:2"><img decoding="async" src="/app/img/cuerpo-tab.webp" srcset="/app/img/cuerpo-tab-m.webp 560w, /app/img/cuerpo-tab.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu meta, tu peso y la tendencia" width="786" height="1704"><div class="autobaja"><img loading="lazy" decoding="async" src="/app/img/hero-metricas.webp?v=3" alt="" width="786" height="3900"><img loading="lazy" class="est" src="/app/img/hero-progreso-cab.webp?v=3" alt="" width="786" height="244"></div></div>
-    <div class="pt" style="--d:-1;--a:1"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-coach.webp"><img decoding="async" src="/app/img/coach.webp?v=6" srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
+    <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/hist-hoy.webp?v=4" alt="Las historias de tu equipo médico en la pantalla Hoy" width="600" height="1301"></div>
+    <i class="tocame" aria-hidden="true"><u></u><b>Toca para entrar</b></i>
   </div>
 </section>
 
-<!-- ============ RECORRIDO: 4 teléfonos, uno por grupo de funciones ============ -->
-<section class="demo-pista" id="entrenamiento" data-fin="3.31" data-paradas="-.35,.28,.74,1.25,1.63,1.95,2.31,2.6,2.82,3.11" style="--fin:3.66" aria-label="Entrenamiento">
+<!-- ============ EQUIPO: abre el recorrido ============ -->
+<section class="medicos" id="equipo" aria-labelledby="t-eq">
+  <div class="med-t">
+    <h2 id="t-eq">Tu equipo médico te acompaña</h2>
+    <p>Medicina, nutrición y psicología, <strong>con teoría y recomendaciones dentro de la app</strong>.</p>
+    <ul>
+      <li><img src="/app/img/eq-gonzalo-2.webp?v=3" width="800" height="800" loading="lazy" decoding="async" alt="Dr. Gonzalo León"><p><b>Dr. Gonzalo León</b><em>Médico cirujano, director médico</em><span>Entrenamiento basado en evidencia, recomposición corporal y longevidad.</span></p></li>
+      <li><img src="/app/img/eq-rafaela.webp" width="800" height="800" loading="lazy" decoding="async" alt="Lic. Rafaela Silva"><p><b>Lic. Rafaela Silva</b><em>Nutricionista clínica</em><span>Nutrición clínica y hormonal, salud digestiva y composición corporal.</span></p></li>
+      <li><img src="/app/img/eq-anapaula.webp" width="800" height="800" loading="lazy" decoding="async" alt="Ps. Ana Paula Ceballos"><p><b>Ps. Ana Paula Ceballos</b><em>Psicóloga clínica</em><span>Conducta alimentaria, obesidad y terapia cognitivo-conductual.</span></p></li>
+    </ul>
+  </div>
+  <div class="med-tel"><div class="gt"><img loading="lazy" decoding="async" src="/app/img/hist-hoy.webp?v=4" alt="Las historias de tu equipo médico en la pantalla Hoy" width="600" height="1301"></div></div>
+</section>
+
+<!-- ============ RECORRIDO: un teléfono por grupo de funciones; cada parada es una pantalla ============ -->
+<section class="demo-pista" id="entrenamiento" data-fin="3.3" data-paradas="-.35,.3,.9,1.42,1.88,2.4,3" style="--fin:3.65" aria-label="Entrenamiento">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></div>
-    <div class="riel" aria-hidden="true"><b><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="riel" aria-hidden="true"><b><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></b><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="textos">
-      <div class="escena" data-v="0,0.5">
+      <div class="escena" data-v="0,.6">
         <h2>Un programa hecho para ti</h2>
-        <p>Parte de tu nivel, tu meta y tu tiempo, y de estudios revisados. <strong>Recibes tu programa armado sesión por sesión</strong>.</p>
+        <p>Lo armamos según <strong>tu equipo disponible, tu nivel, tus músculos prioritarios y tu tiempo</strong>.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy" width="786" height="1704">
       </div>
-      <div class="escena" data-v="0.5,0.95">
-        <h2>Entrena con lo que tienes</h2>
-        <p>Tomamos en cuenta cada detalle de tus equipos <strong>para generar rutinas que estén a tu alcance</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/equipos.webp" srcset="/app/img/equipos-m.webp 560w, /app/img/equipos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Selecciona tus equipos: mancuernas, kettlebells, discos, barras y más" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="0.95,1.45">
-        <h2>Tu sesión de hoy, lista</h2>
-        <p>Abres la app y ves tus ejercicios en orden, con <strong>las series, las repeticiones y el peso</strong> que te tocan en cada uno.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/lista.webp" srcset="/app/img/lista-m.webp 560w, /app/img/lista.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Lista de ejercicios de hoy con series, repeticiones y kilos" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="1.45,2.13">
-        <h2>¿Cuánto peso pongo hoy?</h2>
-        <p>La app <strong>calcula el peso de cada serie</strong> según tu última sesión y te dice qué discos poner a cada lado.</p>
+      <div class="escena" data-v=".6,1.2">
+        <h2>No adivines qué peso usar</h2>
+        <p>La progresión automática te dice <strong>cuánto cargar en cada serie</strong>, para que sigas progresando.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/ejercicio.webp" srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Peso muerto rumano con 72.5 kg y objetivo de 5 a 6 repeticiones" width="786" height="1704">
       </div>
-      <div class="escena" data-v="2.13,2.51">
-        <h2>La app lleva la cuenta</h2>
-        <p>Marcas la serie y tu descanso empieza solo. La app <strong>guarda lo que hiciste</strong> y lo usa para preparar tu próxima sesión.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/descanso.webp" srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Descanso de 2 minutos entre la serie 1 y la serie 2" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="2.51,2.93">
-        <h2>¿Te duele algo al entrenar?</h2>
-        <p>Por ejemplo, la espalda baja. Le avisas al coach, marcas la zona y <strong>adaptamos tu sesión para cuidarla</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/molestia-lumbar.webp" srcset="/app/img/molestia-lumbar-m.webp 560w, /app/img/molestia-lumbar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Figura de espaldas con la espalda baja marcada" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="2.93,3.31">
-        <h2>Te cambiamos el ejercicio</h2>
-        <p>Bajamos la carga y cambiamos el ejercicio para que <strong>vuelvas a introducir el movimiento sin sentir dolor</strong>.</p>
+      <div class="escena" data-v="1.2,2.1">
+        <h2>¿Dolor o molestia?</h2>
+        <p>Marcas dónde te duele y <strong>ajustamos tu entrenamiento</strong>: bajamos la carga y cambiamos el ejercicio.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/reemplazo-cruz.webp?v=2" srcset="/app/img/reemplazo-cruz-m.webp?v=2 560w, /app/img/reemplazo-cruz.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Press de hombros en máquina como ejercicio de reemplazo" width="786" height="1704">
+      </div>
+      <div class="escena" data-v="2.1,2.7">
+        <h2>¿Máquina ocupada?</h2>
+        <p>Te mostramos <strong>alternativas para el mismo músculo</strong>, sin perder tiempo esperando.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/maquina.webp" srcset="/app/img/maquina-m.webp 560w, /app/img/maquina.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Alternativas a las dominadas: dominadas pronas o jalón al pecho en polea" width="786" height="1704">
+      </div>
+      <div class="escena" data-v="2.7,3.3">
+        <h2>Descanso automático</h2>
+        <p>Marcas la serie y tu descanso empieza solo, <strong>con el tiempo que recomienda la evidencia</strong>.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/descanso.webp" srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Descanso de 2 minutos entre la serie 1 y la serie 2" width="786" height="1704">
       </div>
     </div>
 
@@ -117,330 +125,203 @@
          Si cambias una captura, revisa sus cajas. -->
     <div class="campo" aria-hidden="true"><div class="rig">
       <div class="halo"></div>
-      <div class="pz p-delt" data-tilt="4,-34,0,16" data-z="1" data-v="0.05,0.47" data-de="60,20"><img width="330" height="400" loading="lazy" decoding="async" src="/app/img/deltoide.svg?v=3" alt=""></div>
-      <div class="pz p-figura2 lejos" data-v="0.98,1.42" data-de="50,-20" data-z="0.5" data-tilt="4,-30,0,14"><img width="660" height="1296" loading="lazy" decoding="async" src="/app/img/figura.svg" alt=""></div>
-      <div class="pz solo-pc p-dia" data-v="0.56,0.92" data-de="70,40" data-z="1.7" data-tilt="10,-34,2,-12"><img width="740" height="712" loading="lazy" decoding="async" class="rec" src="/app/img/p-lugar.webp" alt=""></div>
-      <div class="pz p-d3 lejos" data-v="1.47,2.45" data-de="-60,30" data-z="0.5" data-giro="-90"><div class="disco"><b>1.25</b><b>KG</b></div></div>
-      <div class="pz p-disco" data-v="1.47,2.12" data-de="90,-20" data-z="1.2" data-giro="200"><div class="disco"><b>25</b><b>KG</b></div></div>
-      <div class="pz p-disco2" data-v="1.8,2.12" data-de="110,20" data-z="2.2" data-giro="-160"><div class="disco"><b>1.25</b><b>KG</b></div></div>
-      <div class="pz p-serie" data-v="2.17,2.45" data-de="80,20" data-z="1.8" data-tilt="12,-32,4,-14"><img width="739" height="211" loading="lazy" decoding="async" class="rec" src="/app/img/p-record.webp" alt=""></div>
-      <div class="pz p-lupa" data-tilt="10,-28,-4,10" data-z="1.3" data-v="2.75,2.89" data-de="50,40"><span><img width="460" height="460" loading="lazy" decoding="async" src="/app/img/lumbar-cerca.webp" alt=""></span></div>
-      <div class="pz p-antes" data-z="1" data-v="2.97,99" data-de="60,0"><img width="480" height="969" loading="lazy" decoding="async" src="/app/img/press-antes.webp" alt=""><p><small>Antes</small><b>Press con barra</b><span>32.5 kg</span></p></div>
+      <div class="pz p-delt" data-tilt="4,-34,0,16" data-z="1" data-v="0.05,0.57" data-de="60,20"><img width="330" height="400" loading="lazy" decoding="async" src="/app/img/deltoide.svg?v=3" alt=""></div>
+      <div class="pz p-disco" data-v=".65,1.17" data-de="90,-20" data-z="1.2" data-giro="200"><div class="disco"><b>25</b><b>KG</b></div></div>
+      <div class="pz p-disco2" data-v=".67,1.17" data-de="110,20" data-z="2.2" data-giro="-160"><div class="disco"><b>1.25</b><b>KG</b></div></div>
+      <div class="pz p-lupa" data-tilt="10,-28,-4,10" data-z="1.3" data-v="1.27,1.62" data-de="50,40"><span><img width="460" height="460" loading="lazy" decoding="async" src="/app/img/lumbar-cerca.webp" alt=""></span></div>
+      <div class="pz p-antes" data-z="1" data-v="1.7,2.07" data-de="60,0"><img width="480" height="969" loading="lazy" decoding="async" src="/app/img/press-antes.webp" alt=""><p><small>Antes</small><b>Press con barra</b><span>32.5 kg</span></p></div>
+      <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v="2.15,2.67" data-de="40,24"><p>La máquina está ocupada</p></div>
+      <div class="pz p-serie" data-v="2.75,99" data-de="80,20" data-z="1.8" data-tilt="12,-32,4,-14"><img width="739" height="211" loading="lazy" decoding="async" class="rec" src="/app/img/p-record.webp" alt=""></div>
       <div class="tel"><div class="pant">
         <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/entrenar.webp" data-srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="0.5" data-sube="0" data-src="/app/img/equipos.webp" data-srcset="/app/img/equipos-m.webp 560w, /app/img/equipos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="0.94" style="left:50%;top:93%;width:93.6%;height:6.2%"></i>
-        <img decoding="async" class="luego" data-s="0.95" data-sube="0" data-src="/app/img/lista.webp" data-srcset="/app/img/lista-m.webp 560w, /app/img/lista.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="1.45" data-sube="1" data-src="/app/img/ejercicio.webp" data-srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="1.44" style="left:50%;top:36.85%;width:87%;height:6.9%"></i>
-        <img decoding="async" class="luego" data-s="2.13" data-sube="0" data-src="/app/img/descanso.webp" data-srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="2.12" style="left:50%;top:92.96%;width:93.6%;height:6.1%"></i>
-        <img decoding="async" class="luego" data-s="2.49" data-sube="0" data-src="/app/img/coach.webp?v=6" data-srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="2.69" style="left:50%;top:32.5%;width:94%;height:4.9%"></i>
-        <img decoding="async" class="luego" data-s="2.7" data-sube="0" data-src="/app/img/molestia-lumbar.webp" data-srcset="/app/img/molestia-lumbar-m.webp 560w, /app/img/molestia-lumbar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="2.93" data-sube="1" data-src="/app/img/reemplazo-cruz.webp?v=2" data-srcset="/app/img/reemplazo-cruz-m.webp?v=2 560w, /app/img/reemplazo-cruz.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="2.92" style="left:50%;top:92.84%;width:93.6%;height:6.3%"></i>
+        <img decoding="async" class="luego" data-s="0.6" data-sube="1" data-src="/app/img/ejercicio.webp" data-srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="1.2" data-sube="0" data-src="/app/img/molestia-lumbar.webp" data-srcset="/app/img/molestia-lumbar-m.webp 560w, /app/img/molestia-lumbar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="1.65" data-sube="1" data-src="/app/img/reemplazo-cruz.webp?v=2" data-srcset="/app/img/reemplazo-cruz-m.webp?v=2 560w, /app/img/reemplazo-cruz.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <i class="toque" data-t="1.64" style="left:50%;top:92.84%;width:93.6%;height:6.3%"></i>
+        <img decoding="async" class="luego" data-s="2.1" data-sube="0" data-src="/app/img/maquina.webp" data-srcset="/app/img/maquina-m.webp 560w, /app/img/maquina.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="2.7" data-sube="0" data-src="/app/img/descanso.webp" data-srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,0.47" data-r="6.2,49.1,34,5,12"><div><b>Dosis mínima efectiva</b><em>Solo las series que necesitas para progresar, según la evidencia científica</em></div></div>
-      <div class="caja" data-v="0.05,0.47" data-r="7.5,61.6,41.7,4.35,99;51.3,61.6,41.3,4.35,99"><div><b>¿Cambió tu semana?</b><em>Pasas la sesión a otro día o la haces más corta</em></div></div>
-      <div class="caja" data-v="0.56,0.92" data-r="61.4,51.25,17.4,3.35,99"><div><b>Gimnasio completo, tu casa o un par de mancuernas</b><em>Marcas tu equipo y solo te aparecen ejercicios que puedes hacer</em></div></div>
-      <div class="caja" data-v="1,1.42" data-r="6.5,33.4,87,6.9,16"><div><b>Subes a 72.5 kg</b><em>La última vez completaste tus repeticiones y ya puedes con más</em></div></div>
-      <div class="caja" data-v="1.03,1.42" data-r="6.5,63.2,87,6.9,16"><div><b>Bajas a 6 kg</b><em>La última vez no llegaste a todas las repeticiones</em></div></div>
-      <div class="caja" data-v="1.5,1.77" data-r="2.4,66.15,26,2.6,99"><div><b>¿No sabes si lo haces bien?</b><em>Mira el ejercicio desde varios ángulos antes de empezar</em></div></div>
-      <div class="caja" data-v="1.82,2.1" data-r="47,70.85,47.1,3.15,99"><div><b>RIR: ¿cuántas te quedan?</b><em>Tenemos videos cortos que te explican este y otros términos</em></div></div>
-      <div class="caja" data-v="1.84,2.1" data-r="6.25,79.25,32.7,7.25,17"><div><b>72.5 kg en total</b><em>Ya incluye la barra de 20 kg y los discos de ambos lados</em></div></div>
-      <div class="caja" data-v="2.17,2.47" data-r="33.6,43,15.3,3.3,99;51.3,43,15.1,3.3,99"><div><b>¿Necesitas más descanso?</b><em>Agregas 15 segundos con un toque</em></div></div>
-      <div class="caja" data-v="2.19,2.47" data-sin-marco data-r="3,54.7,94,9.4"><div><b>Tu siguiente serie</b><em>Ves el peso y las repeticiones mientras descansas</em></div></div>
-      <div class="caja" data-v="2.53,2.67" data-r="3,30.05,94,4.9,14"><div><b>Se lo dices al coach</b><em>Lo abres en cualquier momento de tu sesión</em></div></div>
-      <div class="caja" data-v="2.76,2.89" data-r="40.7,38.3,17,9.2" data-sin-marco=""><div><b>Marcas dónde te duele</b><em>Puedes ver el cuerpo de frente o de espalda</em></div></div>
-      <div class="caja" data-v="2.98,3.28" data-r="32.8,68.2,5.4,2.49,99"><div><b>La cruz marca el cambio</b><em>Ahora vas en máquina y con 25 kg</em></div></div>
+      <div class="caja" data-v="0.05,0.57" data-r="6.2,49.1,34,5,12"><div><b>Dosis mínima efectiva</b><em>Solo las series que necesitas para progresar, según la evidencia científica</em></div></div>
+      <div class="caja" data-v=".67,1.17" data-r="6.25,79.25,32.7,7.25,17"><div><b>72.5 kg en total</b><em>Ya incluye la barra de 20 kg y los discos de ambos lados</em></div></div>
+      <div class="caja" data-v="1.27,1.62" data-sin-marco data-r="40.7,38.3,17,9.2"><div><b>Marcas la zona</b><em>Puedes ver el cuerpo de frente o de espalda</em></div></div>
+      <div class="caja" data-v="1.7,2.07" data-r="32.8,68.2,5.4,2.49,99"><div><b>La cruz marca el cambio</b><em>Ahora vas en máquina y con 25 kg</em></div></div>
+      <div class="caja" data-v="2.15,2.67" data-r="3.2,25,93.6,7.2,20"><div><b>Tu plan sigue igual</b><em>Haces las series y repeticiones que ya te tocaban</em></div></div>
+      <div class="caja" data-v="2.75,3.27" data-r="33.6,43,15.3,3.3,99;51.3,43,15.1,3.3,99"><div><b>¿Necesitas más?</b><em>Agregas 15 segundos con un toque</em></div></div>
     </div></div>
   </div>
 </section>
 
-<section class="demo-pista espejo" id="nutricion" data-fin="3.75" data-paradas=".28,.83,1.3,1.8,2.32,2.85,3.45" style="--fin:4.1;--luz:156,226,182" aria-label="Nutrición">
+<section class="demo-pista espejo" id="nutricion" data-fin="3.2" data-paradas=".28,.83,1.8,2.3,2.88" style="--fin:3.55;--luz:156,226,182" aria-label="Nutrición">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Nutrición<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg></span></div>
-    <div class="riel" aria-hidden="true"><b><span class="ju">Nutrición<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg></span></b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="riel" aria-hidden="true"><b><span class="ju">Nutrición<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg></span></b><i></i><i></i><i></i></div>
 
     <div class="textos">
-      <div class="escena" data-v="-1,0.6">
-        <h2>Cuánto te queda por comer hoy</h2>
-        <p>Ves las calorías, los macros y el agua de tu día en una sola pantalla. Así <strong>sabes qué puedes cenar</strong> sin sacar cuentas.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Pestaña Nutrición: 860 kcal restantes, macros y agua del día" width="786" height="1704">
+      <div class="escena" data-v="-1,.6">
+        <h2>Tu plan nutricional</h2>
+        <p>Con tus datos calculamos <strong>cuántas calorías comer para llegar a tu objetivo</strong>. Ese es tu punto de partida.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/objetivo.webp" srcset="/app/img/objetivo-m.webp 560w, /app/img/objetivo.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu objetivo: perder peso a ritmo moderado, con 2,100 kcal y macros calculados" width="786" height="1704">
       </div>
-      <div class="escena" data-v="0.6,1.05">
-        <h2>Cuéntale qué comiste</h2>
-        <p>Contar calorías cansa, y por eso muchos lo dejan. Aquí <strong>dictas o escribes lo que comiste</strong> y después le tomas una foto.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/voz.webp" srcset="/app/img/voz-m.webp 560w, /app/img/voz.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Registro por voz: hamburguesas de pavo con puré de camote, aguacate y pimiento" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="1.05,2">
-        <h2>Tómale una foto</h2>
-        <p>La app <strong>reconoce los ingredientes de tu plato</strong> y los completa con lo que le contaste.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/analizando.webp" srcset="/app/img/analizando-m.webp 560w, /app/img/analizando.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Foto del plato mientras la app separa los ingredientes" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="2,2.55">
-        <h2>Te pregunta lo que no se ve</h2>
-        <p>En una foto no se ve cuánto aceite usaste. Por eso <strong>te hacemos unas preguntas cortas</strong> antes de calcular.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/afinar.webp" srcset="/app/img/afinar-m.webp 560w, /app/img/afinar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Pregunta de la app: cómo se cocinó el pavo" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="2.55,3.1">
-        <h2>Revisas y registras</h2>
-        <p>Ves las calorías y los macros <strong>de cada ingrediente</strong>. Si algo no está bien, lo corriges antes de guardarlo.</p>
+      <div class="escena" data-v=".6,2.55">
+        <h2>Registra en segundos</h2>
+        <p>Dinos qué comiste y tómale una foto. <strong>Las calorías y los macros se calculan solos</strong>.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/comida.webp?v=7" srcset="/app/img/comida-m.webp?v=7 560w, /app/img/comida.webp?v=7 786w" sizes="(max-width:960px) 181px, 786px" alt="Resultado del registro: 610 kcal separadas por ingrediente" width="786" height="1704">
       </div>
-      <div class="escena" data-v="3.1,3.75">
-        <h2>Tu plan cambia contigo</h2>
-        <p>Cuando tu peso cambia, también cambia cuánto necesitas comer. <strong>Lo revisamos cada semana</strong> y te proponemos un ajuste.</p>
+      <div class="escena" data-v="2.55,3.2">
+        <h2>Tu plan se ajusta solo</h2>
+        <p>Cada semana revisamos tu peso y <strong>actualizamos tus calorías y tus macros</strong>. Tú decides si aceptas el cambio.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/ajuste.webp?v=2" srcset="/app/img/ajuste-m.webp?v=2 560w, /app/img/ajuste.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Propuesta de ajuste de 2,100 a 2,020 kcal al día" width="786" height="1704">
       </div>
     </div>
 
     <div class="campo" aria-hidden="true"><div class="rig">
       <div class="halo"></div>
-      <div class="pz solo-pc p-comidas" data-tilt="10,34,2,10" data-z="1.3" data-v="0.05,0.55" data-de="-60,30"><img width="739" height="520" loading="lazy" decoding="async" class="rec" src="/app/img/p-comidas.webp" alt=""></div>
+      <div class="pz p-anillos p-macros" data-tilt="0,-30,0,16" data-z="0.6" data-v="0.05,0.55" data-de="0,30"><svg viewBox="0 0 200 200"><g fill="none" stroke-linecap="round" transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="94" stroke="#122033" stroke-width="8"/><circle class="arco" cx="100" cy="100" r="94" stroke="#23D3FF" stroke-width="8" pathLength="100" stroke-dasharray="32 100"/><circle cx="100" cy="100" r="82" stroke="#122033" stroke-width="8"/><circle class="arco" cx="100" cy="100" r="82" stroke="#9CE2B6" stroke-width="8" pathLength="100" stroke-dasharray="17 100"/><circle cx="100" cy="100" r="70" stroke="#122033" stroke-width="8"/><circle class="arco" cx="100" cy="100" r="70" stroke="#FFC300" stroke-width="8" pathLength="100" stroke-dasharray="48 100"/></g></svg></div>
       <div class="pz p-ondas" data-v="0.65,1.02" data-de="0,10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="pz p-detec" data-v="1.07,1.98" data-de="60,20"><img width="640" height="640" loading="lazy" decoding="async" src="/app/img/plato-corte.webp" alt=""><b style="left:27%;top:27%">Aguacate</b><b style="left:65%;top:28%">Puré de camote</b><b style="left:19%;top:58%">Pimiento</b><b style="left:57%;top:74%">Hamburguesas de pavo</b></div>
-      <div class="pz p-g2 lejos" data-v="2.05,2.52" data-de="-20,-30" data-z="0.5"><svg viewBox="0 0 100 130"><defs><radialGradient id="ac2" cx=".36" cy=".62" r=".7"><stop offset="0" stop-color="#FFE58A"/><stop offset=".45" stop-color="#FFC300"/><stop offset="1" stop-color="#A86B00"/></radialGradient></defs><path d="M50 4C62 34 92 56 92 86a42 40 0 0 1-84 0C8 56 38 34 50 4Z" fill="url(#ac2)"/><path d="M26 82c0 14 8 24 20 28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg></div>
-      <div class="pz p-gota" data-tilt="0,24,0,-14" data-z="1.4" data-v="2.05,2.52" data-de="-30,40"><svg viewBox="0 0 100 130"><defs><radialGradient id="ac" cx=".36" cy=".62" r=".7"><stop offset="0" stop-color="#FFE58A"/><stop offset=".45" stop-color="#FFC300"/><stop offset="1" stop-color="#A86B00"/></radialGradient></defs><path d="M50 4C62 34 92 56 92 86a42 40 0 0 1-84 0C8 56 38 34 50 4Z" fill="url(#ac)"/><path d="M26 82c0 14 8 24 20 28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg><p><b>120 kcal</b>Lo que suma una cucharada de aceite</p></div>
-      <div class="pz solo-pc p-prom" data-tilt="10,34,2,10" data-z="1.3" data-v="3.18,99" data-de="-60,30"><img width="723" height="317" loading="lazy" decoding="async" class="rec" src="/app/img/p-prom.webp" alt=""></div>
-      <div class="pz solo-movil p-anillos p-macros" data-tilt="0,-30,0,16" data-z="0.6" data-v="2.6,3.07" data-de="0,30"><svg viewBox="0 0 200 200"><g fill="none" stroke-linecap="round" transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="94" stroke="#122033" stroke-width="8"/><circle class="arco" cx="100" cy="100" r="94" stroke="#23D3FF" stroke-width="8" pathLength="100" stroke-dasharray="32 100"/><circle cx="100" cy="100" r="82" stroke="#122033" stroke-width="8"/><circle class="arco" cx="100" cy="100" r="82" stroke="#9CE2B6" stroke-width="8" pathLength="100" stroke-dasharray="17 100"/><circle cx="100" cy="100" r="70" stroke="#122033" stroke-width="8"/><circle class="arco" cx="100" cy="100" r="70" stroke="#FFC300" stroke-width="8" pathLength="100" stroke-dasharray="48 100"/></g></svg></div>
-      <div class="pz solo-movil p-curva" data-tilt="14,34,4,10" data-z="0.8" data-v="3.15,99" data-de="-40,20"><svg viewBox="0 0 330 200" fill="none"><defs><linearGradient id="cu" x2="0" y2="1"><stop stop-color="#23D3FF" stop-opacity=".34"/><stop offset="1" stop-color="#23D3FF" stop-opacity="0"/></linearGradient></defs><path d="M4 22C50 26 62 60 104 62s54 18 92 46 70 40 130 48V200H4Z" fill="url(#cu)"/><path class="traza" d="M4 22C50 26 62 60 104 62s54 18 92 46 70 40 130 48" stroke="#23D3FF" stroke-width="5" stroke-linecap="round" pathLength="100"/><g fill="#fff"><circle cx="30" cy="30" r="5"/><circle cx="62" cy="44" r="5"/><circle cx="104" cy="62" r="5"/><circle cx="150" cy="78" r="5"/><circle cx="196" cy="108" r="5"/><circle cx="250" cy="136" r="5"/></g></svg></div>
+      <div class="pz p-detec" data-v="1.07,2.02" data-de="60,20"><img width="640" height="640" loading="lazy" decoding="async" src="/app/img/plato-corte.webp" alt=""><b style="left:27%;top:27%">Aguacate</b><b style="left:65%;top:28%">Puré de camote</b><b style="left:19%;top:58%">Pimiento</b><b style="left:57%;top:74%">Hamburguesas de pavo</b></div>
+      <div class="pz solo-pc p-comidas" data-tilt="10,34,2,10" data-z="1.3" data-v="2.1,2.52" data-de="-60,30"><img width="739" height="520" loading="lazy" decoding="async" class="rec" src="/app/img/p-comidas.webp" alt=""></div>
+      <div class="pz solo-pc p-prom" data-tilt="10,34,2,10" data-z="1.3" data-v="2.62,99" data-de="-60,30"><img width="723" height="317" loading="lazy" decoding="async" class="rec" src="/app/img/p-prom.webp" alt=""></div>
+      <div class="pz solo-movil p-curva" data-tilt="14,34,4,10" data-z="0.8" data-v="2.62,99" data-de="-40,20"><svg viewBox="0 0 330 200" fill="none"><defs><linearGradient id="cu" x2="0" y2="1"><stop stop-color="#23D3FF" stop-opacity=".34"/><stop offset="1" stop-color="#23D3FF" stop-opacity="0"/></linearGradient></defs><path d="M4 22C50 26 62 60 104 62s54 18 92 46 70 40 130 48V200H4Z" fill="url(#cu)"/><path class="traza" d="M4 22C50 26 62 60 104 62s54 18 92 46 70 40 130 48" stroke="#23D3FF" stroke-width="5" stroke-linecap="round" pathLength="100"/><g fill="#fff"><circle cx="30" cy="30" r="5"/><circle cx="62" cy="44" r="5"/><circle cx="104" cy="62" r="5"/><circle cx="150" cy="78" r="5"/><circle cx="196" cy="108" r="5"/><circle cx="250" cy="136" r="5"/></g></svg></div>
       <div class="tel"><div class="pant">
-        <img decoding="async" data-s="0" data-sube="0" loading="lazy" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/objetivo.webp" data-srcset="/app/img/objetivo-m.webp 560w, /app/img/objetivo.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="0.6" data-sube="0" data-src="/app/img/voz.webp" data-srcset="/app/img/voz-m.webp 560w, /app/img/voz.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="0.59" style="left:33.7%;top:56.6%;width:63%;height:6.4%"></i>
         <i class="toque" data-t="1.04" style="left:50%;top:92.25%;width:87.6%;height:6.1%"></i>
         <img decoding="async" class="luego" data-s="1.05" data-sube="0" data-src="/app/img/camara.webp" data-srcset="/app/img/camara-m.webp 560w, /app/img/camara.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <i class="toque" data-t="1.49" style="left:50%;top:89.4%;width:20.4%;height:9.41%"></i>
         <img decoding="async" class="luego" data-s="1.5" data-sube="0" data-src="/app/img/analizando.webp" data-srcset="/app/img/analizando-m.webp 560w, /app/img/analizando.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <div class="marcas" data-v="1.52,2"><i style="left:37.6%;top:38.7%"></i><i style="left:60.3%;top:38.3%"></i><i style="left:33.8%;top:48.2%"></i><i style="left:53%;top:51.4%"></i><u></u></div>
-        <img decoding="async" class="luego" data-s="2" data-sube="0" data-src="/app/img/afinar.webp" data-srcset="/app/img/afinar-m.webp 560w, /app/img/afinar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="2.54" style="left:50%;top:92.25%;width:87.6%;height:6.1%"></i>
-        <img decoding="async" class="luego" data-s="2.55" data-sube="0" data-src="/app/img/comida.webp?v=7" data-srcset="/app/img/comida-m.webp?v=7 560w, /app/img/comida.webp?v=7 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="3.09" style="left:50%;top:92.25%;width:87.6%;height:6.1%"></i>
-        <img decoding="async" class="luego" data-s="3.1" data-sube="1" data-src="/app/img/ajuste.webp?v=2" data-srcset="/app/img/ajuste-m.webp?v=2 560w, /app/img/ajuste.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="3.67" style="left:50%;top:82.5%;width:83%;height:6.1%"></i>
+        <div class="marcas" data-v="1.52,2.02"><i style="left:37.6%;top:38.7%"></i><i style="left:60.3%;top:38.3%"></i><i style="left:33.8%;top:48.2%"></i><i style="left:53%;top:51.4%"></i><u></u></div>
+        <img decoding="async" class="luego" data-s="2.05" data-sube="0" data-src="/app/img/comida.webp?v=7" data-srcset="/app/img/comida-m.webp?v=7 560w, /app/img/comida.webp?v=7 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="2.55" data-sube="1" data-src="/app/img/ajuste.webp?v=2" data-srcset="/app/img/ajuste-m.webp?v=2 560w, /app/img/ajuste.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,0.55" data-r="3,34.6,95.6,17.6,22"><div><b>Se actualiza con cada comida</b><em>Registras el almuerzo y ves cuánto te queda para la cena</em></div></div>
-      <div class="caja" data-v="0.66,1.02" data-r="5,31,80,15,14"><div><b>Habla como siempre</b><em>No tienes que buscar cada alimento en una lista</em></div></div>
-      <div class="caja" data-v="1.1,1.47" data-r="7.7,13,84.6,4.4,12"><div><b>¿Viene en paquete?</b><em>Escaneas el código de barras o la etiqueta nutricional</em></div></div>
-      <div class="caja" data-v="2.1,2.52" data-sin-marco data-r="6.5,32.3,42.5,13.8"><div><b>¿A la plancha o frito?</b><em>El mismo plato cambia de calorías según cómo se cocinó</em></div></div>
-      <div class="caja" data-v="2.6,3.07" data-r="19,28.2,37.5,8.2,14"><div><b>610 kcal en este plato</b><em>Al registrarlo, se descuentan de lo que te queda hoy</em></div></div>
-      <div class="caja" data-v="2.63,3.07" data-r="5,60.2,90,9.2,14"><div><b>¿Comiste solo la mitad?</b><em>Cambias la cantidad y la app vuelve a calcular</em></div></div>
-      <div class="caja" data-v="3.15,3.72" data-r="8,35.6,84,9.6,14"><div><b>De 2,100 a 2,020 kcal</b><em>Lo calculamos con lo que comiste y cómo cambió tu peso</em></div></div>
-      <div class="caja" data-v="3.18,3.72" data-r="8.15,72.5,83.7,5.5,99;8.15,79.55,83.7,6.15,99"><div><b>Siempre decides tú</b><em>Aceptas el ajuste o te quedas con tus calorías de antes</em></div></div>
+      <div class="caja" data-v="0.05,0.55" data-r="3.5,73.7,92.8,10.2,20"><div><b>Tu punto de partida</b><em>Sale de tu peso, tu meta y el ritmo que elijas</em></div></div>
+      <div class="caja" data-v=".66,1.02" data-r="5,31,80,15,14"><div><b>Habla como siempre</b><em>No tienes que buscar cada alimento en una lista</em></div></div>
+      <div class="caja" data-v="2.1,2.52" data-r="19,28.2,37.5,8.2,14"><div><b>610 kcal en este plato</b><em>Las ves por ingrediente y puedes corregirlas</em></div></div>
+      <div class="caja" data-v="2.62,3.17" data-r="8,35.6,84,9.6,14"><div><b>De 2,100 a 2,020 kcal</b><em>Lo calculamos con lo que comiste y cómo cambió tu peso</em></div></div>
     </div></div>
   </div>
 </section>
 
-<section class="demo-pista" id="suplementos" data-fin="3.2" data-paradas=".28,.9,1.55,2.15,2.82" style="--fin:3.55;--luz:35,211,255" aria-label="Suplementos">
+<section class="demo-pista" id="coach" data-fin="2.72" data-paradas=".3,.93,1.74,2.42" style="--fin:3.07;--luz:90,140,255" aria-label="Coach con inteligencia artificial">
   <div class="escenario">
-    <div class="nombre" aria-hidden="true"><span class="ju">Suplementos<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg></span></div>
-    <div class="riel" aria-hidden="true"><b><span class="ju">Suplementos<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg></span></b><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nombre" aria-hidden="true"><span class="ju">Coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span></div>
+    <div class="riel" aria-hidden="true"><b><span class="ju">Coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span></b><i></i><i></i><i></i><i></i></div>
 
     <div class="textos">
-      <div class="escena" data-v="-1,0.6">
-        <h2>¿Ya tomaste la creatina?</h2>
-        <p>Cuando tomas varias cosas, es normal olvidar alguna. La app <strong>las ordena por horario</strong> y te muestra cuáles faltan.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Suplementos del día ordenados: al despertar, con el almuerzo, antes de entrenar y antes de dormir" width="786" height="1704">
+      <div class="escena" data-v="-1,.62">
+        <h2>¿Poco tiempo?</h2>
+        <p>Tu coach <strong>acorta la sesión de hoy</strong> a los minutos que tienes.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/acortar.webp" srcset="/app/img/acortar-m.webp 560w, /app/img/acortar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Cuánto tiempo tienes hoy: 20, 30 o 45 minutos" width="786" height="1704">
       </div>
-      <div class="escena" data-v="0.6,1.22">
-        <h2>Te avisa cuando toca</h2>
-        <p>El aviso llega a tu pantalla bloqueada y <strong>registras la toma desde ahí</strong>, sin abrir la app.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/aviso.webp?v=2" srcset="/app/img/aviso-m.webp?v=2 560w, /app/img/aviso.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Aviso en la pantalla bloqueada: antes de entrenar, electrolitos, un sobre" width="786" height="1704">
+      <div class="escena" data-v=".62,1.24">
+        <h2>¿Vacaciones?</h2>
+        <p>Tu coach te arma <strong>un plan especial para esos días</strong>, con el equipo que vas a tener.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/viaje-3.webp" srcset="/app/img/viaje-3-m.webp 560w, /app/img/viaje-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Programa de viaje con cuatro entrenamientos" width="786" height="1704">
       </div>
-      <div class="escena" data-v="1.22,1.9">
-        <h2>Mira tu constancia</h2>
-        <p>Es difícil acordarte de lo que tomaste hace dos semanas. En el calendario ves <strong>qué días cumpliste y cuáles se te pasaron</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/suplemento.webp" srcset="/app/img/suplemento-m.webp 560w, /app/img/suplemento.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Creatina: 29 de 31 días cumplidos" width="786" height="1704">
+      <div class="escena" data-v="1.24,2.1">
+        <h2>¿Restaurante?</h2>
+        <p>Tu coach te <strong>recomienda qué pedir</strong> cuando sales a comer.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/restaurante.webp?v=5" srcset="/app/img/restaurante-m.webp?v=5 560w, /app/img/restaurante.webp?v=5 786w" sizes="(max-width:960px) 181px, 786px" alt="Sugerencia del coach: carne asada con arroz, unas 800 kcal" width="786" height="1704">
       </div>
-      <div class="escena" data-v="1.9,2.5">
-        <h2 class="larga">¿Péptidos o<br>terapia hormonal?</h2>
-        <p>Si tu médico te los recetó, también van aquí. Anotas la dosis de tu receta y <strong>la app te avisa el día que toca</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/con-receta.webp" srcset="/app/img/con-receta-m.webp 560w, /app/img/con-receta.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Añadir con receta médica: medicamento, péptido o terapia hormonal" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="2.5,3.2">
-        <h2>Alterna el sitio de aplicación</h2>
-        <p>Usar siempre el mismo punto puede irritar la piel. <strong>La app guarda dónde fue cada aplicación</strong> para que alternes.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/zonas.webp?v=2" srcset="/app/img/zonas-m.webp?v=2 560w, /app/img/zonas.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Historial de aplicaciones por zona y figura para elegir la de hoy" width="786" height="1704">
+      <div class="escena" data-v="2.1,2.72">
+        <h2>¿Alcohol o eventos?</h2>
+        <p>Tu coach <strong>ajusta tu semana</strong> si tomaste alcohol o comiste de más.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/exceso-3.webp" srcset="/app/img/exceso-3-m.webp 560w, /app/img/exceso-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Ajuste de calorías de lunes a viernes después del fin de semana" width="786" height="1704">
       </div>
     </div>
 
     <div class="campo" aria-hidden="true"><div class="rig">
       <div class="halo"></div>
-      <div class="pz p-sup s1 lejos" data-v="0,0.56" data-de="60,40" data-z=".5" data-giro="-24"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-capsula.svg" alt=""></div>
-      <div class="pz p-sup s2" data-v="0.02,0.56" data-de="60,40" data-z="1.8" data-giro="16"><img width="40" height="44" loading="lazy" decoding="async" src="/app/img/frasco.svg" alt=""></div>
-      <div class="pz p-sup s3" data-v="0.04,0.56" data-de="60,40" data-z="1.1" data-giro="34"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-pildora.svg" alt=""></div>
-      <div class="pz p-sup s4" data-v="0.66,1.18" data-de="60,40" data-z="1.6" data-giro="-20"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-sobre.svg" alt=""></div>
-      <div class="pz p-sup s5 lejos" data-v="0.64,1.18" data-de="60,40" data-z=".5" data-giro="30"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-capsula.svg" alt=""></div>
-      <div class="pz p-sup s6" data-v="1.28,1.86" data-de="60,40" data-z=".8" data-giro="-14"><img width="40" height="44" loading="lazy" decoding="async" src="/app/img/frasco.svg" alt=""></div>
-      <div class="pz p-sup s7" data-v="1.96,2.46" data-de="60,40" data-z="1.7" data-giro="14"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-jeringa.svg" alt=""></div>
-      <div class="pz p-sup s8 lejos" data-v="1.94,2.46" data-de="60,40" data-z=".6" data-giro="-12"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-bomba.svg" alt=""></div>
+      <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v="0.05,.58" data-de="40,24"><p>Hoy solo tengo 30 minutos</p></div>
+      <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v=".67,1.2" data-de="40,24"><p>Me voy de viaje nueve días</p></div>
+      <div class="pz p-menu" data-tilt="16,-38,2,-12" data-z="1.5" data-v="1.52,2.06" data-de="60,40"><b>Menú</b><ul><li class="ok"><span>Carne asada con arroz<svg viewBox="0 0 200 45" fill="none"><path d="M178 8C130-1 20 0 8 21C0 40 70 44 110 43C165 42 197 34 194 21C191 8 140 3 96 4" stroke="#0A7FA6" stroke-width="2.6" stroke-linecap="round" pathLength="100"/></svg></span></li><li>Costillas con papas fritas</li><li>Lasaña de la casa</li></ul></div>
+      <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v="2.15,99" data-de="40,24"><p>Me tomé unos tragos, ¿qué hago?</p></div>
       <div class="tel"><div class="pant">
-        <img decoding="async" data-s="0" data-sube="0" loading="lazy" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="0.62" data-sube="1" data-src="/app/img/aviso.webp?v=2" data-srcset="/app/img/aviso-m.webp?v=2 560w, /app/img/aviso.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="1.24" data-sube="0" data-src="/app/img/suplemento.webp" data-srcset="/app/img/suplemento-m.webp 560w, /app/img/suplemento.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="1.9" data-sube="0" data-src="/app/img/con-receta.webp" data-srcset="/app/img/con-receta-m.webp 560w, /app/img/con-receta.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="2.5" data-sube="1" data-src="/app/img/zonas.webp?v=2" data-srcset="/app/img/zonas-m.webp?v=2 560w, /app/img/zonas.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="1.23" style="left:28.2%;top:83%;width:42%;height:6%"></i>
-        <i class="toque" data-t="2.49" style="left:50%;top:53.4%;width:25%;height:9.5%"></i>
+        <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/acortar.webp" data-srcset="/app/img/acortar-m.webp 560w, /app/img/acortar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="0.62" data-sube="0" data-src="/app/img/viaje-3.webp" data-srcset="/app/img/viaje-3-m.webp 560w, /app/img/viaje-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="1.24" data-sube="0" data-src="/app/img/restaurante-base.webp" data-srcset="/app/img/restaurante-base-m.webp 560w, /app/img/restaurante-base.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <svg class="vivo luego" viewBox="0 0 393 852"><g class="aros" transform="translate(20 225.6) scale(1.1538)" fill="none"><g class="seg" stroke-width="2.5" stroke-linecap="round"><path d="M65.0 5.0A60 60 0 0 1 69.3 5.2"/><path d="M72.8 5.5A60 60 0 0 1 77.1 6.2"/><path d="M80.5 7.0A60 60 0 0 1 84.7 8.3"/><path d="M88.0 9.6A60 60 0 0 1 91.9 11.4"/><path d="M95.0 13.0A60 60 0 0 1 98.7 15.3"/><path d="M101.5 17.4A60 60 0 0 1 104.9 20.1"/><path d="M107.4 22.6A60 60 0 0 1 110.4 25.7"/><path d="M112.6 28.5A60 60 0 0 1 115.1 32.0"/><path d="M117.0 35.0A60 60 0 0 1 119.0 38.8"/><path d="M120.4 42.0A60 60 0 0 1 121.9 46.1"/><path d="M123.0 49.5A60 60 0 0 1 123.9 53.7"/><path d="M124.5 57.2A60 60 0 0 1 124.9 61.5"/><path d="M125.0 65.0A60 60 0 0 1 124.8 69.3"/><path d="M124.5 72.8A60 60 0 0 1 123.8 77.1"/><path d="M123.0 80.5A60 60 0 0 1 121.7 84.7"/><path d="M120.4 88.0A60 60 0 0 1 118.6 91.9"/><path d="M117.0 95.0A60 60 0 0 1 114.7 98.7"/><path d="M112.6 101.5A60 60 0 0 1 109.9 104.9"/><path d="M107.4 107.4A60 60 0 0 1 104.3 110.4"/><path d="M101.5 112.6A60 60 0 0 1 98.0 115.1"/><path d="M95.0 117.0A60 60 0 0 1 91.2 119.0"/><path d="M88.0 120.4A60 60 0 0 1 83.9 121.9"/><path d="M80.5 123.0A60 60 0 0 1 76.3 123.9"/><path d="M72.8 124.5A60 60 0 0 1 68.5 124.9"/><path d="M65.0 125.0A60 60 0 0 1 60.7 124.8"/><path d="M57.2 124.5A60 60 0 0 1 52.9 123.8"/><path d="M49.5 123.0A60 60 0 0 1 45.3 121.7"/><path d="M42.0 120.4A60 60 0 0 1 38.1 118.6"/><path d="M35.0 117.0A60 60 0 0 1 31.3 114.7"/><path d="M28.5 112.6A60 60 0 0 1 25.1 109.9"/><path d="M22.6 107.4A60 60 0 0 1 19.6 104.3"/><path d="M17.4 101.5A60 60 0 0 1 14.9 98.0"/><path d="M13.0 95.0A60 60 0 0 1 11.0 91.2"/><path d="M9.6 88.0A60 60 0 0 1 8.1 83.9"/><path d="M7.0 80.5A60 60 0 0 1 6.1 76.3"/><path d="M5.5 72.8A60 60 0 0 1 5.1 68.5"/><path d="M5.0 65.0A60 60 0 0 1 5.2 60.7"/><path d="M5.5 57.2A60 60 0 0 1 6.2 52.9"/><path d="M7.0 49.5A60 60 0 0 1 8.3 45.3"/><path d="M9.6 42.0A60 60 0 0 1 11.4 38.1"/><path d="M13.0 35.0A60 60 0 0 1 15.3 31.3"/><path d="M17.4 28.5A60 60 0 0 1 20.1 25.1"/><path d="M22.6 22.6A60 60 0 0 1 25.7 19.6"/><path d="M28.5 17.4A60 60 0 0 1 32.0 14.9"/><path d="M35.0 13.0A60 60 0 0 1 38.8 11.0"/><path d="M42.0 9.6A60 60 0 0 1 46.1 8.1"/><path d="M49.5 7.0A60 60 0 0 1 53.7 6.1"/><path d="M57.2 5.5A60 60 0 0 1 61.5 5.1"/></g><g transform="rotate(-90 65 65) translate(65 65)" stroke-width="8" stroke-linecap="round"><circle r="50" stroke="#1A2538"/><circle class="t" r="50" stroke="#23D3FF"/><circle class="a" r="50" stroke="#454D5B"/><circle r="38" stroke="#1A2538"/><circle class="t" r="38" stroke="#9CE2B6"/><circle class="a" r="38" stroke="#454D5B"/><circle r="26" stroke="#1A2538"/><circle class="t" r="26" stroke="#FFC300"/><circle class="a" r="26" stroke="#454D5B"/></g></g><text x="186" y="249.5" class="g q">Te quedan</text><text x="185" y="283" class="k"><tspan>860</tspan><tspan class="u" dx="4">kcal</tspan></text><circle cx="190" cy="307" r="4" fill="#23D3FF"/><text x="200" y="311" class="g">Proteína</text><text x="373" y="311" text-anchor="end" class="m">faltan 88 g</text><circle cx="190" cy="331" r="4" fill="#9CE2B6"/><text x="200" y="335" class="g">Carbos</text><text x="373" y="335" text-anchor="end" class="m">faltan 75 g</text><circle cx="190" cy="355" r="4" fill="#FFC300"/><text x="200" y="359" class="g">Grasas</text><text x="373" y="359" text-anchor="end" class="m">faltan 23 g</text><g class="p" data-i="0"><rect x="12.7" y="392.3" width="367.6" height="79.8" rx="19.5"/><circle cx="355" cy="432.2" r="10"/></g><g class="p" data-i="1"><rect x="12.7" y="481.5" width="367.6" height="61.800000000000004" rx="19.5"/><circle cx="355" cy="512.3" r="10"/></g><g class="p" data-i="2"><rect x="12.7" y="552.6" width="367.6" height="61.800000000000004" rx="19.5"/><circle cx="355" cy="583.5" r="10"/></g></svg>
+        <i class="toque fila" data-t="1.56" style="left:50%;top:50.7%;width:93.9%;height:9.5%"></i>
+        <img decoding="async" class="luego" data-s="2.1" data-sube="0" data-src="/app/img/exceso-3.webp" data-srcset="/app/img/exceso-3-m.webp 560w, /app/img/exceso-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,0.55" data-r="70.7,65.15,25.1,4.25,99"><div><b>Esto te toca ahora</b><em>Lo tomas, lo registras y ves qué sigue</em></div></div>
-      <div class="caja" data-v="0.68,1.16" data-r="51.1,80.3,41.1,5.65,19"><div><b>¿Ahora no puedes?</b><em>Lo pospones y te avisamos en 30 minutos</em></div></div>
-      <div class="caja" data-v="1.32,1.87" data-r="5.5,40.2,89,14.6,16"><div><b>29 de 31 días</b><em>Fallar dos días es normal. Lo importante es retomar</em></div></div>
-      <div class="caja" data-v="2,2.46" data-r="3,43,94.4,15.5,18"><div><b>Siempre con receta</b><em>La app no receta ni cambia la dosis que indicó tu médico</em></div></div>
-      <div class="caja" data-v="2.6,3.17" data-sin-marco data-r="7,38,86,22"><div><b>Un historial para tu médico</b><em>Puede ver la fecha y el sitio de cada aplicación</em></div></div>
-      <div class="caja" data-v="2.6,3.17" data-sin-marco data-r="53.4,83.7,39.5,5.7"><div><b>Hoy toca el muslo derecho</b><em>Es la zona que lleva más tiempo sin usarse</em></div></div>
+      <div class="caja" data-v="0.05,.58" data-r="35.4,27.3,29.2,7.2,16"><div><b>Solo cambia lo de hoy</b><em>El resto de tu programa sigue igual</em></div></div>
+      <div class="caja" data-v=".67,1.2" data-r="4.8,50.6,90.5,6.4,16"><div><b>¿Quieres sumar cardio?</b><em>Lo agregamos a la misma sesión</em></div></div>
+      <div class="caja" data-v="1.52,2.06" data-r="45,27.3,38,6.9"><div><b>Compara antes de pedir</b><em>Tocas un plato y ves cuántas calorías te quedarían</em></div></div>
+      <div class="caja" data-v="2.15,2.69" data-r="4.7,71.55,90.7,4.4,14"><div><b>Tu proteína no baja</b><em>Así cuidas tu músculo mientras ajustas las calorías</em></div></div>
     </div></div>
   </div>
 </section>
 
-<section class="demo-pista espejo" id="progreso" data-fin="3.6" data-paradas=".28,.8,1.2,1.65,2.13,2.65,3.25" style="--fin:3.95;--luz:35,211,255" aria-label="Progreso">
+<section class="demo-pista espejo" id="progreso" data-fin="1.24" data-paradas=".3,.93" style="--fin:1.59;--luz:35,211,255" aria-label="Progreso">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Progreso<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg></span></div>
-    <div class="riel" aria-hidden="true"><b><span class="ju">Progreso<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg></span></b><i></i><i></i><i></i><i></i></div>
+    <div class="riel" aria-hidden="true"><b><span class="ju">Progreso<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg></span></b><i></i><i></i></div>
 
     <div class="textos">
-      <div class="escena" data-v="-1,0.6">
-        <h2>La balanza no lo cuenta todo</h2>
-        <p>Un día subes medio kilo y parece que nada funciona. Es normal. Por eso te mostramos <strong>tu tendencia y cuánto te falta</strong> para tu meta.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/cuerpo-tab.webp" srcset="/app/img/cuerpo-tab-m.webp 560w, /app/img/cuerpo-tab.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Progreso del cuerpo: 55% de la meta completado y la tendencia de peso" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="0.6,1.9">
+      <div class="escena" data-v="-1,.62">
         <h2>Todo se integra</h2>
-        <p>Tu sueño, tus pasos, tu pulso y tu VO2 máx <strong>en un solo lugar</strong>. Llegan por Apple Health en iPhone y por Health Connect en Android.</p>
+        <p>Tu sueño, tus pasos y tu pulso <strong>en un solo lugar</strong>. Llegan por Apple Health en iPhone y por Health Connect en Android.</p>
         <div class="conecta-m"><img decoding="async" src="/app/img/logo-salud.webp" alt="Apple Health" width="34" height="34" loading="lazy"><img decoding="async" src="/app/img/logo-health-connect.webp" alt="Health Connect" width="34" height="34" loading="lazy"><img decoding="async" src="/app/img/logo-whoop.webp" alt="WHOOP" width="34" height="34" loading="lazy"><img decoding="async" src="/app/img/logo-garmin.svg" alt="Garmin" width="34" height="34" loading="lazy"><img decoding="async" src="/app/img/logo-oura.webp" alt="Oura" width="34" height="34" loading="lazy"><img decoding="async" src="/app/img/logo-strava.webp" alt="Strava" width="34" height="34" loading="lazy"></div>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/actividad.webp" srcset="/app/img/actividad-m.webp 560w, /app/img/actividad.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Actividad: pasos del mes y sueño de anoche con sus fases" width="786" height="1704">
       </div>
-      <div class="escena" data-v="1.9,2.95">
+      <div class="escena" data-v=".62,1.24">
         <h2>¿Qué músculo se queda atrás?</h2>
-        <p>Puedes entrenar mucho y descuidar un músculo sin darte cuenta. Aquí ves <strong>cuánto trabajas cada uno y su nivel</strong>.</p>
+        <p>Ves <strong>cuánto trabajas cada uno y su nivel</strong>, para que no descuides ninguno.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/ranking-musculos.webp" srcset="/app/img/ranking-musculos-m.webp 560w, /app/img/ranking-musculos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Nivel de fuerza de cada músculo sobre la figura del cuerpo" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="2.95,3.6">
-        <h2>Sabes qué te falta para subir</h2>
-        <p>Para subir de nivel necesitas una meta clara. La app te dice <strong>con cuánto peso y cuántas repeticiones</strong> lo logras.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/ranking-ejercicio.webp" srcset="/app/img/ranking-ejercicio-m.webp 560w, /app/img/ranking-ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Para llegar al nivel 5 en press inclinado: 8 repeticiones con 29 kg" width="786" height="1704">
       </div>
     </div>
 
     <div class="campo" aria-hidden="true"><div class="rig">
       <div class="halo"></div>
-      <div class="pz solo-pc p-conecta" data-tilt="8,20,0,8" data-v="0.66,1.85" data-de="-60,30" data-z="1.3"><div class="par"><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-salud.webp" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-health-connect.webp" alt=""></div><b>Apple&nbsp;Health y Health&nbsp;Connect</b><div><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-whoop.webp" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-garmin.svg" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-oura.webp" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-strava.webp" alt=""></div></div>
-      <div class="pz solo-pc p-fuerza" data-tilt="12,34,2,12" data-z="1.3" data-v="2.4,2.9" data-de="-70,30"><img width="739" height="750" loading="lazy" decoding="async" class="rec" src="/app/img/p-fuerza.webp" alt=""></div>
-      <div class="pz solo-pc p-rango" data-tilt="12,34,2,12" data-z="1.3" data-v="3.02,99" data-de="-70,30"><img width="739" height="765" loading="lazy" decoding="async" class="rec" src="/app/img/p-rango.webp" alt=""></div>
+      <div class="pz solo-pc p-conecta" data-tilt="8,20,0,8" data-v="0.05,.58" data-de="-60,30" data-z="1.3"><div class="par"><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-salud.webp" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-health-connect.webp" alt=""></div><b>Apple&nbsp;Health y Health&nbsp;Connect</b><div><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-whoop.webp" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-garmin.svg" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-oura.webp" alt=""><img width="256" height="256" loading="lazy" decoding="async" src="/app/img/logo-strava.webp" alt=""></div></div>
+      <div class="pz solo-pc p-fuerza" data-tilt="12,34,2,12" data-z="1.3" data-v=".68,99" data-de="-70,30"><img width="739" height="750" loading="lazy" decoding="async" class="rec" src="/app/img/p-fuerza.webp" alt=""></div>
       <div class="tel"><div class="pant">
-        <img decoding="async" data-s="0" data-sube="0" loading="lazy" src="/app/img/cuerpo-tab.webp" srcset="/app/img/cuerpo-tab-m.webp 560w, /app/img/cuerpo-tab.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="0.6" data-sube="0" data-src="/app/img/actividad.webp" data-srcset="/app/img/actividad-m.webp 560w, /app/img/actividad.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <div class="rollo luego" data-v="0.78,1.74"><img decoding="async" data-src="/app/img/metricas.webp" data-srcset="/app/img/metricas-m.webp 460w, /app/img/metricas.webp 640w" sizes="(max-width:960px) 147px, 640px" alt=""><img decoding="async" class="est" data-src="/app/img/barra-estado.webp" alt=""><img decoding="async" class="nav" data-src="/app/img/barra-app.webp" alt=""></div>
-        <i class="toque" data-t="0.59" style="left:81.6%;top:16.6%;width:29%;height:4%"></i>
-        <img decoding="async" class="luego" data-s="1.9" data-sube="0" data-src="/app/img/progreso.webp" data-srcset="/app/img/progreso-m.webp 560w, /app/img/progreso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="2.35" data-sube="0" data-src="/app/img/ranking-musculos.webp" data-srcset="/app/img/ranking-musculos-m.webp 560w, /app/img/ranking-musculos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="2.34" style="left:50%;top:23.5%;width:94%;height:5.9%"></i>
-        <img decoding="async" class="luego" data-s="2.95" data-sube="0" data-src="/app/img/ranking-ejercicio.webp" data-srcset="/app/img/ranking-ejercicio-m.webp 560w, /app/img/ranking-ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque" data-t="2.94" style="left:89.5%;top:38%;width:17%;height:5%"></i>
+        <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/actividad.webp" data-srcset="/app/img/actividad-m.webp 560w, /app/img/actividad.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="0.62" data-sube="0" data-src="/app/img/ranking-musculos.webp" data-srcset="/app/img/ranking-musculos-m.webp 560w, /app/img/ranking-musculos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,0.55" data-r="3,20.55,94.2,24.75,22"><div><b>¿Cuándo llegas a tu meta?</b><em>Te damos una fecha estimada según tu propio ritmo</em></div></div>
-      <div class="caja" data-v="1.95,2.3" data-r="39,67.4,22,6.6,14"><div><b>Brazos: 8 series</b><em>Es lo que menos trabajaste esta semana</em></div></div>
-      <div class="caja" data-v="2.4,2.9" data-r="28.5,24.55,68.8,4.3,10"><div><b>61% del camino al Nivel 4</b><em>Ves cuánto avanzas, aunque todavía no subas de nivel</em></div></div>
-      <div class="caja" data-v="3.02,3.57" data-r="4.5,63,91,8.6,14"><div><b>De 27.5 a 29 kg</b><em>Con 8 repeticiones de ese peso llegas al Nivel 5</em></div></div>
+      <div class="caja" data-v=".68,1.21" data-r="28.5,24.55,68.8,4.3,10"><div><b>61% del camino al Nivel 4</b><em>Ves cuánto avanzas, aunque todavía no subas de nivel</em></div></div>
     </div></div>
   </div>
 </section>
 
-<section class="demo-pista" id="coach" data-fin="7.22" data-paradas=".15,.6,1.03,1.46,1.84,2.22,2.65,3.04,3.43,3.8,4.18,4.62,5.1,5.6,6.02,6.46,6.94" style="--fin:7.57;--luz:90,140,255" aria-label="Coach con inteligencia artificial">
+<section class="demo-pista" id="suplementos" data-fin="1.86" data-paradas=".3,.93,1.55" style="--fin:2.21;--luz:35,211,255" aria-label="Suplementos">
   <div class="escenario">
-    <div class="nombre" aria-hidden="true"><span class="ju">Coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span></div>
-    <div class="riel" aria-hidden="true"><b><span class="ju">Coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span></b><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nombre" aria-hidden="true"><span class="ju">Suplementos<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg></span></div>
+    <div class="riel" aria-hidden="true"><b><span class="ju">Suplementos<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg></span></b><i></i><i></i><i></i></div>
 
     <div class="textos">
-      <div class="escena" data-v="-1,.4">
-        <h2>Cuéntale qué cambió</h2>
-        <p>Un viaje, una cena o unos tragos son parte de una semana normal. El <span class="ju">coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span> te hace un par de preguntas y <strong>adapta tu plan</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/coach.webp?v=6" srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="Menú del coach: viaje, comer fuera, tragos y más" width="786" height="1704">
+      <div class="escena" data-v="-1,.62">
+        <h2>Que no se te pase ninguna dosis</h2>
+        <p>Te avisamos cuando toca: <strong>creatina, vitaminas o péptidos recetados</strong>. Registras la toma sin abrir la app.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/aviso.webp?v=2" srcset="/app/img/aviso-m.webp?v=2 560w, /app/img/aviso.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Aviso en la pantalla bloqueada: antes de entrenar, electrolitos, un sobre" width="786" height="1704">
       </div>
-      <div class="escena" data-v=".4,1.7">
-        <h2>¿Te vas de viaje?</h2>
-        <p>Viajar no es empezar de cero. Nos dices qué días y con qué equipo cuentas, y <strong>armamos un programa para esos días</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/viaje-3.webp" srcset="/app/img/viaje-3-m.webp 560w, /app/img/viaje-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Programa de viaje con cuatro entrenamientos" width="786" height="1704">
+      <div class="escena" data-v=".62,1.24">
+        <h2>Alterna el sitio de aplicación</h2>
+        <p>Para que no te apliques tus péptidos o tu terapia hormonal <strong>siempre en el mismo lugar</strong>.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/zonas.webp?v=2" srcset="/app/img/zonas-m.webp?v=2 560w, /app/img/zonas.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Historial de aplicaciones por zona y figura para elegir la de hoy" width="786" height="1704">
       </div>
-      <div class="escena" data-v="1.7,3.65">
-        <h2>Disfruta sin sacrificar tu plan</h2>
-        <p>Salir a comer no es salirte del plan. Nos dices a dónde vas y <strong>te sugerimos qué pedir</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/restaurante.webp?v=5" srcset="/app/img/restaurante-m.webp?v=5 560w, /app/img/restaurante.webp?v=5 786w" sizes="(max-width:960px) 181px, 786px" alt="Sugerencia del coach: carne asada con arroz, unas 800 kcal" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="3.65,5.35">
-        <h2>¿Se te pasó la mano?</h2>
-        <p>Un fin de semana no borra tu progreso. Registras lo que comiste y tomaste, y <strong>repartimos la diferencia</strong> en la semana.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/exceso-3.webp" srcset="/app/img/exceso-3-m.webp 560w, /app/img/exceso-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Ajuste de calorías de lunes a viernes después del fin de semana" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="5.35,6.67">
-        <h2>Tu plan sigue en marcha</h2>
-        <p>En Hoy recibes <strong>avisos, retos y mensajes de tu equipo</strong>. Así sabes qué toca cada día sin tener que acordarte.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/aviso-dia.webp" srcset="/app/img/aviso-dia-m.webp 560w, /app/img/aviso-dia.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Pantalla Hoy con el aviso de buenos días y las historias del equipo" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="6.67,7.22">
-        <h2>Y te ayuda con mucho más</h2>
-        <p>¿Solo tienes 30 minutos? ¿La máquina está ocupada? ¿No sabes cuánto servirte? <strong>Se lo cuentas y te dice qué hacer</strong>.</p>
+      <div class="escena" data-v="1.24,1.86">
+        <h2>Mide tu constancia</h2>
+        <p>Guardas <strong>el historial de todas las dosis</strong> que tomaste y ves los días que se te pasaron.</p>
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/suplemento.webp" srcset="/app/img/suplemento-m.webp 560w, /app/img/suplemento.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Creatina: 29 de 31 días cumplidos" width="786" height="1704">
       </div>
     </div>
 
     <div class="campo" aria-hidden="true"><div class="rig">
       <div class="halo"></div>
-      <div class="pz solo-pc p-viaje bajo" data-tilt="12,-34,2,-12" data-z="1.4" data-v=".86,1.24" data-de="70,30"><img width="738" height="502" loading="lazy" decoding="async" class="rec" src="/app/img/p-sinequipo.webp" alt=""></div>
-      <div class="pz solo-pc p-viaje alto" data-tilt="12,-34,2,-12" data-z="1.4" data-v="4,4.42" data-de="70,30"><img width="738" height="198" loading="lazy" decoding="async" class="rec" src="/app/img/p-aviso-lunes.webp?v=2" alt=""></div>
-      <div class="pz solo-pc p-viaje alto" data-tilt="12,-34,2,-12" data-z="1.4" data-v="6.72,99" data-de="70,30"><img width="746" height="680" loading="lazy" decoding="async" class="rec" src="/app/img/p-c4.webp" alt=""></div>
-      <div class="pz p-menu" data-tilt="16,-38,2,-12" data-z="1.5" data-v="3.26,3.65" data-de="60,40"><b>Menú</b><ul><li class="ok"><span>Carne asada con arroz<svg viewBox="0 0 200 45" fill="none"><path d="M178 8C130-1 20 0 8 21C0 40 70 44 110 43C165 42 197 34 194 21C191 8 140 3 96 4" stroke="#0A7FA6" stroke-width="2.6" stroke-linecap="round" pathLength="100"/></svg></span></li><li>Costillas con papas fritas</li><li>Lasaña de la casa</li></ul></div>
+      <div class="pz p-sup s1 lejos" data-v="0,.58" data-de="60,40" data-z=".5" data-giro="-24"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-capsula.svg" alt=""></div>
+      <div class="pz p-sup s2" data-v="0.02,.58" data-de="60,40" data-z="1.8" data-giro="16"><img width="40" height="44" loading="lazy" decoding="async" src="/app/img/frasco.svg" alt=""></div>
+      <div class="pz p-sup s3" data-v="0.04,.58" data-de="60,40" data-z="1.1" data-giro="34"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-pildora.svg" alt=""></div>
+      <div class="pz p-sup s7" data-v=".68,1.2" data-de="60,40" data-z="1.7" data-giro="14"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-jeringa.svg" alt=""></div>
+      <div class="pz p-sup s8 lejos" data-v=".66,1.2" data-de="60,40" data-z=".6" data-giro="-12"><img width="48" height="48" loading="lazy" decoding="async" src="/app/img/sup-bomba.svg" alt=""></div>
+      <div class="pz p-sup s6" data-v="1.3,99" data-de="60,40" data-z=".8" data-giro="-14"><img width="40" height="44" loading="lazy" decoding="async" src="/app/img/frasco.svg" alt=""></div>
       <div class="tel"><div class="pant">
-        <img decoding="async" data-s="0" data-sube="0" loading="lazy" src="/app/img/coach.webp?v=6" srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t=".39" style="left:50%;top:37.5%;width:94%;height:5%"></i>
-        <img decoding="async" class="luego" data-s=".4" data-sube="0" data-src="/app/img/viaje-1.webp" data-srcset="/app/img/viaje-1-m.webp 560w, /app/img/viaje-1.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t=".81" style="left:50%;top:92.84%;width:93.6%;height:6.2%"></i>
-        <img decoding="async" class="luego" data-s=".82" data-sube="0" data-src="/app/img/viaje-2.webp" data-srcset="/app/img/viaje-2-m.webp 560w, /app/img/viaje-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="1.23" style="left:50%;top:92.84%;width:93.6%;height:6.2%"></i>
-        <img decoding="async" class="luego" data-s="1.24" data-sube="0" data-src="/app/img/viaje-3.webp" data-srcset="/app/img/viaje-3-m.webp 560w, /app/img/viaje-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="1.7" data-sube="0" data-src="/app/img/coach.webp?v=6" data-srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="2.01" style="left:50%;top:46.8%;width:94%;height:5%"></i>
-        <img decoding="async" class="luego" data-s="2.02" data-sube="0" data-src="/app/img/donde.webp?v=5" data-srcset="/app/img/donde-m.webp?v=5 560w, /app/img/donde.webp?v=5 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="2.45" style="left:50%;top:92.84%;width:93.6%;height:6.2%"></i>
-        <img decoding="async" class="luego" data-s="2.46" data-sube="0" data-src="/app/img/restaurante-base.webp" data-srcset="/app/img/restaurante-base-m.webp 560w, /app/img/restaurante-base.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <svg class="vivo luego" viewBox="0 0 393 852"><g class="aros" transform="translate(20 225.6) scale(1.1538)" fill="none"><g class="seg" stroke-width="2.5" stroke-linecap="round"><path d="M65.0 5.0A60 60 0 0 1 69.3 5.2"/><path d="M72.8 5.5A60 60 0 0 1 77.1 6.2"/><path d="M80.5 7.0A60 60 0 0 1 84.7 8.3"/><path d="M88.0 9.6A60 60 0 0 1 91.9 11.4"/><path d="M95.0 13.0A60 60 0 0 1 98.7 15.3"/><path d="M101.5 17.4A60 60 0 0 1 104.9 20.1"/><path d="M107.4 22.6A60 60 0 0 1 110.4 25.7"/><path d="M112.6 28.5A60 60 0 0 1 115.1 32.0"/><path d="M117.0 35.0A60 60 0 0 1 119.0 38.8"/><path d="M120.4 42.0A60 60 0 0 1 121.9 46.1"/><path d="M123.0 49.5A60 60 0 0 1 123.9 53.7"/><path d="M124.5 57.2A60 60 0 0 1 124.9 61.5"/><path d="M125.0 65.0A60 60 0 0 1 124.8 69.3"/><path d="M124.5 72.8A60 60 0 0 1 123.8 77.1"/><path d="M123.0 80.5A60 60 0 0 1 121.7 84.7"/><path d="M120.4 88.0A60 60 0 0 1 118.6 91.9"/><path d="M117.0 95.0A60 60 0 0 1 114.7 98.7"/><path d="M112.6 101.5A60 60 0 0 1 109.9 104.9"/><path d="M107.4 107.4A60 60 0 0 1 104.3 110.4"/><path d="M101.5 112.6A60 60 0 0 1 98.0 115.1"/><path d="M95.0 117.0A60 60 0 0 1 91.2 119.0"/><path d="M88.0 120.4A60 60 0 0 1 83.9 121.9"/><path d="M80.5 123.0A60 60 0 0 1 76.3 123.9"/><path d="M72.8 124.5A60 60 0 0 1 68.5 124.9"/><path d="M65.0 125.0A60 60 0 0 1 60.7 124.8"/><path d="M57.2 124.5A60 60 0 0 1 52.9 123.8"/><path d="M49.5 123.0A60 60 0 0 1 45.3 121.7"/><path d="M42.0 120.4A60 60 0 0 1 38.1 118.6"/><path d="M35.0 117.0A60 60 0 0 1 31.3 114.7"/><path d="M28.5 112.6A60 60 0 0 1 25.1 109.9"/><path d="M22.6 107.4A60 60 0 0 1 19.6 104.3"/><path d="M17.4 101.5A60 60 0 0 1 14.9 98.0"/><path d="M13.0 95.0A60 60 0 0 1 11.0 91.2"/><path d="M9.6 88.0A60 60 0 0 1 8.1 83.9"/><path d="M7.0 80.5A60 60 0 0 1 6.1 76.3"/><path d="M5.5 72.8A60 60 0 0 1 5.1 68.5"/><path d="M5.0 65.0A60 60 0 0 1 5.2 60.7"/><path d="M5.5 57.2A60 60 0 0 1 6.2 52.9"/><path d="M7.0 49.5A60 60 0 0 1 8.3 45.3"/><path d="M9.6 42.0A60 60 0 0 1 11.4 38.1"/><path d="M13.0 35.0A60 60 0 0 1 15.3 31.3"/><path d="M17.4 28.5A60 60 0 0 1 20.1 25.1"/><path d="M22.6 22.6A60 60 0 0 1 25.7 19.6"/><path d="M28.5 17.4A60 60 0 0 1 32.0 14.9"/><path d="M35.0 13.0A60 60 0 0 1 38.8 11.0"/><path d="M42.0 9.6A60 60 0 0 1 46.1 8.1"/><path d="M49.5 7.0A60 60 0 0 1 53.7 6.1"/><path d="M57.2 5.5A60 60 0 0 1 61.5 5.1"/></g><g transform="rotate(-90 65 65) translate(65 65)" stroke-width="8" stroke-linecap="round"><circle r="50" stroke="#1A2538"/><circle class="t" r="50" stroke="#23D3FF"/><circle class="a" r="50" stroke="#454D5B"/><circle r="38" stroke="#1A2538"/><circle class="t" r="38" stroke="#9CE2B6"/><circle class="a" r="38" stroke="#454D5B"/><circle r="26" stroke="#1A2538"/><circle class="t" r="26" stroke="#FFC300"/><circle class="a" r="26" stroke="#454D5B"/></g></g><text x="186" y="249.5" class="g q">Te quedan</text><text x="185" y="283" class="k"><tspan>860</tspan><tspan class="u" dx="4">kcal</tspan></text><circle cx="190" cy="307" r="4" fill="#23D3FF"/><text x="200" y="311" class="g">Proteína</text><text x="373" y="311" text-anchor="end" class="m">faltan 88 g</text><circle cx="190" cy="331" r="4" fill="#9CE2B6"/><text x="200" y="335" class="g">Carbos</text><text x="373" y="335" text-anchor="end" class="m">faltan 75 g</text><circle cx="190" cy="355" r="4" fill="#FFC300"/><text x="200" y="359" class="g">Grasas</text><text x="373" y="359" text-anchor="end" class="m">faltan 23 g</text><g class="p" data-i="0"><rect x="12.7" y="392.3" width="367.6" height="79.8" rx="19.5"/><circle cx="355" cy="432.2" r="10"/></g><g class="p" data-i="1"><rect x="12.7" y="481.5" width="367.6" height="61.800000000000004" rx="19.5"/><circle cx="355" cy="512.3" r="10"/></g><g class="p" data-i="2"><rect x="12.7" y="552.6" width="367.6" height="61.800000000000004" rx="19.5"/><circle cx="355" cy="583.5" r="10"/></g></svg>
-        <i class="toque fila" data-t="2.86" style="left:50%;top:60.1%;width:93.9%;height:7.4%"></i>
-        <i class="toque fila" data-t="3.22" style="left:50%;top:50.7%;width:93.9%;height:9.5%"></i>
-        <img decoding="async" class="luego" data-s="3.65" data-sube="0" data-src="/app/img/coach.webp?v=6" data-srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="3.96" style="left:50%;top:56.9%;width:94%;height:5%"></i>
-        <img decoding="async" class="luego" data-s="3.97" data-sube="0" data-src="/app/img/exceso-1.webp" data-srcset="/app/img/exceso-1-m.webp 560w, /app/img/exceso-1.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="4.41" style="left:50%;top:92.84%;width:93.6%;height:6.2%"></i>
-        <img decoding="async" class="luego" data-s="4.42" data-sube="0" data-src="/app/img/exceso-2.webp" data-srcset="/app/img/exceso-2-m.webp 560w, /app/img/exceso-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <i class="toque fila" data-t="4.85" style="left:50%;top:92.84%;width:93.6%;height:6.2%"></i>
-        <img decoding="async" class="luego" data-s="4.86" data-sube="0" data-src="/app/img/exceso-3.webp" data-srcset="/app/img/exceso-3-m.webp 560w, /app/img/exceso-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="5.35" data-sube="0" data-src="/app/img/aviso-dia.webp" data-srcset="/app/img/aviso-dia-m.webp 560w, /app/img/aviso-dia.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="5.82" data-sube="0" data-src="/app/img/aviso-seguimiento.webp" data-srcset="/app/img/aviso-seguimiento-m.webp 560w, /app/img/aviso-seguimiento.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="6.24" data-sube="0" data-src="/app/img/aviso-semana.webp" data-srcset="/app/img/aviso-semana-m.webp 560w, /app/img/aviso-semana.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="6.67" data-sube="0" data-src="/app/img/coach.webp?v=6" data-srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="0" data-sube="1" data-src="/app/img/aviso.webp?v=2" data-srcset="/app/img/aviso-m.webp?v=2 560w, /app/img/aviso.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="0.62" data-sube="1" data-src="/app/img/zonas.webp?v=2" data-srcset="/app/img/zonas-m.webp?v=2 560w, /app/img/zonas.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="1.24" data-sube="0" data-src="/app/img/suplemento.webp" data-srcset="/app/img/suplemento-m.webp 560w, /app/img/suplemento.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja muda" data-v=".02,.37" data-r="4,35.2,92,4.6,14"></div>
-      <div class="caja muda" data-v="1.76,1.99" data-r="4,44.5,92,4.6,14"></div>
-      <div class="caja muda" data-v="3.71,3.94" data-r="4,54.6,92,4.6,14"></div>
-      <div class="caja" data-v=".44,.78" data-r="3.05,57.6,94,7.55,24"><div><b>Tu programa te espera</b><em>Al volver, lo retomas donde lo dejaste</em></div></div>
-      <div class="caja" data-v=".86,1.2" data-r="51.3,38.05,45.7,9.6,24"><div><b>¿No vas a tener equipo?</b><em>Armamos sesiones que haces solo con tu cuerpo</em></div></div>
-      <div class="caja" data-v="1.28,1.66" data-r="4.8,50.6,90.5,6.4,16"><div><b>¿Quieres sumar cardio?</b><em>Lo agregamos a la misma sesión</em></div></div>
-      <div class="caja" data-v="2.06,2.42" data-sin-marco data-r="3.5,28.4,93,8.6"><div><b>¿El menú no está en internet?</b><em>Le tomas una foto cuando llegues</em></div></div>
-      <div class="caja" data-v="2.09,2.42" data-r="51.1,52.2,45.9,5.35,99"><div><b>¿Vas a comer algo más después?</b><em>Lo tomamos en cuenta y te guardamos espacio</em></div></div>
-      <div class="caja" data-v="2.5,2.83" data-r="45,27.3,38,6.9"><div><b>Te quedan 860 kcal</b><em>Ya descontamos todo lo que comiste hoy</em></div></div>
-      <div class="caja" data-v="2.9,3.19" data-r="45,27.3,38,6.9"><div><b>Compara antes de pedir</b><em>Tocas un plato y ves cuántas calorías te quedarían</em></div></div>
-      <div class="caja" data-v="3.28,3.62" data-r="45,27.3,38,6.9"><div><b>Eliges y disfrutas</b><em>Ya sabes cómo queda tu día con ese plato</em></div></div>
-      <div class="caja" data-v="3.31,3.62" data-sin-marco data-r="2.5,45.8,95,9.8"><div><b>Los tres entran en tu plan</b><em>Pides el que más se te antoje</em></div></div>
-      <div class="caja" data-v="4.02,4.38" data-r="28,83.9,44,5.2,99"><div><b>¿Tomaste otra cosa?</b><em>La escribes y también la sumamos</em></div></div>
-      <div class="caja" data-v="4.46,4.82" data-r="3.05,37.75,94,16.85,24"><div><b>La comida y los tragos, juntos</b><em>Así ves cuánto sumó de verdad cada día</em></div></div>
-      <div class="caja" data-v="4.9,5.32" data-r="4.7,71.55,90.7,4.4,14"><div><b>Tu proteína no baja</b><em>Así cuidas tu músculo mientras ajustas las calorías</em></div></div>
-      <div class="caja" data-v="4.93,5.32" data-sin-marco data-r="28,83.9,44,5.2"><div><b>Tú decides</b><em>Aceptas el ajuste o sigues con tus calorías de antes</em></div></div>
-      <div class="caja" data-v="5.42,5.78" data-r="3.05,26.5,93.9,9.1,24"><div><b>¿Saliste anoche?</b><em>Lo agregas y ajustamos los días que siguen</em></div></div>
-      <div class="caja" data-v="5.45,5.78" data-sin-marco data-r="3,13.9,64,11.2"><div><b>Tu equipo te guía</b><em>Teoría y consejos en mensajes cortos</em></div></div>
-      <div class="caja" data-v="5.88,6.2" data-r="8,50.4,84,10.8,16"><div><b>Te toca medirte</b><em>Peso, medidas y foto, para ver tu avance completo</em></div></div>
-      <div class="caja" data-v="6.3,6.63" data-r="8.1,48.7,83.8,8.5,16"><div><b>Reto cumplido</b><em>Cierras la semana viendo todo lo que lograste</em></div></div>
-      <div class="caja" data-v="6.74,7.22" data-r="4.3,80.7,91.8,6.85,99"><div><b>¿Lo tuyo no está en la lista?</b><em>Lo escribes o lo dices con tus palabras</em></div></div>
+      <div class="caja" data-v="0.05,.58" data-r="51.1,80.3,41.1,5.65,19"><div><b>¿Ahora no puedes?</b><em>Lo pospones y te avisamos en 30 minutos</em></div></div>
+      <div class="caja" data-v=".7,1.21" data-sin-marco data-r="7,38,86,22"><div><b>Siempre con receta</b><em>La app no receta ni cambia la dosis que indicó tu médico</em></div></div>
+      <div class="caja" data-v="1.3,1.83" data-r="5.5,40.2,89,14.6,16"><div><b>29 de 31 días</b><em>Fallar dos días es normal. Lo importante es retomar</em></div></div>
     </div></div>
   </div>
 </section>
@@ -494,15 +375,11 @@
     </svg>
     <div class="gente"><img decoding="async" class=on loading="lazy" src="/app/img/dia-0.webp?v=4" srcset="/app/img/dia-0-m.webp?v=4 600w, /app/img/dia-0.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"><img decoding="async" loading="lazy" src="/app/img/dia-1.webp?v=4" srcset="/app/img/dia-1-m.webp?v=4 600w, /app/img/dia-1.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"><img decoding="async" loading="lazy" src="/app/img/dia-2.webp?v=4" srcset="/app/img/dia-2-m.webp?v=4 600w, /app/img/dia-2.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"><img decoding="async" loading="lazy" src="/app/img/dia-3.webp?v=4" srcset="/app/img/dia-3-m.webp?v=4 600w, /app/img/dia-3.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"><img decoding="async" loading="lazy" src="/app/img/dia-4.webp?v=4" srcset="/app/img/dia-4-m.webp?v=4 600w, /app/img/dia-4.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"><img decoding="async" loading="lazy" src="/app/img/dia-5.webp?v=4" srcset="/app/img/dia-5-m.webp?v=4 600w, /app/img/dia-5.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"><img decoding="async" loading="lazy" src="/app/img/dia-6.webp?v=4" srcset="/app/img/dia-6-m.webp?v=4 600w, /app/img/dia-6.webp?v=4 900w" sizes="(max-width:960px) 194px, 900px" alt="" width="900" height="1125"></div>
     <div class="iphone mano dos"><img decoding="async" class="on" loading="lazy" src="/app/img/camara-desayuno.webp" srcset="/app/img/camara-desayuno-m.webp 560w, /app/img/camara-desayuno.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"></div>
-    <div class="iphone mano"><img decoding="async" class=on loading="lazy" src="/app/img/hoy-lucia.webp?v=10" srcset="/app/img/hoy-lucia-m.webp?v=10 560w, /app/img/hoy-lucia.webp?v=10 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/voz-desayuno.webp" srcset="/app/img/voz-desayuno-m.webp 560w, /app/img/voz-desayuno.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/restaurante.webp" srcset="/app/img/restaurante-m.webp 560w, /app/img/restaurante.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/acortar.webp" srcset="/app/img/acortar-m.webp 560w, /app/img/acortar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/ejercicio.webp" srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/nutricion-mateo.webp" srcset="/app/img/nutricion-mateo-m.webp 560w, /app/img/nutricion-mateo.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/progreso-elena.webp" srcset="/app/img/progreso-elena-m.webp 560w, /app/img/progreso-elena.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"></div>
+    <div class="iphone mano"><img decoding="async" class=on loading="lazy" src="/app/img/hoy-lucia.webp?v=10" srcset="/app/img/hoy-lucia-m.webp?v=10 560w, /app/img/hoy-lucia.webp?v=10 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/voz-desayuno.webp" srcset="/app/img/voz-desayuno-m.webp 560w, /app/img/voz-desayuno.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/restaurante.webp" srcset="/app/img/restaurante-m.webp 560w, /app/img/restaurante.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/acortar.webp" srcset="/app/img/acortar-m.webp 560w, /app/img/acortar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/ejercicio.webp" srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/nutricion-mateo.webp" srcset="/app/img/nutricion-mateo-m.webp 560w, /app/img/nutricion-mateo.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"><img decoding="async" loading="lazy" src="/app/img/magnesio.webp" srcset="/app/img/magnesio-m.webp 560w, /app/img/magnesio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"></div>
     <p><b class="hora">6:30</b><em>a. m.</em></p>
   </div>
   <div class="dia-x">
-  <div class="pasa">
-    <button type="button" class="fl" data-d="-1" aria-label="Momento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="desliza" role="slider" tabindex="0" aria-label="Hora del día" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="6:30 a. m."><i class="lleno"></i><span class="pista-t">Desliza tu día</span><i class="asa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
-    <button type="button" class="fl" data-d="1" aria-label="Momento siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
+  <div class="horas" role="tablist" aria-label="Horas del día"><i class="hilo" aria-hidden="true"></i><button type="button" role="tab" aria-selected="true" aria-label="6:30 a. m."><u></u><b>6:30</b><em>a. m.</em></button><button type="button" role="tab" aria-selected="false" aria-label="8:00 a. m."><u></u><b>8:00</b><em>a. m.</em></button><button type="button" role="tab" aria-selected="false" aria-label="1:00 p. m."><u></u><b>1:00</b><em>p. m.</em></button><button type="button" role="tab" aria-selected="false" aria-label="6:00 p. m."><u></u><b>6:00</b><em>p. m.</em></button><button type="button" role="tab" aria-selected="false" aria-label="6:45 p. m."><u></u><b>6:45</b><em>p. m.</em></button><button type="button" role="tab" aria-selected="false" aria-label="9:00 p. m."><u></u><b>9:00</b><em>p. m.</em></button><button type="button" role="tab" aria-selected="false" aria-label="10:30 p. m."><u></u><b>10:30</b><em>p. m.</em></button></div>
   <ol>
     <li data-h="6.5" data-p="Hoy" class="on">
       <time>6:30 a. m.</time>
@@ -540,71 +417,40 @@
       <p>Ves cuántas calorías y cuánta proteína te quedan. Si no sabes qué cenar, <strong>el coach te da ideas que van con tu plan</strong>.</p>
       <span class="fn"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg>Lo que te queda del día</span>
     </li>
-    <li data-h="22.5" data-p="Progreso">
+    <li data-h="22.5" data-p="Suplementos">
       <time>10:30 p. m.</time>
-      <h3>“Siento que no avanzo”</h3>
-      <p>La balanza a veces tarda en moverse, y es normal. <strong>Tu fuerza y tus medidas también muestran tu avance</strong>, y aquí las ves.</p>
-      <span class="fn"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg>Fuerza, medidas y tendencia</span>
+      <h3>“¿Ya tomé el magnesio?”</h3>
+      <p>Te avisamos antes de dormir y lo registras desde el mismo aviso. <strong>Así cierras el día sin que se te pase ninguna toma</strong>.</p>
+      <span class="fn"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.600 3.600 0 0 0-5.100-5.100z"/></svg>Aviso de suplementos</span>
     </li>
   </ol>
-  </div>
-</section>
-
-<!-- ============ EQUIPO: retratos que se deslizan en celular ============ -->
-<section class="equipo" aria-labelledby="t-eq">
-  <h2 id="t-eq">Ciencia, no mitos de redes</h2>
-  <p class="eq-p">Medicina, nutrición y psicología trabajan juntas <strong>detrás de cada decisión de la app</strong>.</p>
-  <ul class="eq">
-    <li>
-      <div class="retrato"><img decoding="async" loading="lazy" src="/app/img/eq-gonzalo-2.webp?v=3" alt="Dr. Gonzalo León" width="720" height="900"></div>
-      <div class="quien"><h3>Dr. Gonzalo León</h3><p>Médico cirujano, director médico de Entrena con Ciencia</p></div>
-      <p class="clave">Entrenamiento basado en evidencia, recomposición corporal y longevidad.</p>
-    </li>
-    <li>
-      <div class="retrato"><img decoding="async" loading="lazy" src="/app/img/eq-rafaela.webp" alt="Lic. Rafaela Silva" width="720" height="900"></div>
-      <div class="quien"><h3>Lic. Rafaela Silva</h3><p>Nutricionista clínica</p></div>
-      <p class="clave">Nutrición clínica y hormonal, salud digestiva y composición corporal.</p>
-    </li>
-    <li>
-      <div class="retrato"><img decoding="async" loading="lazy" src="/app/img/eq-anapaula.webp" alt="Ps. Ana Paula Ceballos" width="720" height="900"></div>
-      <div class="quien"><h3>Ps. Ana Paula Ceballos</h3><p>Psicóloga clínica</p></div>
-      <p class="clave">Conducta alimentaria, obesidad y terapia cognitivo-conductual.</p>
-    </li>
-  </ul>
-  <div class="guia">
-    <div class="guia-tel"><div class="gt"><img loading="lazy" decoding="async" src="/app/img/hist-hoy.webp?v=4" alt="Las historias de tu equipo médico en la pantalla Hoy" width="600" height="1301"></div></div>
-    <div class="guia-c">
-    <div class="guia-t"><h3>Te explicamos el porqué, paso a paso</h3>
-    <p>En videos cortos, nuestro equipo médico te enseña <strong>la teoría y cómo usar la app</strong> justo cuando lo necesitas.</p></div>
-    <ol>
-      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>Al empezar</b><span>Cómo leer tu plan y usar cada parte de la app.</span></li>
-      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>Al entrenar</b><span>Los términos técnicos, cómo ejecutar una buena técnica y cuándo subir los pesos o la intensidad.</span></li>
-      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>Al comer</b><span>Qué son las calorías y el balance energético, por qué preferir ciertas comidas y para qué sirve la proteína.</span></li>
-      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>En los días difíciles</b><span>Protocolos para tus días más complicados: qué hacer si cambian tus planes, cómo retomar y cómo ser constante.</span></li>
-    </ol>
-    </div>
   </div>
 </section>
 
 <!-- ============ OFERTA: el pase de acceso ============ -->
 <section class="oferta" id="reserva" aria-labelledby="t-of">
   <div class="of">
-    <h2 id="t-of">Reserva ya con descuento de preventa</h2>
-    <div class="pasev" aria-hidden="true"><p><b>3 meses</b><span>con descuento de preventa</span></p><img src="/app/img/k-oscura.svg" alt="" width="210" height="236"><p class="pie-c"><span class="kin">kinesis<b>.</b></span><span>1 feb 2027</span></p></div>
+    <div class="of-c">
+      <h2 id="t-of">Sé miembro fundador</h2>
+      <p class="of-l">Reserva antes de que salga la app y <strong>paga la cuarta parte tu primer año</strong>. El segundo, te damos 50% de descuento.</p>
+    </div>
+    <div class="pasev" aria-hidden="true"><p><b>Fundador</b><span>Membresía de un año</span></p><img src="/app/img/k-oscura.svg" alt=""><p class="pie-c"><span class="kin">kinesis<b>.</b></span><span>Desde el 1 feb 2027</span></p></div>
     <div class="of-p">
       <div class="panel">
-        <p class="lema">3 meses por el precio de uno</p>
-        <p class="precio"><span data-ph="precio">US$ 14.99</span></p>
-        <p class="rebaja"><s>US$ 45</s><em>Ahorras US$ 30</em></p>
-        <div class="cierra"><p class="cupos" hidden></p><p>Hasta el <b>31 de enero</b> o hasta agotarse</p></div>
-        <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar con descuento</span></a>
+        <div class="anios">
+          <p class="a1"><b>Tu primer año</b><em>Ahorras US$&nbsp;60</em></p>
+          <p class="precio"><span data-ph="precio">US$ 20</span><s>US$&nbsp;80</s></p>
+          <p class="a2"><b>Tu segundo año</b><span><s>US$&nbsp;80</s><strong>US$&nbsp;40</strong><em>50% menos</em></span></p>
+        </div>
+        <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Quiero ser miembro fundador</span></a>
         <p class="mini" id="aviso" role="status"></p>
-      <ul class="cajas"><li><b>Un solo pago</b>No se renueva solo</li><li><b>Desde febrero</b>US$&nbsp;15 al mes o US$&nbsp;80 al&nbsp;año</li></ul>
-      <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 12l2.600 2.600 4.800-5.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ph="garantia">Úsala 14 días. Si no es para ti, te devolvemos el 100%.</span></p>
+        <div class="cierra"><p class="cupos" hidden></p><p>Hasta el <b>31 de enero</b> o hasta agotarse</p></div>
+        <ul class="tratos"><li>Hoy haces un solo pago de US$&nbsp;20</li><li>No se renueva solo: tú decides si sigues</li></ul>
+        <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 12l2.600 2.600 4.800-5.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ph="garantia">Úsala 14 días. Si no es para ti, te devolvemos el 100%.</span></p>
       </div>
     </div>
   </div>
-  <h3 class="of-h">Tu acceso incluye</h3>
+  <h3 class="of-h">Tu membresía incluye</h3>
   <ul class="incluye">
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><p><b>Entrenamiento</b>Tu programa, con el peso y las repeticiones de cada serie</p></li>
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><p><b>Nutrición</b>Registras con voz o texto y una foto, y tus calorías se ajustan</p></li>
@@ -614,9 +460,9 @@
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2l8.500 3.200v6.300c0 5.200-3.700 9-8.500 10.500-4.800-1.500-8.500-5.300-8.500-10.500V5.200zM10.700 7v3.700H7v2.600h3.700V17h2.600v-3.700H17v-2.600h-3.700V7z"/></svg><p><b>Equipo médico</b>Videos cortos que te explican la teoría y la app</p></li>
       </ul>
   <ol class="fechas">
-    <li><b>Hoy</b>Aseguras tu descuento y te llega la confirmación</li>
-    <li><b>31 de enero</b>Termina el descuento y el precio sube</li>
-    <li><b><span data-ph="fecha">1 de febrero de 2027</span></b>Sale la app, te enviamos tu acceso y empiezan tus 3 meses</li>
+    <li><b>Hoy</b>Aseguras tu lugar de fundador y te llega la confirmación</li>
+    <li><b>31 de enero</b>Cierra la membresía de fundador</li>
+    <li><b><span data-ph="fecha">1 de febrero de 2027</span></b>Sale la app, te enviamos tu acceso y empieza tu primer año</li>
   </ol>
   <p class="acepta">Al reservar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
 </section>
@@ -625,11 +471,11 @@
 <section class="faq">
   <h2>Preguntas frecuentes</h2>
   <div>
-    <details class="faq-pre"><summary>¿Por qué cuesta menos ahora?</summary><p>Porque pagas antes de poder usarla. <strong>El descuento de preventa es para las primeras 500 personas que reserven</strong> y termina el 31 de enero o cuando se agoten los cupos. Después, esos mismos 3 meses costarán US$ 45.</p></details>
+    <details class="faq-pre"><summary>¿Por qué cuesta menos ahora?</summary><p>Porque pagas antes de poder usarla. <strong>El precio de fundador es para las primeras 500 personas que reserven</strong> y termina el 31 de enero o cuando se agoten los cupos. Después, el año costará US$ 80.</p></details>
     <details><summary>¿Puedo usar la app hoy?</summary><p>Todavía no. Está en desarrollo y las pantallas que ves son del diseño, así que algunos detalles pueden cambiar. Las personas de las fotos se crearon con inteligencia artificial. Sale el <span data-ph="fecha">1 de febrero de 2027</span>.</p></details>
     <details><summary>¿Funciona en iPhone y Android?</summary><p>Sí, <strong>funciona en los dos</strong> desde el lanzamiento. En iPhone se conecta con Apple Health y en Android, con Health Connect.</p></details>
     <details><summary>¿Qué pasa después de pagar?</summary><p>Hotmart te envía el comprobante y nosotros te confirmamos tu reserva por correo. Cuando salga la app, te escribimos a esa misma dirección con tu acceso.</p></details>
-    <details><summary>¿Qué pasa cuando terminan mis 3 meses?</summary><p>No se te cobra nada de forma automática. Si quieres seguir, eliges entre US$ 15 al mes o US$ 80 al año.</p></details>
+    <details><summary>¿Qué pasa cuando termina mi primer año?</summary><p>No se te cobra nada de forma automática. Si quieres seguir, <strong>pagas US$ 40 por tu segundo año</strong>, la mitad del precio normal. Desde el tercer año pagas el precio vigente.</p></details>
     <details><summary>¿Qué pasa si me arrepiento?</summary><p>Tienes <strong>14 días desde que empiezas a usar la app</strong>, no desde que pagas. Si no es para ti, nos escribes a <a href="mailto:contacto@entrenaciencia.com">contacto@entrenaciencia.com</a> y te devolvemos el 100%.</p></details>
     <details><summary>¿La foto acierta siempre?</summary><p>Una foto sola no muestra el aceite ni lo que hay debajo. Por eso te hacemos unas preguntas cortas: <strong>tus respuestas afinan el cálculo</strong> para que sea más exacto y te ayude a llegar a tu meta. Además, ves cada ingrediente por separado y puedes corregirlo.</p></details>
     <details><summary>¿Reemplaza a mi médico o nutricionista?</summary><p>No. La app no diagnostica ni trata enfermedades. Si tienes una condición médica, estás embarazada o has tenido un trastorno de la conducta alimentaria, consulta primero con tu profesional de salud.</p></details>
@@ -643,8 +489,8 @@
     <div class="fin-t">
       <h2>Que una semana difícil no te saque del plan</h2>
       <p>Desde el 1 de febrero de 2027, tu entrenamiento, tu comida y tu coach van en una sola app.</p>
-      <p class="hasta"><b>Solo 500 accesos de preventa</b>Pagas US$&nbsp;14.99 en vez de US$&nbsp;45<small>Solo hasta el 31 de enero</small></p>
-      <a class="btn" href="#reserva"><span>Reservar con descuento<small>El precio sube el 1 de febrero</small></span></a>
+      <p class="hasta"><b>Solo 500 miembros fundadores</b>US$&nbsp;20 tu primer año, en vez de US$&nbsp;80<small>Solo hasta el 31 de enero</small></p>
+      <a class="btn" href="#reserva"><span>Quiero ser fundador<small>El precio sube el 1 de febrero</small></span></a>
     </div>
     <div class="fin-tel" aria-hidden="true">
       <div class="iphone"><img decoding="async" loading="lazy" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"></div>
@@ -666,8 +512,8 @@
   </div>
 </footer>
 
-<a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
-<div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 14.99</i> <s data-ph="lanzamiento">US$ 45</s></b><em>3 meses, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=247" defer></script>
+<a class="sigue" id="sigue" href="#equipo" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+<div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i> <s data-ph="lanzamiento">US$ 80</s></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
+<script src="/app/app.js?v=248" defer></script>
 </body>
 </html>

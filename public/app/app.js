@@ -8,11 +8,11 @@ const DEPIE = () => innerWidth < 961 && !ACOSTADO.matches;
 /* ====== DATOS DE LA OFERTA: completar aquí y desaparecen los avisos amarillos ======
    vacío = se ve el placeholder
    Precios normales al salir: US$ 15 al mes o US$ 80 al año (están escritos en index.html, sección #reserva).
-   Preventa: un trimestre por US$ 14.99, igual para todos y sin tope, hasta el día del lanzamiento.
+   Miembro fundador: primer año por US$ 20 y segundo año por US$ 40, hasta el día del lanzamiento.
    Ese día hay que cerrar la oferta en Hotmart: la página promete que el precio termina ahí. */
 const OFERTA = {
-  lanzamiento: 'US$ 45',   // lo que costarían 3 meses al precio normal; de ahí baja el número al entrar
-  precio: 'US$ 14.99',
+  lanzamiento: 'US$ 80',   // precio normal del año; de ahí baja el número al entrar
+  precio: 'US$ 20',      // primer año de miembro fundador; el segundo cuesta US$ 40 (50% de descuento)
   cupos: '500',        // número REAL de cupos con descuento, ej. '300'. Solo si Hotmart deja de vender al llegar a ese número; vacío = no se menciona
   cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
   fecha: '1 de febrero de 2027',
@@ -56,7 +56,7 @@ function llegar(id) {
 
 /* ---------- portada: la barra de la app trae cada teléfono al frente ---------- */
 (() => {
-  const caja = document.querySelector('.abanico'), tels = [...caja.children], tabs = [...document.querySelectorAll('.tabs button')], rasgos = [...document.querySelectorAll('.flexi')], N = tels.length;
+  const caja = document.querySelector('.abanico'), tels = [...caja.querySelectorAll('.pt')], tabs = [...document.querySelectorAll('.tabs button')], rasgos = [...document.querySelectorAll('.flexi')], N = tels.length;
   let act = 0, reloj, x0 = null;
   const ir = n => {
     act = (n + N) % N;
@@ -65,7 +65,7 @@ function llegar(id) {
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
   };
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
-  const DESTINO = ['entrenamiento', 'nutricion', 'suplementos', 'progreso', 'coach'];
+  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'progreso', 'equipo'];
   const elegir = n => { ir(n); contar10(); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
@@ -81,6 +81,9 @@ function llegar(id) {
     ir(act + 1);
   }, 10000); };
   contar10();
+  // lo que le puedes decir al coach va cambiando mientras su pestaña está al frente
+  const frase = document.querySelector('.v-chat s'), DICE = ['Me voy de viaje', 'Me duele el hombro', '¿Qué pido en un restaurante?', 'Me tomé unos tragos, ¿qué hago?']; let q = 0;
+  setInterval(() => { if (document.hidden || act !== 2 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
@@ -108,8 +111,8 @@ function llegar(id) {
     const sigue = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1000)), e = 1 - (1 - p) ** 3; pinta(de.map((x, i) => x + (a[i] - x) * e)); if (p < 1) cuadro = requestAnimationFrame(sigue); };
     cuadro = requestAnimationFrame(sigue);
   };
-  // el scroll elige pescado y luego carne; también se puede tocar cualquiera de los tres
-  svg.paso = s => { const n = s < 2.86 ? -1 : s < 3.22 ? 1 : 0; if (n !== tramo) { tramo = n; elegir(n); } };
+  // el scroll elige la carne; también se puede tocar cualquiera de los tres
+  svg.paso = s => { const n = s < 1.56 ? -1 : 0; if (n !== tramo) { tramo = n; elegir(n); } };
   filas.forEach((f, i) => f.addEventListener('click', () => elegir(i)));
   pinta(NADA);
 })();
@@ -191,6 +194,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     let i = paradas.length - 1; while (i >= 0 && paradas[i] > r) i--; if (i < 0 || i === paradas.length - 1) return r;
     const a = paradas[i], b = paradas[i + 1]; return a + (b - a) * suave(.24, .76, (r - a) / (b - a));
   };
+  // un punto de imán por pantalla (y uno para la portada): cada deslizada avanza una y se detiene
+  const imanes = [null, ...todas.filter(p => p > 0)].map(x => { const el = document.createElement('i'); el.className = 'iman'; pista.append(el); return { el, x }; });
   const lejana = () => { const y = scrollY - cima; return y < -innerHeight * 1.7 || y > alto + innerHeight * 1.7; };
   const medir = () => {
     pista.classList.remove('dormida'); anchoV = innerWidth; altoV = innerHeight; movil = anchoV < 961;
@@ -201,6 +206,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = textos.offsetTop - 38 + parseFloat(getComputedStyle(escenario).getPropertyValue('--pie')) - 60;
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
+    imanes.forEach(({ el, x }) => { el.style.top = Math.round(x === null ? 0 : lugar(pista, x) - cima) + 'px'; });
     pista.classList.toggle('dormida', lejana()); leer();
   };
   // la escena está clavada a la ventana: entre una sección y otra se funde, no se arrastra con la página
@@ -313,9 +319,9 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   setInterval(() => { if (!c.classList.contains('on')) { if (q === 82) return; q = 82; } else if (q > 0) q--; b.textContent = `${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; aro.style.strokeDashoffset = 100 - q / 82 * 100; }, 1000);
 })();
 
-/* ---------- barra fija del celular: aparece al terminar el recorrido y se esconde en la oferta ---------- */
+/* ---------- barra fija del celular: aparece después de la oferta ---------- */
 (() => {
-  const barra = document.getElementById('barra'), oferta = document.getElementById('reserva'), resto = document.querySelector('.equipo'), pie = document.querySelector('.pie'), demo = document.documentElement.classList.contains('demo');
+  const barra = document.getElementById('barra'), oferta = document.getElementById('reserva'), resto = document.querySelector('.faq'), pie = document.querySelector('.pie'), demo = document.documentElement.classList.contains('demo');
   const ver = () => {
     const r = oferta.getBoundingClientRect();
     barra.classList.toggle('ver', (demo ? resto.getBoundingClientRect().top < innerHeight * .3 : scrollY > innerHeight * .6) && (r.top > innerHeight * .75 || r.bottom < 0) && pie.getBoundingClientRect().top > innerHeight);
@@ -323,7 +329,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   addEventListener('scroll', ver, { passive: true }); ver();
 })();
 
-/* ---------- oferta: el precio baja de tres mensualidades al de preventa ---------- */
+/* ---------- oferta: el precio baja del año normal al de fundador ---------- */
 (() => {
   const precio = document.querySelector('.precio span'); if (!OFERTA.precio) return;
   if (!CALMA) { const pase = document.querySelector('.pasev'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); pase.classList.add('entra'); } }, { threshold: .25 }).observe(pase); }
@@ -332,46 +338,37 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); contar(precio, 900); } }, { threshold: 1 }).observe(precio);
 })();
 
-/* ---------- un día con la app: se pasa de izquierda a derecha y la hora se va llenando ---------- */
+/* ---------- un día con la app: línea de tiempo con horas; avanza sola, y se toca una hora o se desliza ---------- */
 (() => {
   const sec = document.querySelector('.dia'), reloj = sec.querySelector('.reloj'), arco = sec.querySelector('.cierre-dia'), hora = sec.querySelector('.hora'), ampm = sec.querySelector('.reloj em');
-  const li = [...sec.querySelectorAll('li')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]);
-  const riel = sec.querySelector('.desliza'), flechas = [...sec.querySelectorAll('.fl')];
-  const H = li.map(l => +l.dataset.h), ULT = li.length - 1, COLOR = { Hoy: '#23D3FF', Entrenar: '#23D3FF', 'Nutrición': '#9CE2B6', Coach: '#8FB0FF', Progreso: '#FFC300' };
+  const li = [...sec.querySelectorAll('li')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]), linea = sec.querySelector('.horas'), bot = [...linea.querySelectorAll('button')];
+  const H = li.map(l => +l.dataset.h), ULT = li.length - 1, COLOR = { Hoy: '#23D3FF', Entrenar: '#23D3FF', 'Nutrición': '#9CE2B6', Coach: '#8FB0FF', Suplementos: '#23D3FF' }, CADA = 5200;
   const texto = v => { const m = Math.round((v % 1) * 60); return [`${(Math.floor(v) + 11) % 12 + 1}:${String(m).padStart(2, '0')}`, v % 24 < 12 ? 'a. m.' : 'p. m.']; };
-  let act = -1, u = 0, cuadro = 0, turno = 0, viva = false, tocado = false, x0 = null, arrastra = false;
-  const limita = (v, a, b) => Math.min(b, Math.max(a, v));
+  let act = -1, u = 0, cuadro = 0, turno = 0, viva = false, x0 = null;
   // u: 0 = primer momento, 6 = último; entre dos momentos la hora avanza de corrido
   const pinta = v => {
     u = v; const i = Math.min(ULT - 1, Math.floor(v)), h = Math.round((H[i] + (H[i + 1] - H[i]) * (v - i)) * 12) / 12, n = Math.round(v), [a, b] = texto(h);
-    arco.style.strokeDasharray = `${h / .24} 100`; hora.textContent = a; ampm.textContent = b;
-    riel.style.setProperty('--f', (v / ULT).toFixed(4));
+    arco.style.strokeDasharray = `${h / .24} 100`; hora.textContent = a; ampm.textContent = b; linea.style.setProperty('--f', (v / ULT).toFixed(4));
     if (n === act) return;
     act = n; reloj.classList.toggle('doble', n === 1); sec.style.setProperty('--tono', COLOR[li[n].dataset.p]);
     [li, ...capas].forEach(c => c.forEach((e, k) => e.classList.toggle('on', k === n)));
-    riel.setAttribute('aria-valuenow', n); riel.setAttribute('aria-valuetext', texto(H[n]).join(' '));
-    flechas[0].disabled = n === 0; flechas[1].disabled = n === ULT;
+    bot.forEach((e, k) => { e.setAttribute('aria-selected', k === n); e.tabIndex = k === n ? 0 : -1; e.classList.toggle('ya', k <= n); });
   };
   const ir = n => {
-    n = limita(n, 0, ULT); cancelAnimationFrame(cuadro); if (CALMA) return pinta(n);
+    n = Math.min(ULT, Math.max(0, n)); cancelAnimationFrame(cuadro); if (CALMA) return pinta(n);
     const de = u, t0 = performance.now();
-    const paso = t => { const p = limita((t - t0) / 620, 0, 1); pinta(de + (n - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); };
+    const paso = t => { const p = Math.min(1, Math.max(0, (t - t0) / 620)); pinta(de + (n - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); };
     cuadro = requestAnimationFrame(paso);
   };
-  const toma = () => { tocado = true; clearInterval(turno); sec.classList.add('tocado'); };
-  const enX = (x, el, m) => { const r = el.getBoundingClientRect(); return limita((x - r.left - m) / (r.width - m * 2), 0, 1) * ULT; };
-  flechas.forEach(b => b.addEventListener('click', () => { toma(); ir(act + +b.dataset.d); }));
-  riel.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); toma(); ir(act + d); } });
-  riel.addEventListener('pointerdown', e => { toma(); arrastra = true; riel.setPointerCapture(e.pointerId); cancelAnimationFrame(cuadro); pinta(enX(e.clientX, riel, 30)); });
-  riel.addEventListener('pointermove', e => { if (arrastra || e.pointerType === 'mouse') { toma(); cancelAnimationFrame(cuadro); pinta(enX(e.clientX, riel, 30)); } });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => riel.addEventListener(k, e => { if (k !== 'pointerleave' || e.pointerType === 'mouse') { arrastra = false; ir(Math.round(u)); } }));
-  // en computadora basta pasar el mouse sobre la imagen; en celular se desliza como un carrusel
-  reloj.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; toma(); cancelAnimationFrame(cuadro); pinta(enX(e.clientX, reloj, 40)); });
-  reloj.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ir(Math.round(u)); });
-  sec.addEventListener('touchstart', e => { x0 = e.target.closest('.pasa') ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-  sec.addEventListener('touchend', e => { if (!x0) return; const c = e.changedTouches[0], dx = c.clientX - x0[0]; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(c.clientY - x0[1]) * 1.4) { toma(); ir(act + (dx < 0 ? 1 : -1)); } }, { passive: true });
+  // avanza sola y vuelve a empezar; al elegir una hora, la espera es más larga para que se lea
+  const marcha = ms => { clearTimeout(turno); if (viva && !CALMA) turno = setTimeout(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); marcha(CADA); }, ms); };
+  const elige = n => { ir(n); marcha(CADA * 2); };
+  bot.forEach((b, n) => b.addEventListener('click', () => elige(n)));
+  linea.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = Math.min(ULT, Math.max(0, act + d)); elige(n); bot[n].focus(); } });
+  sec.addEventListener('touchstart', e => { x0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  sec.addEventListener('touchend', e => { if (!x0) return; const c = e.changedTouches[0], dx = c.clientX - x0[0]; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(c.clientY - x0[1]) * 1.4) elige(act + (dx < 0 ? 1 : -1)); }, { passive: true });
   pinta(0);
-  new IntersectionObserver(v => { viva = v[0].isIntersecting; clearInterval(turno); if (viva && !tocado && !CALMA) turno = setInterval(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); }, 7000); }, { threshold: .5 }).observe(reloj);
+  new IntersectionObserver(v => { viva = v[0].isIntersecting; marcha(CADA); }, { threshold: .5 }).observe(reloj);
 })();
 
 /* ---------- reserva pagada ---------- */
@@ -380,7 +377,7 @@ if (OFERTA.checkout) {
   b.href = OFERTA.checkout; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
   document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
 } else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
-if (OFERTA.cupos) { const c = document.querySelector('.cupos'); c.innerHTML = `Solo ${OFERTA.cupos} accesos de preventa`; c.hidden = false; }
+if (OFERTA.cupos) { const c = document.querySelector('.cupos'); c.innerHTML = `Solo ${OFERTA.cupos} miembros fundadores`; c.hidden = false; }
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- cuenta regresiva: fecha fija, igual para todos ---------- */
 (() => {
@@ -389,7 +386,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   const marca = () => {
     const q = Math.ceil((fin - Date.now()) / 1000);
     if (q <= 0) { // al terminar no queda ninguna promesa vencida en pantalla
-      clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La preventa de Kinesis terminó';
+      clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La membresía de fundador ya cerró';
       document.querySelectorAll('#comprar,.pie .btn').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
       dispatchEvent(new Event('remedir')); dispatchEvent(new Event('resize')); return;
     }
@@ -400,8 +397,8 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 })();
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
-  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.garantia'), compara = document.querySelector('.lema'), fondo = document.querySelector('.base');
-  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.dia,.equipo,.oferta,.faq')];
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.garantia'), compara = document.querySelector('.anios'), fondo = document.querySelector('.base');
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
     return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
@@ -439,5 +436,35 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- lo que se repite sin fin se detiene fuera de pantalla: menos batería y menos calor en el teléfono ---------- */
 if ('IntersectionObserver' in window) {
   const ojo = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('quieto', !e.isIntersecting)), { rootMargin: '120px' });
-  document.querySelectorAll('.portada .flexi, .marcas, .dia .desliza').forEach(e => ojo.observe(e));
+  document.querySelectorAll('.portada .flexi, .abanico, .marcas').forEach(e => ojo.observe(e));
 }
+/* ---------- frenos: en el recorrido, cada gesto avanza una pantalla; de "Un día con Kinesis" hacia abajo se desliza libre.
+   Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
+(() => {
+  const resto = document.querySelector('.resto'), raiz = document.documentElement, margen = () => parseFloat(getComputedStyle(resto).scrollMarginTop) || 0, tope = () => resto.getBoundingClientRect().top + scrollY - margen();
+  const ver = () => raiz.classList.toggle('imantada', resto.getBoundingClientRect().top - margen() > 2);
+  addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+  const puntos = () => [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop), tope()].sort((a, b) => a - b);
+  let destino = null, hasta = 0, previo = 0, ultimo = 0, junta = 0;
+  const paso = d => {
+    const y = destino ?? scrollY, P = puntos(), n = d > 0 ? P.find(p => p > y + 4) : P.filter(p => p < y - 4).pop();
+    if (n === undefined) return; destino = n; hasta = performance.now() + 620; scrollTo({ top: n, behavior: CALMA ? 'auto' : 'smooth' });
+    clearTimeout(paso.t); paso.t = setTimeout(() => { destino = null; }, 900);
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const T = tope(); if (scrollY > T + 2 || (scrollY > T - 2 && e.deltaY > 0)) return; // aquí ya se desliza libre
+    e.preventDefault();
+    const t = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), nuevo = t - ultimo > 140; ultimo = t;
+    if (nuevo) junta = previo = 0;
+    const crece = v > previo * 1.6 + 6; previo = v; // la inercia del trackpad solo baja: no cuenta como otro gesto
+    if (t < hasta || (junta < 0 && !crece)) { junta = -1; return; }
+    if (junta < 0) junta = 0;
+    junta += v; if (junta > 24) { junta = -1; paso(e.deltaY); }
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,textarea,select,[role=tablist]') || (e.key === ' ' && e.target.closest('a,button,summary'))) return;
+    const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key], T = tope(); if (!d || scrollY > T + 2 || (scrollY > T - 2 && d > 0)) return;
+    e.preventDefault(); paso(d);
+  });
+})();
