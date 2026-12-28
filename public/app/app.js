@@ -60,7 +60,7 @@ function llegar(id) {
   let act = 0, reloj, x0 = null;
   const ir = n => {
     act = (n + N) % N;
-    tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); });
+    tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); t.classList.toggle('al', !d); });
     tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === act));
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
   };
