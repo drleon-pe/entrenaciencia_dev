@@ -56,7 +56,7 @@ function llegar(id) {
 /* ---------- portada: la barra de la app trae cada teléfono al frente ---------- */
 (() => {
   const caja = document.querySelector('.abanico'), tels = [...caja.children], tabs = [...document.querySelectorAll('.tabs button')], rasgos = [...document.querySelectorAll('.flexi')], N = tels.length;
-  let act = 0, espera = 0, x0 = null; const barraTabs = document.querySelector('.tabs');
+  let act = 0, reloj, x0 = null;
   const ir = n => {
     act = (n + N) % N;
     tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); });
@@ -65,19 +65,18 @@ function llegar(id) {
   };
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
   const DESTINO = ['entrenamiento', 'nutricion', 'suplementos', 'progreso', 'coach'];
-  const elegir = n => { espera = Date.now() + 7000; barraTabs.classList.add('quieta'); ir(n); };
+  const elegir = n => { ir(n); contar10(); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
   tels.forEach((t, i) => t.addEventListener('click', () => tocar(i)));
   caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   caja.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
-  // cada 2 segundos pasa a la siguiente parte; si eliges una, espera antes de seguir
-  setInterval(() => {
-    const quieto = Date.now() < espera || !!document.querySelector('.tabs:hover');
-    barraTabs.classList.toggle('quieta', quieto);
-    if (quieto || document.hidden || scrollY > innerHeight * .6) return;
+  // cada 10 segundos pasa a la siguiente parte; al elegir una, la cuenta empieza de nuevo
+  const contar10 = () => { clearInterval(reloj); reloj = setInterval(() => {
+    if (document.hidden || scrollY > innerHeight * .6 || document.querySelector('.tabs:hover')) return;
     ir(act + 1);
-  }, 2000);
+  }, 10000); };
+  contar10();
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
@@ -381,7 +380,6 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   };
   f.addEventListener('click', e => {
     e.preventDefault();
-    if (scrollY < innerHeight * .5) return llegar('entrenamiento');
     const y = paradas().find(p => p > scrollY + 30);
     scrollTo({ top: y ?? document.documentElement.scrollHeight, behavior: document.documentElement.classList.contains('calma') ? 'auto' : 'smooth' });
   });
