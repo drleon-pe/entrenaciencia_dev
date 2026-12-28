@@ -42,6 +42,9 @@ function contar(el, ms = 700) {
 }
 
 /* en el iPhone la ventana crece al encogerse la barra de Safari; la escena mide lo mismo siempre */
+{ const v = document.createElement('i'), l = document.createElement('i'), R = document.documentElement.style; v.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh'; l.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh'; document.body.append(v, l);
+  const mide = () => { const s = v.offsetHeight, m = innerWidth < 961 && innerHeight > 500 ? 1 : 0; R.setProperty('--dif', m * Math.max(0, l.offsetHeight - s) + 'px'); R.setProperty('--mas', m * Math.min(160, Math.max(0, innerHeight - s)) + 'px'); };
+  mide(); addEventListener('resize', mide); visualViewport?.addEventListener('resize', mide); }
 const recorrido = p => p.offsetHeight - p.querySelector('.escenario').offsetHeight;
 const lugar = (p, x) => p.offsetTop + (x + +p.dataset.intro) / (+p.dataset.fin + +p.dataset.intro) * recorrido(p);
 
@@ -367,7 +370,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     cuadro = requestAnimationFrame(paso);
   };
   // avanza sola y vuelve a empezar; al elegir una hora, la espera es más larga para que se lea
-  const marcha = ms => { clearTimeout(turno); if (viva && !CALMA) turno = setTimeout(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); marcha(CADA); }, ms); };
+  const marcha = ms => { clearTimeout(turno); if (viva) turno = setTimeout(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); marcha(CADA); }, ms); };
   const elige = n => { ir(n); marcha(CADA * 2); };
   bot.forEach((b, n) => b.addEventListener('click', () => elige(n)));
   flechas.forEach(b => b.addEventListener('click', () => { sec.classList.add('tocado'); elige((act + +b.dataset.d + li.length) % li.length); }));
@@ -546,11 +549,12 @@ if ('IntersectionObserver' in window) {
 
 /* ---------- revistas: la banda corre cuadro a cuadro; en Safari la animación de CSS se quedaba quieta ---------- */
 (() => {
-  const c = document.querySelector('.cinta'); if (!c || CALMA) return;
+  const c = document.querySelector('.cinta'); if (!c) return;
+  const PASO = CALMA ? .03 : .05; // con «reducir movimiento» corre más despacio, pero corre
   const [a, b] = c.children; let x = 0, antes = 0, viva = false;
   const corre = t => {
     if (!viva) return;
-    x = (x + Math.min(50, t - (antes || t)) * .05) % (a.offsetWidth || 1); antes = t;
+    x = (x + Math.min(50, t - (antes || t)) * PASO) % (a.offsetWidth || 1); antes = t;
     a.style.transform = b.style.transform = `translate3d(${-x}px,0,0)`; requestAnimationFrame(corre);
   };
   new IntersectionObserver(v => { const ve = v.at(-1).isIntersecting; if (ve && !viva) { viva = true; antes = 0; requestAnimationFrame(corre); } else if (!ve) viva = false; }, { rootMargin: '80px' }).observe(c);
@@ -561,3 +565,6 @@ if ('IntersectionObserver' in window) {
   const cab = document.querySelector('.cab'), a = new Set(), ojo = new IntersectionObserver(v => { v.forEach(e => e.isIntersecting ? a.add(e.target) : a.delete(e.target)); cab.classList.toggle('sin-btn', a.size > 0); }, { rootMargin: '-70px 0px 0px' });
   document.querySelectorAll('#comprar,.fin .btn').forEach(b => ojo.observe(b));
 }
+
+/* ---------- la barra de arriba no tapa la portada: su fondo aparece al bajar ---------- */
+{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < innerHeight * .12); ver(); addEventListener('scroll', ver, { passive: true }); }

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/hoy.webp?v=2" imagesrcset="/app/img/hoy-m.webp?v=2 560w, /app/img/hoy.webp?v=2 786w" imagesizes="(max-width:960px) 250px, 290px">
-<link rel="stylesheet" href="/app/app.css?v=258">
+<link rel="stylesheet" href="/app/app.css?v=259">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -37,7 +37,7 @@
 <header class="cab">
   <a class="franja" href="#reserva"><span class="fr-t"><b>Fundadores: US$ 20 por un año</b><span>en vez de US$ 80</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
   <div class="marca"><div class="kl"><a class="a-inicio" href="#inicio" aria-label="Kinesis, ir al inicio"><b aria-hidden="true">k</b><i aria-hidden="true">inesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></a><button type="button" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Ver las secciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  <a class="btn btn-s" href="#reserva">Reserva ya<em class="off">75% off</em></a>
+  <a class="btn btn-s" href="#reserva">Reserva ya</a>
   <nav class="menu" id="menu" aria-label="Secciones de la página" hidden><div class="m-app"><a href="#hoy"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.48 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span>Hoy</span></a><a href="#entrenamiento"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><span>Entrenar</span></a><a href="#nutricion"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></a><a href="#coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></a><a href="#progreso"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><span>Progreso</span></a><a href="#suplementos"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg><span>Suplementos</span></a></div><a href="#equipo">Equipo médico</a><a href="#reserva">Miembro fundador</a></nav>
 </header>
 
@@ -88,7 +88,7 @@
       <div class="escena" data-v="2.1,2.72">
         <h2>Tu día, paso a paso</h2>
         <p>Registras tus comidas, tus suplementos y tus medidas <strong>en el orden en que te tocan</strong>.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/hoy-dia.webp" srcset="/app/img/hoy-dia-m.webp 560w, /app/img/hoy-dia.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu día: medidas y foto, desayuno, almuerzo, pre-entrenamiento y cena" width="786" height="1704">
+        <img decoding="async" class="fija" loading="lazy" src="/app/img/hoy-dia.webp?v=2" srcset="/app/img/hoy-dia-m.webp?v=2 560w, /app/img/hoy-dia.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu día: medidas y foto, desayuno, almuerzo, pre-entrenamiento y cena" width="786" height="1704">
       </div>
     </div>
 
@@ -99,7 +99,7 @@
         <img decoding="async" class="luego" data-s="0.62" data-sube="0" data-src="/app/img/video-r.webp?v=3" data-srcset="/app/img/video-r-m.webp?v=3 560w, /app/img/video-r.webp?v=3 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="1.12" data-sube="0" data-src="/app/img/video-g.webp?v=3" data-srcset="/app/img/video-g-m.webp?v=3 560w, /app/img/video-g.webp?v=3 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="1.6" data-sube="0" data-src="/app/img/video-a.webp?v=3" data-srcset="/app/img/video-a-m.webp?v=3 560w, /app/img/video-a.webp?v=3 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="2.1" data-sube="0" data-src="/app/img/hoy-dia.webp" data-srcset="/app/img/hoy-dia-m.webp 560w, /app/img/hoy-dia.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="2.1" data-sube="0" data-src="/app/img/hoy-dia.webp?v=2" data-srcset="/app/img/hoy-dia-m.webp?v=2 560w, /app/img/hoy-dia.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <i class="toque" data-t=".56" style="left:35%;top:18.5%;width:19%;height:8.8%"></i>
       </div></div>
       <div class="caja" data-v="0.05,.56" data-sin-marco data-r="3,31.5,94,23.9,16"><div><b>Tu sesión de hoy</b><em>A qué hora, cuánto dura y qué músculos trabajas</em></div></div>
@@ -107,7 +107,7 @@
       <div class="caja" data-v=".7,1.08" data-sin-marco data-r="3.6,72.5,92.8,6.5,16"><div><b>Calorías y macronutrientes</b><em>De dónde salen tus números y para qué sirve cada uno</em></div></div>
       <div class="caja" data-v="1.18,1.56" data-sin-marco data-r="3.6,73.2,92.8,6,16"><div><b>Intensidad y RIR</b><em>Qué tan cerca del límite llevar cada serie</em></div></div>
       <div class="caja" data-v="1.66,2.06" data-sin-marco data-r="3.6,79,92.8,6.5,16"><div><b>Volver después de un tropiezo</b><em>Cómo retomar tu plan sin culpa</em></div></div>
-      <div class="caja" data-v="2.18,2.69" data-sin-marco data-r="3,69.6,94,7.6,16"><div><b>Lo que sigue, a la vista</b><em>Ves qué te toca ahora y lo registras con un toque</em></div></div>
+      <div class="caja" data-v="2.18,2.69" data-sin-marco data-r="3,66.9,94,7.6,16"><div><b>Lo que sigue, a la vista</b><em>Ves qué te toca ahora y lo registras con un toque</em></div></div>
     </div></div>
   </div>
 </section>
@@ -516,6 +516,6 @@
 
 <a class="sigue" id="sigue" href="#equipo" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i> <s data-ph="lanzamiento">US$ 80</s></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=258" defer></script>
+<script src="/app/app.js?v=259" defer></script>
 </body>
 </html>
