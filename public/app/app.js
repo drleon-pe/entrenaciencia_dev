@@ -343,7 +343,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 (() => {
   const sec = document.querySelector('.dia'), reloj = sec.querySelector('.reloj'), arco = sec.querySelector('.cierre-dia'), hora = sec.querySelector('.hora'), ampm = sec.querySelector('.reloj em');
   const li = [...sec.querySelectorAll('li')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]), linea = sec.querySelector('.horas'), bot = [...linea.querySelectorAll('[role=tab]')], flechas = [...sec.querySelectorAll('.paso')];
-  const H = li.map(l => +l.dataset.h), ULT = li.length - 1, COLOR = { Hoy: '#23D3FF', Entrenar: '#23D3FF', 'Nutrición': '#9CE2B6', Coach: '#8FB0FF', Suplementos: '#23D3FF' }, CADA = 5200;
+  const H = li.map(l => +l.dataset.h), ULT = li.length - 1, CADA = 5200;
   const texto = v => { const m = Math.round((v % 1) * 60); return [`${(Math.floor(v) + 11) % 12 + 1}:${String(m).padStart(2, '0')}`, v % 24 < 12 ? 'a. m.' : 'p. m.']; };
   let act = -1, u = 0, cuadro = 0, turno = 0, viva = false, x0 = null;
   // u: 0 = primer momento, 6 = último; entre dos momentos la hora avanza de corrido
@@ -351,7 +351,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     u = v; const i = Math.min(ULT - 1, Math.floor(v)), h = Math.round((H[i] + (H[i + 1] - H[i]) * (v - i)) * 12) / 12, n = Math.round(v), [a, b] = texto(h);
     arco.style.strokeDasharray = `${h / .24} 100`; hora.textContent = a; ampm.textContent = b; linea.style.setProperty('--f', (v / ULT).toFixed(4));
     if (n === act) return;
-    act = n; reloj.classList.toggle('doble', n === 1); sec.style.setProperty('--tono', COLOR[li[n].dataset.p]);
+    act = n; reloj.classList.toggle('doble', n === 1);
     [li, ...capas].forEach(c => c.forEach((e, k) => e.classList.toggle('on', k === n)));
     bot.forEach((e, k) => { e.setAttribute('aria-selected', k === n); e.tabIndex = k === n ? 0 : -1; });
   };
@@ -417,7 +417,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
   const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.garantia'), compara = document.querySelector('.oferta .pasev'), fondo = document.querySelector('.base');
-  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq')];
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq,' + (innerWidth < 961 ? '.respaldo' : '.x'))];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
     return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
@@ -440,7 +440,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
    Sigue al dedo, pero tarda al menos 1.2 s de punta a punta: con un golpe de scroll también se ve ---------- */
 (() => {
   const kl = document.querySelector('.cab .kl'); if (!kl) return;
-  const punto = kl.querySelector('img'), mide = () => punto.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
+  const punto = kl.querySelector('img'), mide = () => kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
   const meta = () => Math.min(1, Math.max(0, (scrollY / innerHeight - .04) / .5));
   let p = meta(), antes = 0, va = 0;
   const pinta = () => kl.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(4));
@@ -455,7 +455,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- lo que se repite sin fin se detiene fuera de pantalla: menos batería y menos calor en el teléfono ---------- */
 if ('IntersectionObserver' in window) {
   const ojo = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('quieto', !e.isIntersecting)), { rootMargin: '120px' });
-  document.querySelectorAll('.portada .flexi, .abanico, .marcas').forEach(e => ojo.observe(e));
+  document.querySelectorAll('.portada .flexi, .abanico, .marcas, .cinta').forEach(e => ojo.observe(e));
 }
 /* ---------- frenos: en el recorrido, cada gesto avanza una pantalla; de "Un día con Kinesis" hacia abajo se desliza libre.
    Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
@@ -463,7 +463,9 @@ if ('IntersectionObserver' in window) {
   const resto = document.querySelector('.resto'), raiz = document.documentElement, margen = () => parseFloat(getComputedStyle(resto).scrollMarginTop) || 0, tope = () => resto.getBoundingClientRect().top + scrollY - margen();
   const ver = () => raiz.classList.toggle('imantada', resto.getBoundingClientRect().top - margen() > 2);
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
-  const puntos = () => [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop), tope()].sort((a, b) => a - b);
+  // de pie, los estudios quedan debajo del equipo y son otra parada
+  const respaldo = () => { const r = document.querySelector('.respaldo'); return r.offsetTop > innerHeight * .4 ? [Math.round(r.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(r).scrollMarginTop) || 0))] : []; };
+  const puntos = () => [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...respaldo(), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop), tope()].sort((a, b) => a - b);
   // el avance es un resorte: arranca y frena suave, y si llega otro gesto sigue desde donde va
   let destino = null, pos = 0, vel = 0, reloj = 0;
   const parar = () => { destino = null; };
@@ -497,4 +499,27 @@ if ('IntersectionObserver' in window) {
     const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key], T = tope(); if (!d || scrollY > T + 2 || (scrollY > T - 2 && d > 0)) return;
     e.preventDefault(); paso(d);
   });
+})();
+
+/* ---------- kinesis en la barra de arriba: menú de secciones ---------- */
+(() => {
+  const b = document.getElementById('abre-menu'), m = document.getElementById('menu'), L = [...m.querySelectorAll('a')], blanco = a => document.getElementById(a.hash.slice(1));
+  const cerrar = foco => { if (m.hidden) return; m.hidden = true; b.setAttribute('aria-expanded', 'false'); if (foco) b.focus(); };
+  const abrir = () => {
+    // la sección en pantalla; en el resto de la página no se marca ninguna
+    const y = innerHeight * .5, hoy = L.find(a => { const r = blanco(a).getBoundingClientRect(); return r.top < y && r.bottom > y; });
+    L.forEach(a => a === hoy ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    m.hidden = false; b.setAttribute('aria-expanded', 'true');
+  };
+  b.addEventListener('click', () => m.hidden ? abrir() : cerrar());
+  // salta directo a la sección, sin recorrer todo lo que hay en medio
+  L.forEach(a => a.addEventListener('click', e => { e.preventDefault(); cerrar(); history.replaceState(null, '', a.hash); llegar(a.hash.slice(1)); }));
+  document.querySelector('.a-inicio').addEventListener('click', e => { e.preventDefault(); cerrar(); history.replaceState(null, '', '#inicio'); scrollTo({ top: 0, behavior: 'instant' }); });
+  document.addEventListener('pointerdown', e => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) cerrar(); });
+  document.addEventListener('keydown', e => {
+    if (m.hidden) return;
+    if (e.key === 'Escape') cerrar(true);
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); e.stopImmediatePropagation(); L[(L.indexOf(document.activeElement) + d + L.length) % L.length].focus(); }
+  }, true);
+  let y0 = 0; addEventListener('scroll', () => { if (m.hidden) y0 = scrollY; else if (Math.abs(scrollY - y0) > 60) cerrar(); }, { passive: true });
 })();

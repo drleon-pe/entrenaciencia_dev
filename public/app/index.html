@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp" imagesrcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" imagesizes="(max-width:960px) 181px, 786px">
-<link rel="stylesheet" href="/app/app.css?v=253">
+<link rel="stylesheet" href="/app/app.css?v=256">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -36,8 +36,9 @@
 
 <header class="cab">
   <a class="franja" href="#reserva"><span class="fr-t"><b>Fundadores: US$ 20 por un año</b><span>en vez de US$ 80</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
-  <a class="marca" href="#inicio" aria-label="Kinesis, ir al inicio"><span class="kl" aria-hidden="true"><b>k</b><i>inesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></span></a>
+  <div class="marca"><div class="kl"><a class="a-inicio" href="#inicio" aria-label="Kinesis, ir al inicio"><b aria-hidden="true">k</b><i aria-hidden="true">inesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></a><button type="button" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Ver las secciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <a class="btn btn-s" href="#reserva">Reserva ya</a>
+  <nav class="menu" id="menu" aria-label="Secciones de la página" hidden><div class="m-app"><a href="#entrenamiento"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><span>Entrenar</span></a><a href="#nutricion"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></a><a href="#coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></a><a href="#progreso"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><span>Progreso</span></a><a href="#suplementos"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg><span>Suplementos</span></a></div><a href="#equipo">Equipo médico</a><a href="#reserva">Miembro fundador</a></nav>
 </header>
 
 <main>
@@ -49,37 +50,22 @@
     <button type="button" aria-pressed="false" aria-label="Ver Nutrición"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></button>
     <button type="button" aria-pressed="false" aria-label="Ver Coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></button>
     <button type="button" aria-pressed="false" aria-label="Ver Suplementos"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.600 3.600 0 0 0-5.100-5.100z"/></svg><span>Suplementos</span></button>
-    <button type="button" aria-pressed="false" aria-label="Ver Equipo médico"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/></svg><span>Equipo</span></button>
+    <button type="button" aria-pressed="false" aria-label="Ver Aprende"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 2h8a3.500 3.500 0 0 1 3.500 3.500v13A3.500 3.500 0 0 1 16 22H8a3.500 3.500 0 0 1-3.500-3.500v-13A3.500 3.500 0 0 1 8 2zm2.200 6.300v7.400c0 .6.700 1 1.200.6l5-3.700a.8.8 0 0 0 0-1.200l-5-3.700c-.5-.4-1.200 0-1.200.6z"/></svg><span>Aprende</span></button>
   </div>
   <div class="rasgos">
     <p class="flexi on"><span class="v-apps" aria-hidden="true"><img decoding="async" src="/app/img/logo-salud.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-health-connect.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-garmin.svg" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-oura.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-strava.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-whoop.webp" alt="" width="40" height="40"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Programas personalizados</b> Con progresión automática y los datos de tu reloj.</span></p>
     <p class="flexi"><span class="v-voz" aria-hidden="true"><u><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><img decoding="async" src="/app/img/plato.webp" alt="" width="40" height="40"></span><span><b>Cuenta tus calorías en segundos</b> Dictas o escribes lo que comiste, y le tomas una foto.</span></p>
     <p class="flexi"><span class="v-chat" aria-hidden="true"><svg class="chispa" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><q><s>Me voy de viaje</s></q><u><svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="#04121A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></u></span><span><b>Flexibilidad constante en tu programa</b> Le cuentas qué pasa y tu plan se adapta.</span></p>
     <p class="flexi"><span class="v-ios" aria-hidden="true"><img src="/app/img/icono-kinesis.svg" alt="" width="36" height="36"><span><strong>Recordatorio</strong>5 g de creatina en el almuerzo</span><time>ahora</time><em><i>Ya la tomé</i><i>Repetir en 30 min</i></em></span><span><b>Que no se te pase ninguna dosis</b> La app te avisa cuando toca.</span></p>
-    <p class="flexi"><span class="v-caras" aria-hidden="true"><img src="/app/img/eq-gonzalo-2.webp?v=3" alt="" width="800" height="800" decoding="async"><img src="/app/img/eq-rafaela.webp" alt="" width="800" height="800" decoding="async"><img src="/app/img/eq-anapaula.webp" alt="" width="800" height="800" decoding="async"></span><span><b>Tu equipo médico te acompaña</b> Con teoría y recomendaciones.</span></p>
+    <p class="flexi"><span class="v-cortos" aria-hidden="true"><img src="/app/img/corto-g.webp" alt="" width="300" height="484" decoding="async"><img src="/app/img/corto-r.webp" alt="" width="300" height="484" decoding="async"><img src="/app/img/corto-a.webp" alt="" width="300" height="484" decoding="async"></span><span><b>Entiende el porqué de tu plan</b> Te lo explican profesionales de la salud, un tema a la vez.</span></p>
   </div>
   <div class="abanico">
     <div class="pt" style="--d:0;--a:0"><img decoding="async" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy, con cada ejercicio" width="786" height="1704"></div>
     <div class="pt" style="--d:1;--a:1"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/nutricion-kcal.webp?v=2"><img decoding="async" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Calorías, macros y agua del día" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-coach.webp"><img decoding="async" src="/app/img/coach.webp?v=6" srcset="/app/img/coach-m.webp?v=6 560w, /app/img/coach.webp?v=6 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:-2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/hist-hoy.webp?v=4" alt="Las historias de tu equipo médico en la pantalla Hoy" width="600" height="1301"></div>
-    <i class="tocame" aria-hidden="true"><u></u><b>Toca para entrar</b></i>
+    <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/corto-pantalla.webp" srcset="/app/img/corto-pantalla-m.webp 560w, /app/img/corto-pantalla.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="La Lic. Rafaela Silva explica por qué importa la proteína" width="786" height="1704"></div>
   </div>
-</section>
-
-<!-- ============ EQUIPO: abre el recorrido ============ -->
-<section class="medicos" id="equipo" aria-labelledby="t-eq">
-  <div class="med-t">
-    <h2 id="t-eq">Tu equipo médico te acompaña</h2>
-    <p>Medicina, nutrición y psicología, <strong>con teoría y recomendaciones dentro de la app</strong>.</p>
-    <ul>
-      <li><img src="/app/img/eq-gonzalo-2.webp?v=3" width="800" height="800" loading="lazy" decoding="async" alt="Dr. Gonzalo León"><p><b>Dr. Gonzalo León</b><em>Médico cirujano, director médico</em><span>Entrenamiento basado en evidencia, recomposición corporal y longevidad.</span></p></li>
-      <li><img src="/app/img/eq-rafaela.webp" width="800" height="800" loading="lazy" decoding="async" alt="Lic. Rafaela Silva"><p><b>Lic. Rafaela Silva</b><em>Nutricionista clínica</em><span>Nutrición clínica y hormonal, salud digestiva y composición corporal.</span></p></li>
-      <li><img src="/app/img/eq-anapaula.webp" width="800" height="800" loading="lazy" decoding="async" alt="Ps. Ana Paula Ceballos"><p><b>Ps. Ana Paula Ceballos</b><em>Psicóloga clínica</em><span>Conducta alimentaria, obesidad y terapia cognitivo-conductual.</span></p></li>
-    </ul>
-  </div>
-  <div class="med-tel"><div class="gt"><img loading="lazy" decoding="async" src="/app/img/hist-hoy.webp?v=4" alt="Las historias de tu equipo médico en la pantalla Hoy" width="600" height="1301"></div></div>
 </section>
 
 <!-- ============ RECORRIDO: un teléfono por grupo de funciones; cada parada es una pantalla ============ -->
@@ -111,7 +97,7 @@
       </div>
       <div class="escena" data-v="2.7,3.3">
         <h2>Descanso automático</h2>
-        <p>Marcas la serie y tu descanso empieza solo, <strong>con el tiempo que recomienda la evidencia</strong>.</p>
+        <p>Marcas la serie y tu descanso empieza solo, <strong>con el tiempo que recomienda la evidencia científica</strong>.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/descanso.webp" srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Descanso de 2 minutos entre la serie 1 y la serie 2" width="786" height="1704">
       </div>
     </div>
@@ -323,9 +309,27 @@
   </div>
 </section>
 
+<!-- ============ EQUIPO: cierra el recorrido ============ -->
+<section class="medicos" id="equipo" aria-labelledby="t-eq">
+  <div class="med-t">
+    <h2 id="t-eq">Tu equipo médico te acompaña</h2>
+    <p>Medicina, nutrición y psicología, <strong>con teoría y recomendaciones dentro de la app</strong>.</p>
+    <ul>
+      <li><img src="/app/img/eq-gonzalo-2.webp?v=3" width="800" height="800" loading="lazy" decoding="async" alt="Dr. Gonzalo León"><p><b>Dr. Gonzalo León</b><em>Médico cirujano, director médico</em><span>Entrenamiento basado en evidencia, recomposición corporal y longevidad.</span></p></li>
+      <li><img src="/app/img/eq-rafaela.webp" width="800" height="800" loading="lazy" decoding="async" alt="Lic. Rafaela Silva"><p><b>Lic. Rafaela Silva</b><em>Nutricionista clínica</em><span>Nutrición clínica y hormonal, salud digestiva y composición corporal.</span></p></li>
+      <li><img src="/app/img/eq-anapaula.webp" width="800" height="800" loading="lazy" decoding="async" alt="Ps. Ana Paula Ceballos"><p><b>Ps. Ana Paula Ceballos</b><em>Psicóloga clínica</em><span>Conducta alimentaria, obesidad y terapia cognitivo-conductual.</span></p></li>
+    </ul>
+  </div>
+  <div class="respaldo">
+    <h3>Hecho por profesionales de la salud</h3>
+    <p class="laurel"><svg viewBox="0 0 30 68" aria-hidden="true"><g fill="currentColor"><ellipse cx="21" cy="58" rx="3" ry="6.4" transform="rotate(-68 21 58)"/><ellipse cx="13" cy="51" rx="3" ry="6.4" transform="rotate(-48 13 51)"/><ellipse cx="8" cy="41" rx="3" ry="6.4" transform="rotate(-24 8 41)"/><ellipse cx="7" cy="30" rx="3" ry="6.4" transform="rotate(-4 7 30)"/><ellipse cx="10" cy="19" rx="3" ry="6.4" transform="rotate(16 10 19)"/><ellipse cx="17" cy="10" rx="3" ry="6.4" transform="rotate(40 17 10)"/></g></svg><span><b>500<i>+</i></b>estudios revisados</span><svg viewBox="0 0 30 68" aria-hidden="true" class="der"><g fill="currentColor"><ellipse cx="21" cy="58" rx="3" ry="6.4" transform="rotate(-68 21 58)"/><ellipse cx="13" cy="51" rx="3" ry="6.4" transform="rotate(-48 13 51)"/><ellipse cx="8" cy="41" rx="3" ry="6.4" transform="rotate(-24 8 41)"/><ellipse cx="7" cy="30" rx="3" ry="6.4" transform="rotate(-4 7 30)"/><ellipse cx="10" cy="19" rx="3" ry="6.4" transform="rotate(16 10 19)"/><ellipse cx="17" cy="10" rx="3" ry="6.4" transform="rotate(40 17 10)"/></g></svg></p>
+    <div class="revistas"><p>La mayoría, publicados en</p><div class="cinta"><div><img src="/app/img/rev-1.webp" alt="The American Journal of Clinical Nutrition" width="1372" height="156" style="--h:22px" loading="lazy" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="Applied Physiology, Nutrition, and Metabolism" width="478" height="156" style="--h:38px" loading="lazy" decoding="async"><img src="/app/img/rev-0.webp" alt="American College of Sports Medicine" width="524" height="156" style="--h:36px" loading="lazy" decoding="async"><img src="/app/img/rev-4.webp" alt="National Strength and Conditioning Association" width="548" height="156" style="--h:36px" loading="lazy" decoding="async"></div><div aria-hidden="true"><img src="/app/img/rev-1.webp" alt="" width="1372" height="156" style="--h:22px" loading="lazy" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="" width="478" height="156" style="--h:38px" loading="lazy" decoding="async"><img src="/app/img/rev-0.webp" alt="" width="524" height="156" style="--h:36px" loading="lazy" decoding="async"><img src="/app/img/rev-4.webp" alt="" width="548" height="156" style="--h:36px" loading="lazy" decoding="async"></div></div></div>
+  </div>
+</section>
+
 <div class="resto">
 <!-- ============ UN DÍA CON LA APP: el reloj avanza con el scroll ============ -->
-<section class="dia" aria-labelledby="t-dia">
+<section class="dia" id="dia" aria-labelledby="t-dia">
   <div class="dia-t">
     <h2 id="t-dia"><small>Un día con</small> <span class="kw" role="img" aria-label="Kinesis"><i>kinesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></span></h2>
     <p class="bajo">Cuidarte no debería ser otro trabajo. <strong>Mira cómo te ayuda Kinesis</strong> desde que te levantas hasta que te acuestas.</p>
@@ -398,7 +402,6 @@
       <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Quiero ser miembro fundador</span></a>
       <p class="mini" id="aviso" role="status"></p>
       <dl class="datos">
-        <div><dt>Disponible</dt><dd>Solo hasta el 31 de enero, porque el 1 de febrero la app sale al mercado</dd></div>
         <div><dt>Lanzamiento</dt><dd data-ph="fecha">1 de febrero de 2027</dd></div>
         <div><dt>Renovación</dt><dd>50% de descuento en tu segundo año</dd></div>
         <div class="garantia"><dt>Garantía</dt><dd data-ph="garantia">Úsala 14 días. Si no es para ti, te devolvemos el 100%.</dd></div>
@@ -418,7 +421,7 @@
 </section>
 
 <!-- ============ PREGUNTAS ============ -->
-<section class="faq">
+<section class="faq" id="preguntas">
   <h2>Preguntas frecuentes</h2>
   <div>
     <details class="faq-pre"><summary>¿Qué es ser miembro fundador?</summary><p>Es ser de las primeras personas en usar Kinesis y ayudarnos a desarrollarla. Reservas hoy, entras el 1 de febrero y, mientras la usas, <strong>nos cuentas qué te sirve, qué no y qué te gustaría que agreguemos</strong>.</p></details>
@@ -465,6 +468,6 @@
 
 <a class="sigue" id="sigue" href="#equipo" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i> <s data-ph="lanzamiento">US$ 80</s></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=253" defer></script>
+<script src="/app/app.js?v=256" defer></script>
 </body>
 </html>
