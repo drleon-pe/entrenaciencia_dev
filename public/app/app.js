@@ -46,11 +46,11 @@ function contar(el, ms = 700) {
 const recorrido = p => p.offsetHeight - p.querySelector('.escenario').offsetHeight;
 const lugar = (p, x) => p.offsetTop + (x + +p.dataset.intro) / (+p.dataset.fin + +p.dataset.intro) * recorrido(p);
 
-/* lleva al primer paso ya abierto de una sección, no al tramo en que cruza su nombre */
+/* lleva a la portada de la sección: su nombre sobre fondo oscuro; al seguir bajando entra la pantalla */
 function llegar(id) {
   const p = document.getElementById(id);
   if (!document.documentElement.classList.contains('demo') || !p.dataset.fin) { p.scrollIntoView(); return true; }
-  scrollTo(0, lugar(p, p.dataset.paradas.split(',').map(Number).find(x => x > 0)));
+  scrollTo(0, p.offsetTop + 1);
   return true;
 }
 
@@ -76,7 +76,7 @@ function llegar(id) {
   caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   caja.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
   // cada 10 segundos pasa a la siguiente parte; al elegir una, la cuenta empieza de nuevo
-  const contar10 = () => { clearInterval(reloj); if (CALMA) return; reloj = setInterval(() => {
+  const contar10 = () => { clearInterval(reloj); reloj = setInterval(() => {
     if (document.hidden || scrollY > innerHeight * .6 || (matchMedia('(hover:hover)').matches && document.querySelector('.tabs:hover'))) return;
     ir(act + 1);
   }, 10000); };
@@ -135,11 +135,16 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   });
   // cada caja lleva un marco dentro del teléfono, sobre el dato que repite
   const cajas = $('.caja').map(el => {
-    const [x, y, w, h] = el.dataset.r.split(',').map(Number), [a, b] = tramo(el);
-    const foco = document.createElement('i');
+    // x, y, ancho, alto (en % de la pantalla) y curva (en puntos; 99 = píldora) de cada botón; varios botones se separan con ;
+    const marcos = el.dataset.r.split(';').map(m => m.split(',').map(Number)), [a, b] = tramo(el);
+    const y = Math.min(...marcos.map(m => m[1])), h = Math.max(...marcos.map(m => m[1] + m[3])) - y;
+    const foco = document.createElement('div');
     foco.className = 'foco';
     foco.hidden = 'sinMarco' in el.dataset; // la pantalla ya lo resalta: sin doble borde
-    foco.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+    foco.innerHTML = marcos.map(([x, y, w, h, r = 14]) => {
+      const an = w * 3.93, al = h * 8.52, c = Math.min(r, an / 2, al / 2);
+      return `<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;border-radius:${(c / an * 100).toFixed(2)}% / ${(c / al * 100).toFixed(2)}%"></i>`;
+    }).join('');
     pant.append(foco);
     el.style.top = (y + h / 2) + '%';
     // última pantalla que ya empezó cuando la caja entra
