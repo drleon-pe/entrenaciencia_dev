@@ -435,7 +435,7 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
 
 /* oferta: un pase con talón de precio */
 .oferta{scroll-margin-top:0} .oferta h2{max-width:15em}
-.pase{--talon:42%;position:relative;margin-top:36px;display:grid;grid-template-columns:var(--talon) minmax(0,1fr);border-radius:28px;background:linear-gradient(112deg,#1B354E,#12233A 48%,#152A41)}
+.pase{--talon:42%;position:relative;margin-top:36px;display:grid;grid-template-columns:var(--talon) minmax(0,1fr);border-radius:28px;background:#13243A}
 .pase-a{padding:40px 40px 36px} .pase-b{padding:40px 40px 36px 48px;border-left:2px dashed rgba(143,235,255,.24);position:relative}
 .pase-b::before,.pase-b::after{content:"";position:absolute;left:-15px;width:28px;height:28px;border-radius:50%;background:#0A121E} .pase-b::before{top:-14px} .pase-b::after{bottom:-14px}
 .antes{font-size:16px;color:var(--txt2)} .antes s{margin-left:4px;color:#fff;text-decoration-color:var(--cian);text-decoration-thickness:2px}
@@ -449,10 +449,6 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
 /* preguntas */
 .faq{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:60px;align-items:start;padding-bottom:104px} .faq details{border-bottom:1px solid rgba(255,255,255,.1)} .faq summary{padding:15px 0;font-size:17.5px} .faq details p{padding:0 40px 18px 0;font-size:16px;line-height:1.55}
 
-/* pie */
-.pie{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:36px 48px;padding:60px max(20px,calc(50vw - 580px)) 26px;background:var(--cian);color:#00131B}
-.pie h2{font-size:clamp(26px,3.5vw,48px);line-height:1.1;max-width:14em;text-wrap:balance} .pie .btn{min-height:68px;padding:10px 44px;background:#00131B;color:#fff;box-shadow:none} .pie :focus-visible{outline-color:#00131B}
-.pie .marca{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:20px;border-top:1px solid rgba(0,19,27,.26);font-size:15.5px} .pie .marca span{display:flex;align-items:center;gap:10px;font:600 15.5px/1.3 var(--tit);letter-spacing:-.02em} .pie .marca img{filter:brightness(0);object-fit:contain} .pie .marca a{color:inherit;text-underline-offset:3px}
 
 @media (max-width:960px){
   .dia,.equipo,.oferta,.faq{padding-top:76px} .bajo,.eq-p{margin-top:10px;font-size:16.5px;line-height:1.5}
@@ -461,19 +457,18 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .pase{grid-template-columns:minmax(0,1fr);margin-top:24px;border-radius:24px} .pase-a{padding:26px 22px 28px} .pase-b{padding:28px 22px 26px;border-left:0;border-top:2px dashed rgba(143,235,255,.24)} .pase-b::before,.pase-b::after{top:-15px;bottom:auto;left:-14px} .pase-b::after{left:auto;right:-14px}
   .precio{font-size:min(12.6vw,72px)} .incluye{margin-top:18px;gap:16px} .fechas{padding:22px 22px 26px;gap:14px}
   .faq{padding-bottom:76px} .faq summary{padding:14px 0;font-size:16.5px} .faq h2{margin-bottom:12px}
-  .pie{padding:48px 20px calc(96px + env(safe-area-inset-bottom))}
 }
-@media (max-width:700px){.incluye,.fechas,.faq,.pie{grid-template-columns:minmax(0,1fr)} .pie{gap:24px} .pie .btn{width:100%}}
+@media (max-width:700px){.incluye,.fechas,.faq{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){.dia{display:grid;padding-top:64px} .dia .reloj{width:min(28vw,58svh);margin:0} .dia-x{margin-top:12px} .dia ol{margin-top:10px} .dia h3{font-size:19px} .bajo{font-size:15px} .dia h2{font-size:22px} .dia li p{font-size:15px}}
 
 /* cada sección es una hoja que se apoya sobre la anterior: fondo propio, borde redondeado y el mismo margen arriba y abajo */
 .resto{--aire:88px;--hoja:40px}
 .dia,.equipo,.oferta,.faq{position:relative;margin:0;padding-block:var(--aire) calc(var(--aire) + var(--hoja))}
-.dia,.equipo,.oferta,.faq,.pie{border-radius:var(--hoja) var(--hoja) 0 0;margin-top:calc(var(--hoja)*-1)}
+.dia,.equipo,.oferta,.faq{border-radius:var(--hoja) var(--hoja) 0 0;margin-top:calc(var(--hoja)*-1)}
 .dia,.oferta{background:#0A121E} .equipo,.faq{background:#05070B}
 .dia,.equipo,.faq,.oferta{box-shadow:inset 0 1px 0 rgba(143,235,255,.16)}
-.pie{--hoja:40px;position:relative;margin-top:-40px} .retrato{background:#DDE5EC}
-@media (max-width:960px){.resto{--aire:56px;--hoja:28px} .pie{--hoja:28px;margin-top:-28px}}
+.retrato{background:#DDE5EC}
+@media (max-width:960px){.resto{--aire:56px;--hoja:28px}}
 /* fuera del recorrido la flecha va a un lado para no tapar lo que se lee */
 .sigue.lado{left:auto;right:max(16px,calc(50vw - 660px));margin:0;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(143,235,255,.22)}
 @media (max-width:960px){.sigue.lado{bottom:calc(14px + env(safe-area-inset-bottom))} .sigue.sobre{left:50%;right:auto;margin-left:-22px;bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:none}}
@@ -488,12 +483,20 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .pase{margin-top:20px} .pase-a{padding:22px 20px 24px} .pase-b{padding:24px 20px 22px} .compara{margin-top:12px;font-size:15.5px;line-height:1.45} .oferta .btn{margin-top:18px;min-height:64px} .garantia{margin-top:16px;font-size:15px}
   .incluye{grid-template-columns:auto auto;justify-content:space-between;gap:15px 10px;margin-top:16px} .incluye li{align-items:center;grid-template-columns:22px auto;gap:10px} .incluye .ia{width:22px;height:22px;margin:0} .incluye p{font-size:0;line-height:0} .incluye b{margin:0;font-size:15.5px;line-height:1.3}
   .fechas{padding:20px 20px 22px;gap:0} .fechas li{position:relative;padding:0 0 14px 24px;font-size:15px} .fechas li:last-child{padding-bottom:0} .fechas b{margin-bottom:1px;font-size:15.5px} .fechas li::before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--cian)} .fechas li:not(:last-child)::after{content:"";position:absolute;left:4px;top:20px;bottom:-4px;width:2px;background:rgba(35,211,255,.35)}
-  .faq summary{font-size:16px;padding:13px 0} .pie{padding-top:44px;gap:20px} .pie h2{font-size:clamp(24px,7.2vw,31px)} .pie .btn{min-height:64px}
+  .faq summary{font-size:16px;padding:13px 0}
 }
 
-/* publicaciones reales del Dr. León */
-.reels-t{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-top:64px} .reels-t h3{font:700 clamp(19px,2vw,26px)/1.25 var(--tit);letter-spacing:-.035em;text-transform:none;color:#fff} .reels-t a{padding:8px 0;font-size:16.5px;color:var(--cian);text-underline-offset:4px}
-.reels{list-style:none;margin:18px calc(var(--lado)*-1) 0;padding:0 var(--lado);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--lado);scrollbar-width:none} .reels::-webkit-scrollbar{display:none}
-.reels li{flex:0 0 clamp(158px,15vw,204px);scroll-snap-align:start} .reels a{position:relative;display:block;border-radius:16px;overflow:hidden;background:#122} .reels img{display:block;width:100%;height:auto;aspect-ratio:9/14.500;object-fit:cover;object-position:50% 40%;transition:scale .5s cubic-bezier(.2,.8,.2,1)} .reels a:hover img{scale:1.04}
-.reels u{position:absolute;right:10px;bottom:10px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(5,7,11,.78)} .reels u svg{width:20px;height:20px;fill:#fff}
-@media (max-width:960px){.reels-t{margin-top:36px} .reels{margin-top:12px;gap:10px} .reels li{flex-basis:148px}}
+/* cierre: la app asoma desde el borde y debajo queda la firma de la marca */
+footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:var(--aire)}
+.fin{--lado:max(20px,calc(50vw - 580px));position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:48px;align-items:center;height:560px;padding:0 var(--lado);background:#0A1B28}
+.fin h2{font-size:clamp(32px,4vw,58px);line-height:1.08;max-width:10.5em;text-wrap:balance;color:#fff} .fin-t p{margin-top:18px;max-width:28em;font-size:19px;line-height:1.5;color:#B4C6D6} .fin .btn{margin-top:32px;min-height:68px;padding:10px 46px;background:var(--cian);box-shadow:none}
+.fin-tel{position:relative;align-self:stretch} .fin-tel .iphone{top:84px;left:50%;width:270px;padding:6px;border-radius:42px;translate:-50% 0;box-shadow:0 30px 60px -18px rgba(0,0,0,.75)} .fin-tel .iphone img{border-radius:36px}
+.fin-tel .iphone:first-child{translate:-118% 92px;width:236px;border-radius:37px} .fin-tel .iphone:first-child img{border-radius:31px} .fin-tel .iphone:last-child{translate:18% 92px;width:236px;border-radius:37px} .fin-tel .iphone:last-child img{border-radius:31px} .fin-tel .iphone:nth-child(2){z-index:2}
+.base{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:26px max(20px,calc(50vw - 580px)) calc(26px + env(safe-area-inset-bottom))} .base a{color:#B4C6D6;text-decoration:none;font-size:16px;transition:color .2s} .base a:hover{color:#fff}
+.base .marca{display:flex;align-items:center;gap:12px;color:#fff;font:600 16px/1.3 var(--tit);letter-spacing:-.02em} .base .marca img{object-fit:contain} .base nav{display:flex;flex-wrap:wrap;gap:4px 28px} .base nav a{padding:10px 0}
+@media (max-width:960px) and (min-width:701px){.fin{height:480px;column-gap:20px} .fin-tel .iphone{width:220px} .fin-tel .iphone:first-child{display:none} .fin-tel .iphone:last-child{translate:4% 92px;width:200px} .fin-tel .iphone:nth-child(2){translate:-72% 0}}
+@media (max-width:700px){
+  .fin{display:block;height:auto;padding:56px 20px 0;text-align:center} .fin h2{margin-inline:auto;font-size:clamp(27px,8vw,35px)} .fin-t p{margin:12px auto 0;font-size:16px} .fin .btn{width:100%;margin-top:22px;min-height:64px}
+  .fin-tel{height:250px;margin-top:36px} .fin-tel .iphone{top:0;width:170px;padding:4px;border-radius:28px} .fin-tel .iphone img{border-radius:24px} .fin-tel .iphone:first-child,.fin-tel .iphone:last-child{width:146px;border-radius:24px} .fin-tel .iphone:first-child img,.fin-tel .iphone:last-child img{border-radius:20px} .fin-tel .iphone:first-child{translate:-122% 44px} .fin-tel .iphone:last-child{translate:22% 44px}
+  .base{flex-direction:column;align-items:flex-start;gap:10px;padding-top:24px} .base nav{display:grid;grid-template-columns:auto auto;gap:0 32px;width:100%} .base nav a{padding:11px 0}
+}
