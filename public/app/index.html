@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Unbounded:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&text=Saludyfitnes%20&display=block" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp">
-<link rel="stylesheet" href="/app/app.css?v=137">
+<link rel="stylesheet" href="/app/app.css?v=138">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 </head>
 <body>
@@ -464,15 +464,12 @@
 
 
 <div class="resto">
-<!-- ============ EL PROBLEMA, como cita ============ -->
-<section class="unir">
-  <blockquote class="leer">Una app para contar calorías, un PDF para entrenar y tu memoria para unir todo. Tu comida y tu entrenamiento no se hablan, y el trabajo de conectarlos te toca a ti.</blockquote>
-</section>
-
 <!-- ============ UN DÍA CON LA APP: el reloj avanza con el scroll ============ -->
 <section class="dia" aria-labelledby="t-dia">
-  <h2 id="t-dia">Un día con la app</h2>
-  <p class="bajo">Lo que te frena todos los días, resuelto en el momento.</p>
+  <div class="dia-t">
+    <h2 id="t-dia">Un día con la app</h2>
+    <p class="bajo">Hoy cuentas calorías en una app, entrenas con un PDF y lo demás te toca recordarlo. <strong>Aquí todo trabaja junto.</strong></p>
+  </div>
   <div class="reloj" aria-hidden="true">
     <svg viewBox="0 0 200 200" fill="none">
       <defs><radialGradient id="esfera"><stop offset="0" stop-color="#16263A"/><stop offset=".72" stop-color="#0D1623"/><stop offset="1" stop-color="#0A111B"/></radialGradient></defs>
@@ -482,11 +479,13 @@
       <circle cx="100" cy="100" r="94.5" stroke="#1A283B" stroke-width="4"/>
       <circle class="cierre-dia" cx="100" cy="100" r="94.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="27 100" transform="rotate(-90 100 100)"/>
     </svg>
-    <div class="gente"><img class=on loading="lazy" src="/app/img/dia-0.webp?v=3" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-1.webp?v=2" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-2.webp?v=2" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-3.webp?v=3" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-4.webp?v=2" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-5.webp?v=2" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-6.webp?v=3" alt="" width="900" height="1125"></div>
+    <div class="gente"><img class=on loading="lazy" src="/app/img/dia-0.webp?v=4" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-1.webp?v=4" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-2.webp?v=4" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-3.webp?v=4" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-4.webp?v=4" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-5.webp?v=4" alt="" width="900" height="1125"><img loading="lazy" src="/app/img/dia-6.webp?v=4" alt="" width="900" height="1125"></div>
     <div class="iphone mano dos"><img class="on" loading="lazy" src="/app/img/camara-desayuno.webp" alt="" width="786" height="1704"></div>
     <div class="iphone mano"><img class=on loading="lazy" src="/app/img/hoy-lucia.webp" alt="" width="786" height="1704"><img loading="lazy" src="/app/img/voz-desayuno.webp" alt="" width="786" height="1704"><img loading="lazy" src="/app/img/restaurante.webp" alt="" width="786" height="1704"><img loading="lazy" src="/app/img/acortar.webp" alt="" width="786" height="1704"><img loading="lazy" src="/app/img/ejercicio.webp" alt="" width="786" height="1704"><img loading="lazy" src="/app/img/nutricion-mateo.webp" alt="" width="786" height="1704"><img loading="lazy" src="/app/img/progreso-elena.webp" alt="" width="786" height="1704"></div>
     <p><b class="hora">6:30</b><em>a. m.</em></p>
   </div>
+  <div class="dia-x">
+  <div class="horas" role="group" aria-label="Momentos del día"><button type="button" aria-pressed="true" aria-label="6:30 a. m.">6:30</button><button type="button" aria-pressed="false" aria-label="8:00 a. m.">8:00</button><button type="button" aria-pressed="false" aria-label="1:00 p. m.">1:00</button><button type="button" aria-pressed="false" aria-label="6:00 p. m.">6:00</button><button type="button" aria-pressed="false" aria-label="6:45 p. m.">6:45</button><button type="button" aria-pressed="false" aria-label="9:00 p. m.">9:00</button><button type="button" aria-pressed="false" aria-label="10:30 p. m.">10:30</button></div>
   <ol>
     <li data-h="6.5" data-p="Hoy">
       <time>6:30 a. m.</time>
@@ -531,59 +530,60 @@
       <span class="fn"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg>Fuerza, medidas y tendencia</span>
     </li>
   </ol>
+  </div>
 </section>
 
-<!-- Para poner una foto: reemplazar el contenido de .foto por <img src="…" alt=""> (vertical, 4:5) -->
+<!-- ============ EQUIPO: retratos que se deslizan en celular ============ -->
 <section class="equipo" aria-labelledby="t-eq">
-  <div class="eq-cab">
-    <h2 id="t-eq">Un equipo que te explica el porqué</h2>
-    <p>Dentro de la app, medicina, nutrición y psicología te enseñan la teoría en videos cortos. Y cada uno termina con <strong>un consejo que puedes usar ese mismo día</strong>.</p>
-  </div>
-  <ul>
+  <h2 id="t-eq">Ciencia, no mitos de redes</h2>
+  <p class="eq-p">Medicina, nutrición y psicología trabajan juntas <strong>detrás de cada decisión de la app</strong>.</p>
+  <ul class="eq">
     <li>
-      <img loading="lazy" src="/app/img/eq-gonzalo.webp" alt="Dr. Gonzalo León" width="720" height="900">
-      <div><h3>Dr. Gonzalo León</h3><p class="rol">Médico cirujano, director médico</p></div>
-      <ul class="cred"><li>Entrenamiento basado en evidencia y recomposición corporal</li><li>Cursa la Maestría en Longevidad y Antienvejecimiento, IL3 de la Universidad de Barcelona</li></ul>
-      <p class="tema">En sus videos: <strong>¿Hace falta llegar al fallo?</strong></p>
+      <div class="retrato"><img loading="lazy" src="/app/img/eq-gonzalo.webp" alt="Dr. Gonzalo León" width="720" height="900"></div>
+      <div class="quien"><h3>Dr. Gonzalo León</h3><p>Médico cirujano, director médico</p></div>
+      <p class="clave">Entrenamiento basado en evidencia, recomposición corporal y longevidad.</p>
     </li>
     <li>
-      <img loading="lazy" src="/app/img/eq-rafaela.webp" alt="Lic. Rafaela Silva" width="720" height="900">
-      <div><h3>Lic. Rafaela Silva</h3><p class="rol">Nutricionista clínica</p></div>
-      <ul class="cred"><li>Licenciada en Nutrición y Dietética, UPC</li><li>Más de 5 años de experiencia</li><li>Especialización en microbiota, Universidad Peruana Cayetano Heredia</li><li>Nutrición hormonal, Nutrition Society</li><li>Nutrición renal, Colegio de Nutricionistas del Perú</li><li>Antropometría ISAK nivel 1</li></ul>
-      <p class="tema">En sus videos: <strong>¿Cuánta proteína necesitas?</strong></p>
+      <div class="retrato"><img loading="lazy" src="/app/img/eq-rafaela.webp" alt="Lic. Rafaela Silva" width="720" height="900"></div>
+      <div class="quien"><h3>Lic. Rafaela Silva</h3><p>Nutricionista clínica</p></div>
+      <p class="clave">Nutrición clínica y hormonal, salud digestiva y composición corporal.</p>
     </li>
     <li>
-      <img loading="lazy" src="/app/img/eq-anapaula.webp" alt="Ps. Ana Paula Ceballos" width="720" height="900">
-      <div><h3>Ps. Ana Paula Ceballos</h3><p class="rol">Psicóloga clínica</p></div>
-      <ul class="cred"><li>Especialista en trastornos de la conducta alimentaria y obesidad</li><li>Máster en Trastornos Alimenticios y Obesidad, Universidad Europea de Madrid</li><li>Licenciada en Psicología Clínica, University of South Florida</li><li>Formación en terapia cognitivo-conductual</li><li>Atiende en la Clínica San Felipe, Lima</li></ul>
-      <p class="tema">En sus videos: <strong>Rompiste la racha. ¿Y ahora?</strong></p>
+      <div class="retrato"><img loading="lazy" src="/app/img/eq-anapaula.webp" alt="Ps. Ana Paula Ceballos" width="720" height="900"></div>
+      <div class="quien"><h3>Ps. Ana Paula Ceballos</h3><p>Psicóloga clínica</p></div>
+      <p class="clave">Conducta alimentaria, obesidad y terapia cognitivo-conductual.</p>
     </li>
   </ul>
 </section>
 
-<!-- ============ OFERTA: un título, un precio, un botón ============ -->
-<section class="oferta" id="reserva">
-  <div class="of-txt">
-    <h2>Tres meses de la app por el precio de uno</h2>
-    <p class="precio"><span class="ph" data-ph="precio">Precio por definir</span></p>
-    <p class="compara">Solo si reservas antes de que salga la app. Después costará US$ 15 al mes o US$ 80 al año.</p>
-    <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
-    <p class="mini">Un solo pago. No se renueva solo.</p>
-    <p class="garantia" hidden><span data-ph="garantia"></span></p>
-    <p class="mini" id="aviso" role="status"></p>
-  </div>
-  <div class="of-tel" aria-hidden="true">
-    <svg viewBox="0 0 200 200" fill="none" stroke-width="9" stroke-linecap="round"><g transform="rotate(-90 100 100)">
-      <circle cx="100" cy="100" r="92" stroke="#122033"/><circle cx="100" cy="100" r="92" stroke="#23D3FF" pathLength="100" stroke-dasharray="72 100"/>
-      <circle cx="100" cy="100" r="78" stroke="#122033"/><circle cx="100" cy="100" r="78" stroke="#9CE2B6" pathLength="100" stroke-dasharray="58 100"/>
-      <circle cx="100" cy="100" r="64" stroke="#122033"/><circle cx="100" cy="100" r="64" stroke="#FFC300" pathLength="100" stroke-dasharray="44 100"/></g></svg>
-    <div class="duo"><div class="iphone atras"><img loading="lazy" src="/app/img/ejercicio.webp" alt="" width="786" height="1704"></div><div class="iphone"><img loading="lazy" src="/app/img/nutricion.webp" alt="" width="786" height="1704"></div></div>
-  </div>
-  <!-- los meses salen de OFERTA.fecha: si cambia el lanzamiento, cambiar también estos tres -->
-  <div class="calendario">
-    <div class="tramo" aria-hidden="true"><i></i><i>febrero</i><i>marzo</i><i>abril</i></div>
-    <div class="hoy"><h3>Hoy reservas</h3><p>Te llega la confirmación a tu correo.</p></div>
-    <div class="sale"><h3>En febrero empiezan tus 3 meses</h3><p>La app sale la <span data-ph="fecha">primera semana de febrero de 2027</span> y te avisamos. El tiempo corre desde ese día, no desde que pagas.</p></div>
+<!-- ============ OFERTA: el pase de acceso ============ -->
+<section class="oferta" id="reserva" aria-labelledby="t-of">
+  <h2 id="t-of">Tres meses de la app por el precio de uno</h2>
+  <div class="pase">
+    <div class="pase-a">
+      <p class="antes">3 meses a precio normal <s>US$ 45</s></p>
+      <p class="precio"><span class="ph" data-ph="precio">Precio por definir</span></p>
+      <p class="compara">Un solo pago, solo antes de que salga la app. Después costará US$&nbsp;15 al mes o US$&nbsp;80 al año.</p>
+      <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
+      <p class="mini" id="aviso" role="status"></p>
+      <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 12l2.600 2.600 4.800-5.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ph="garantia"></span></p>
+    </div>
+    <div class="pase-b">
+      <h3>Tu acceso incluye</h3>
+      <ul class="incluye">
+        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><p><b>Entrenamiento</b>Tu programa, con el peso y las repeticiones de cada serie</p></li>
+        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><p><b>Nutrición</b>Registras con voz, foto o texto y tus calorías se ajustan</p></li>
+        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.600 3.600 0 0 0-5.100-5.100z"/></svg><p><b>Suplementos</b>Un aviso para cada toma, también con receta</p></li>
+        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><p><b>Progreso</b>Fuerza por músculo, medidas y los datos de tu reloj</p></li>
+        <li><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><p><b>Coach</b>Una salida para viajes, restaurantes y días complicados</p></li>
+        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2l8.500 3.200v6.300c0 5.200-3.700 9-8.500 10.500-4.800-1.500-8.500-5.300-8.500-10.500V5.200zM10.700 7v3.700H7v2.600h3.700V17h2.600v-3.700H17v-2.600h-3.700V7z"/></svg><p><b>Criterio clínico</b>Medicina, nutrición y psicología detrás de la app</p></li>
+      </ul>
+    </div>
+    <ol class="fechas">
+      <li><b>Hoy</b>Reservas y te llega la confirmación</li>
+      <li><b><span data-ph="fecha">primera semana de febrero de 2027</span></b>Sale la app y te enviamos tu acceso</li>
+      <li><b>Ese mismo día</b>Empiezan tus 3 meses, no cuando pagas</li>
+    </ol>
   </div>
 </section>
 
@@ -606,11 +606,11 @@
 <footer class="pie">
   <h2>Que una semana difícil no te saque del plan</h2>
   <a class="btn" href="#reserva"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
-  <p class="marca"><img src="/app/img/isotipo.webp" alt="" width="40" height="40">Entrena con Ciencia</p>
+  <div class="marca"><span><img src="/app/img/isotipo.webp" alt="" width="36" height="36">Entrena con Ciencia</span><a href="mailto:contacto@entrenaciencia.com">contacto@entrenaciencia.com</a></div>
 </footer>
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span><b>Preventa: 3 meses</b><em class="ph" data-ph="precio">Precio por definir</em></span><a class="btn btn-s" href="#reserva">Reservar</a></div>
-<script src="/app/app.js?v=137" defer></script>
+<script src="/app/app.js?v=138" defer></script>
 </body>
 </html>

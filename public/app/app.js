@@ -289,7 +289,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 
 /* ---------- barra fija del celular: aparece al terminar el recorrido y se esconde en la oferta ---------- */
 (() => {
-  const barra = document.getElementById('barra'), oferta = document.getElementById('reserva'), resto = document.querySelector('.resto'), pie = document.querySelector('.pie'), demo = document.documentElement.classList.contains('demo');
+  const barra = document.getElementById('barra'), oferta = document.getElementById('reserva'), resto = document.querySelector('.equipo'), pie = document.querySelector('.pie'), demo = document.documentElement.classList.contains('demo');
   const ver = () => {
     const r = oferta.getBoundingClientRect();
     barra.classList.toggle('ver', (demo ? resto.getBoundingClientRect().top < innerHeight * .3 : scrollY > innerHeight * .6) && (r.top > innerHeight * .75 || r.bottom < 0) && pie.getBoundingClientRect().top > innerHeight);
@@ -297,62 +297,43 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   addEventListener('scroll', ver, { passive: true }); ver();
 })();
 
-/* ---------- el párrafo se enciende palabra por palabra al bajar ---------- */
+/* ---------- oferta: el precio baja de tres mensualidades al de preventa ---------- */
 (() => {
-  const p = document.querySelector('.leer');
-  if (!document.documentElement.classList.contains('demo')) return;
-  p.innerHTML = p.textContent.trim().split(/\s+/).map(t => `<span>${t}</span>`).join(' ');
-  const luces = [...p.children];
-  const ver = () => {
-    const r = p.getBoundingClientRect(), n = (innerHeight * .82 - r.top) / (r.height + innerHeight * .28) * luces.length;
-    luces.forEach((s, i) => s.classList.toggle('luz', i < n));
-  };
-  addEventListener('scroll', ver, { passive: true }); ver();
-})();
-
-/* ---------- oferta: el teléfono sube a su lugar y el precio baja de tres mensualidades al de preventa ---------- */
-(() => {
-  if (!document.documentElement.classList.contains('demo')) return;
-  const oferta = document.getElementById('reserva'), ofTel = oferta.querySelector('.duo');
-  const precio = document.querySelector('.precio span'); let visto = false, pend = false;
+  const precio = document.querySelector('.precio span'); if (!OFERTA.precio) return;
   precio.dataset.desde = OFERTA.lanzamiento.replace(/[^\d.]/g, '');
-  const ver = () => {
-    pend = false; const H = innerHeight;
-    const o = oferta.getBoundingClientRect().top, e = Math.min(1, Math.max(0, (H - o) / (H * .8))), t = 1 - (1 - e) ** 3;
-    ofTel.style.transform = `translate3d(0,${((1 - t) * 150).toFixed(1)}px,0) rotate(${((1 - t) * 9).toFixed(2)}deg)`;
-    if (!visto && e > .75) { visto = true; if (OFERTA.precio) contar(precio, 1300); }
-  };
-  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(ver); } }, { passive: true }); ver();
+  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); contar(precio, 900); } }, { threshold: 1 }).observe(precio);
 })();
 
-/* ---------- un día con la app: el anillo de 24 horas se cierra y muestra a la persona y la pantalla de cada momento ---------- */
+/* ---------- un día con la app: eliges la hora, deslizas o avanza solo; el anillo se cierra a medianoche ---------- */
 (() => {
-  const sec = document.querySelector('.dia'); if (!sec || !document.documentElement.classList.contains('demo')) return;
-  const reloj = sec.querySelector('.reloj'), arco = sec.querySelector('.cierre-dia'), hora = sec.querySelector('.hora'), ampm = sec.querySelector('em');
-  const li = [...sec.querySelectorAll('li')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]), H = li.map(l => +l.dataset.h), ULT = li.length - 1, COLOR = { Hoy: '#23D3FF', Entrenar: '#23D3FF', 'Nutrición': '#9CE2B6', Coach: '#8FB0FF', Progreso: '#FFC300' };
-  let pide = false, act = -1;
-  const pinta = () => {
-    pide = false;
-    const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    // punto de lectura: el centro en escritorio; debajo del reloj en celular
-    const movil = innerWidth < 961 && !ACOSTADO.matches, y = movil ? reloj.getBoundingClientRect().bottom + innerHeight * .07 : innerHeight / 2;
-    const P = li.map(l => { const b = l.getBoundingClientRect(); return movil ? b.top + 36 : b.top + b.height / 2; });
-    let i = 0; while (i < ULT && P[i + 1] <= y) i++;
-    let f = i < ULT ? Math.min(1, Math.max(0, (y - P[i]) / (P[i + 1] - P[i]))) : 0;
-    const cerca = f > .5 ? i + 1 : i; f = Math.min(1, Math.max(0, (f - .25) / .5)); f = f * f * (3 - 2 * f);   // la hora descansa en cada momento
-    // el día empieza a medianoche, antes del primer momento, y se cierra a medianoche después del último
-    const lim = v => Math.min(1, Math.max(0, v)), abre = lim(1 - (P[0] - y) / (innerHeight * .4)), cierra = lim((y - P[ULT] - innerHeight * .05) / (innerHeight * .17));
-    let t = i < ULT ? H[i] + (H[i + 1] - H[i]) * f : H[ULT] + (24 - H[ULT]) * cierra;
-    if (y < P[0]) t = H[0] * abre;
-    t = Math.round(t * 12) / 12; const m = Math.round((t % 1) * 60);
-    arco.style.strokeDasharray = `${Math.max(.01, t / .24)} 100`;
-    hora.textContent = `${(Math.floor(t) + 11) % 12 + 1}:${String(m).padStart(2, '0')}`; ampm.textContent = t % 24 < 12 ? 'a. m.' : 'p. m.';
-    // en celular cada texto se apaga antes de llegar a la foto
-    li.forEach((l, k) => { l.style.opacity = !movil ? '' : P[k] <= y + 2 ? 1 - lim((y - P[k] - 12) / (innerHeight * .07)) : lim(1.5 - (P[k] - y) / (innerHeight * .2)); });
-    if (cerca !== act) { act = cerca; reloj.classList.toggle('doble', act === 1); reloj.style.color = COLOR[li[act].dataset.p]; li.forEach((l, k) => l.classList.toggle('on', k === act)); capas.forEach(c => c.forEach((l, k) => l.classList.toggle('on', k === act))); }
+  const sec = document.querySelector('.dia'), reloj = sec.querySelector('.reloj'), arco = sec.querySelector('.cierre-dia'), hora = sec.querySelector('.hora'), ampm = sec.querySelector('em');
+  const li = [...sec.querySelectorAll('li')], bot = [...sec.querySelectorAll('.horas button')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]);
+  const H = li.map(l => +l.dataset.h), ULT = li.length - 1, COLOR = { Hoy: '#23D3FF', Entrenar: '#23D3FF', 'Nutrición': '#9CE2B6', Coach: '#8FB0FF', Progreso: '#FFC300' };
+  let act = 0, t = 0, cuadro = 0, turno = 0, viva = false, x0 = null;
+  const pinta = v => {
+    t = v; const u = Math.round(v * 12) / 12, m = Math.round((u % 1) * 60);
+    arco.style.strokeDasharray = `${Math.max(.01, v / .24)} 100`;
+    hora.textContent = `${(Math.floor(u) + 11) % 12 + 1}:${String(m).padStart(2, '0')}`; ampm.textContent = u % 24 < 12 ? 'a. m.' : 'p. m.';
   };
-  const pedir = () => { if (!pide) { pide = true; requestAnimationFrame(pinta); } };
-  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); pinta();
+  const correr = (hasta, luego) => {
+    cancelAnimationFrame(cuadro); if (CALMA) { pinta(hasta); luego?.(); return; }
+    const de = t, t0 = performance.now();
+    const paso = n => { const p = Math.min(1, Math.max(0, (n - t0) / 800)); pinta(de + (hasta - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); else luego?.(); };
+    cuadro = requestAnimationFrame(paso);
+  };
+  const mostrar = n => {
+    act = n; reloj.classList.toggle('doble', n === 1); reloj.style.color = COLOR[li[n].dataset.p];
+    [li, ...capas].forEach(c => c.forEach((e, k) => e.classList.toggle('on', k === n)));
+    bot.forEach((b, k) => { b.setAttribute('aria-pressed', k === n); b.classList.toggle('ya', k < n); });
+  };
+  const ir = n => { if (n > ULT) correr(24, () => { pinta(0); ir(0); }); else { mostrar(Math.max(0, n)); correr(H[act]); } };
+  const contarTurno = () => { clearInterval(turno); turno = setInterval(() => { if (viva && !document.hidden && !sec.querySelector('.dia-x:hover')) ir(act + 1); }, 7000); };
+  const elegir = n => { ir(n); contarTurno(); };
+  bot.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
+  sec.addEventListener('touchstart', e => { x0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  sec.addEventListener('touchend', e => { const c = e.changedTouches[0], dx = c.clientX - x0[0]; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(c.clientY - x0[1]) * 1.4) elegir(dx < 0 ? act + 1 : Math.max(0, act - 1)); }, { passive: true });
+  mostrar(0); pinta(CALMA ? H[0] : 0);
+  new IntersectionObserver(v => { const antes = viva; viva = v[0].isIntersecting; if (viva && !antes && t === 0) correr(H[0]); if (viva && !antes) contarTurno(); }, { threshold: .5 }).observe(reloj);
 })();
 
 /* ---------- reserva pagada ---------- */
@@ -362,21 +343,14 @@ if (OFERTA.checkout) {
   document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
 } else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
-{ // los tres meses se llenan una vez, al verlos
-  const t = document.querySelector('.tramo');
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { t.classList.add('lleno'); o.disconnect(); } }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(t);
-}
-
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
-  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), pie = document.querySelector('.pie'), compra = document.querySelector('#reserva .btn');
-  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.unir,.equipo,.oferta,.faq')], horas = [...document.querySelectorAll('.dia li')], reloj = document.querySelector('.reloj');
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('#reserva .btn');
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.dia,.equipo,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
-    const H = innerHeight, movil = DEPIE();
     return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
-      ...horas.map(l => movil ? arriba(l) + 38 - (96 + reloj.offsetHeight + H * .07) : arriba(l) + l.offsetHeight / 2 - H / 2),
-      ...bloques.map(b => arriba(b) - 24)].sort((a, b) => a - b);
+      ...bloques.map(b => arriba(b))].sort((a, b) => a - b);
   };
   f.addEventListener('click', e => {
     e.preventDefault();
@@ -386,7 +360,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   const ver = () => {
     const H = innerHeight, b = compra.getBoundingClientRect();
     f.classList.toggle('fuera', scrollY + H > document.documentElement.scrollHeight - 60 || (b.top < H - 4 && b.bottom > H - 48));
-    f.classList.toggle('sobre', barra.classList.contains('ver'));
+    f.classList.toggle('sobre', barra.classList.contains('ver')); f.classList.toggle('lado', resto.getBoundingClientRect().top < H * .5);
   };
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
 })();

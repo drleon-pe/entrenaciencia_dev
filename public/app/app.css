@@ -176,11 +176,6 @@ h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .unir,.dia,.equipo,.faq{--lado:max(20px,calc(50vw - 580px));padding-inline:var(--lado)}
 .dia h2,.equipo h2,.faq h2,.oferta h2,.pie h2{text-transform:none;font-weight:700;letter-spacing:-.035em;line-height:1.16}
 
-.unir{padding-block:120px 0}
-/* cita: comillas grandes al margen, texto corto y parejo */
-.leer{position:relative;margin:0 auto;max-width:33em;padding-left:2.9em;font:500 clamp(18px,1.75vw,24px)/1.5 var(--tit);letter-spacing:-.025em;text-wrap:pretty}
-.leer::before{content:"“";position:absolute;left:0;top:-.06em;font:800 5em/1 var(--tit);letter-spacing:0;color:var(--cian)}
-.leer span{opacity:.24;transition:opacity .25s} .leer .luz{opacity:1}
 
 /* portada: todo cabe en una vista; los teléfonos se pierden hacia abajo para invitar a seguir */
 .portada{--p:clamp(210px,min(21vw,34svh),320px);position:relative;height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--cab) + 2.2svh) 20px 14px;overflow:hidden;background:radial-gradient(60% 60% at 50% 0,rgba(35,211,255,.22),transparent)}
@@ -204,8 +199,6 @@ h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .pt img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13.4%/6.2%}
 
 /* un día con la app */
-.dia{padding-top:150px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,8vw,120px)}
-.dia h2{grid-column:1/-1;font-size:clamp(32px,4.4vw,62px)}
 .reloj{position:relative;align-self:start;width:min(100%,440px);aspect-ratio:1;color:var(--cian);transition:color .6s}
 .reloj::before{content:"";position:absolute;inset:-12%;background:radial-gradient(closest-side,currentColor,transparent);opacity:.13;pointer-events:none}
 .reloj svg{display:block;width:100%} .reloj>*{position:absolute;inset:0}
@@ -220,29 +213,11 @@ h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .reloj p{inset:auto auto -7% -3%;display:flex;align-items:baseline;gap:8px;padding:10px 20px 12px;border-radius:99px;background:rgba(9,13,21,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -12px #000;font-family:var(--tit)}
 .hora{font-weight:800;font-size:clamp(34px,3.6vw,50px);line-height:1;letter-spacing:-.06em;color:#fff;font-variant-numeric:tabular-nums}
 .reloj em{font:500 17px/1.4 Poppins,sans-serif;color:var(--txt2)}
-.dia ol{list-style:none;margin:0;padding:0} .dia li{padding-block:40px}
-.dia time{display:block;margin-bottom:12px;font:600 17px/1.4 Poppins,sans-serif;color:var(--cian)}
-.dia h3{font:700 clamp(25px,2.7vw,38px)/1.18 var(--tit);letter-spacing:-.035em;text-transform:none;text-wrap:balance}
-.dia .bajo{grid-column:1/-1;margin-top:18px;margin-bottom:90px;font-size:20px;color:var(--txt2)}
-.fn{display:flex;align-items:center;gap:10px;margin-top:22px;font:600 16px/1.4 Poppins,sans-serif;color:var(--cian)} .fn .ia{width:20px;height:20px;margin:0;flex:none}
-.dia li p{margin-top:18px;max-width:36ch;font-size:20px;line-height:1.6;color:var(--txt2)}
-.demo .dia ol{padding-bottom:26vh} .demo .reloj{position:sticky;top:calc(50vh - min(220px,23vw))} .demo .dia li{min-height:56vh;display:flex;flex-direction:column;justify-content:center;opacity:.2;transition:opacity .4s} .demo .dia li.on{opacity:1}
 
-.equipo{padding-block:180px 0}
-.eq-cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(40px,7vw,100px);align-items:end}
-.equipo h2{font-size:clamp(30px,3.7vw,52px);text-wrap:balance} .eq-cab p{font-size:19px;line-height:1.6;color:var(--txt2);max-width:44ch}
-.eq-cab strong{color:#fff;font-weight:600}
 
 /* oferta: mismo fondo de la página; el precio y el botón son lo único que brilla */
-.oferta{--lado:max(20px,calc(50vw - 580px));scroll-margin-top:0;margin-top:110px;padding:120px var(--lado) 0;overflow-x:clip;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:60px;align-items:center}
-.oferta h2{font-size:clamp(28px,3.4vw,46px);max-width:11em;text-wrap:balance}
-.precio{font-variant-numeric:tabular-nums;margin-top:34px;font:800 clamp(48px,6.3vw,88px)/1 var(--tit);letter-spacing:-.06em;white-space:nowrap;color:#fff}
-.oferta .btn{margin-top:34px;min-height:66px;padding:0 46px;font-size:18px}
 .mini{margin-top:14px;font-size:15px;color:var(--txt2)} .mini+.mini{margin-top:4px}
-.of-tel{position:relative;height:560px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.of-tel svg{position:absolute;left:50%;top:50px;width:min(500px,118%);translate:-50% 0;overflow:visible}
 .iphone{position:absolute;left:50%;top:26px;translate:-50% 0;width:min(290px,66%);padding:7px;border-radius:44px;background:linear-gradient(135deg,#5d6f8c,#1b2536 22%,#0b1019 55%,#46566f);box-shadow:0 40px 80px -20px #000}
-.duo{position:absolute;inset:0} .duo .iphone{left:70%;top:64px;width:min(262px,58%)} .duo .atras{left:32%;top:10px;width:min(240px,53%);rotate:-5deg;filter:brightness(.82)}
 .iphone img{display:block;width:100%;height:auto;border-radius:38px}
 
 /* página de gracias */
@@ -292,18 +267,13 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .p-delt{left:55%;top:24%;width:82%}
   .p-lupa{left:77%;top:36%;width:66%} .p-gota{left:88%;top:34%;width:104%} .p-curva{left:-30%;top:42%;width:160%}
   .p-mapa{left:-38%;top:8%;width:176%} .p-mapa .pin{left:80%;top:34%;width:12%} .p-menu{left:-27%;top:30%;width:78%;rotate:-5deg} .p-cuenta{left:-24%;top:24%;width:148%} .p-cuenta b{display:none}
-  .unir{padding-top:80px} .leer{padding-left:0;padding-top:2.6em} .leer::before{font-size:4em;top:0}
   /* portada en celular: teléfonos arriba y el mensaje debajo */
   .portada{--p:min(56vw,38svh);padding:calc(var(--cab) + max(16px,2.6svh)) 20px 4px;background:radial-gradient(130% 40% at 50% 0,rgba(35,211,255,.12),transparent)}
   .abanico{margin:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 130px),transparent calc(100% - 26px));mask-image:linear-gradient(#000 calc(100% - 130px),transparent calc(100% - 26px))}
   .tabs{margin:clamp(10px,2svh,18px) 0 clamp(8px,1.6svh,16px);padding:4px} .tabs button{min-height:42px;padding:0 min(3.1vw,13px);gap:7px;font-size:14px} .tabs [aria-pressed=false] span{display:none}
   .portada .gran{font-size:min(10.6vw,8svh,84px)} .portada .chico{margin-top:.55em;font-size:clamp(15px,min(4.5vw,2.7svh),24px)} .flexi{flex-direction:column;gap:8px;text-align:center;font-size:clamp(14px,3.8vw,18px)} .flexi b{font-size:clamp(14px,3.9vw,18px)} @media (max-height:580px){.semana7 u{width:26px;height:26px} .semana7{gap:11px}}
   .accion{margin-top:clamp(12px,2.2svh,20px);gap:8px;flex-direction:column;width:100%;max-width:440px} .accion .btn{width:100%} .baja{min-height:40px;font-size:14px}
-  .dia{display:block;padding-top:110px} .reloj{width:min(60vw,33vh,320px);margin:40px 0 0 max(0px,calc(50% - min(37vw,20vh,195px)))} .hora{font-size:min(9vw,4.6vh,38px)} .reloj em{font-size:14px} .reloj p{padding:7px 14px 8px;gap:6px} .reloj .mano{right:-31%;width:48%} .doble .mano{width:41%;right:-6%} .reloj.doble .dos{right:-36%;bottom:12%}
-  .demo .reloj{top:96px} .demo .dia ol{padding-bottom:20vh} .demo .dia li{min-height:54vh;justify-content:flex-start;padding-block:36px 0;opacity:0} .dia time{margin-bottom:6px} .dia li p{font-size:16.5px;line-height:1.5;margin-top:10px} .dia .bajo{font-size:17px;margin:10px 0 0} .fn{margin-top:12px;font-size:15px;gap:8px} .dia h3{font-size:clamp(21px,5.9vw,32px)}
-  .equipo{padding-top:120px} .eq-cab{grid-template-columns:minmax(0,1fr);gap:18px} .eq-cab p{font-size:17px}
-  .oferta{grid-template-columns:minmax(0,1fr);margin-top:60px;padding-top:70px} .precio{font-size:min(14vw,84px);margin-top:26px} .oferta .btn{width:100%;padding:0 20px}
-  .of-tel{height:400px;margin-top:44px} .of-tel svg{width:min(370px,100%);top:36px} .duo .iphone{width:min(196px,54%);border-radius:32px;padding:5px;top:44px} .duo .atras{width:min(180px,50%);top:4px} .iphone img{border-radius:27px} 
+  .hora{font-size:min(9vw,4.6vh,38px)} .reloj em{font-size:14px} .reloj p{padding:7px 14px 8px;gap:6px} .reloj .mano{right:-31%;width:48%} .doble .mano{width:41%;right:-6%} .reloj.doble .dos{right:-36%;bottom:12%}
   summary{font-size:17px} details p{padding-right:20px}
   footer{padding-bottom:110px;justify-content:flex-start}
   .cab .btn{transition:opacity .2s,visibility .2s} .cab:has(~.barra.ver) .btn{opacity:0;visibility:hidden}
@@ -340,33 +310,11 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
 @media (max-width:960px){.s1{left:80%;top:4%;width:42%} .s2{left:76%;top:40%;width:52%} .s3{left:-24%;top:26%;width:40%} .s4{left:76%;top:40%;width:56%} .s5{left:-20%;top:34%;width:36%} .s6{left:78%;top:34%;width:52%} .s7{left:74%;top:44%;width:58%} .s8{left:-22%;top:34%;width:40%} .demo #suplementos .nombre{font-size:min(9.4vw,60px)}}
 
 /* oferta: precio, una frase y el calendario; el celeste queda para el botón y los tres meses */
-.oferta .precio{margin-top:32px} .compara{margin-top:20px;max-width:27em;font-size:18px;line-height:1.55;color:var(--txt2);text-wrap:pretty}
-.oferta .btn{margin-top:32px;background:var(--cian);box-shadow:none} .oferta .mini:empty{display:none}
-.calendario{grid-column:1/-1;margin-top:72px;display:grid;grid-template-columns:1fr 3fr;row-gap:28px}
-.tramo{grid-column:1/-1;display:grid;grid-template-columns:1fr repeat(3,1fr);column-gap:4px;align-items:end}
-.tramo i{font:500 15px/1 Poppins,sans-serif;color:var(--txt2)} .tramo i::after{content:"";display:block;height:8px;margin-top:12px;background:var(--cian);transform-origin:0 50%}
-.tramo i:first-child::after{height:1px;margin-bottom:3.5px;background:rgba(255,255,255,.28)} .tramo i:nth-child(2)::after{border-radius:4px 0 0 4px} .tramo i:last-child::after{border-radius:0 4px 4px 0}
-.calendario h3{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.3} .calendario p{margin-top:8px;max-width:34em;font-size:17px;line-height:1.55;color:var(--txt2)} .calendario .hoy{padding-right:32px}
-.garantia{margin-top:14px;font-size:17px;line-height:1.5;color:#fff;max-width:26em}
-.demo .tramo i:not(:first-child)::after{transform:scaleX(0);transition:transform .5s cubic-bezier(.3,0,.2,1)} .demo .tramo i:nth-child(3)::after{transition-delay:.4s} .demo .tramo i:nth-child(4)::after{transition-delay:.8s} .demo .tramo.lleno i::after{transform:none!important}
-@media (max-width:960px){.compara{font-size:17px} .calendario{margin-top:48px;grid-template-columns:minmax(0,1fr);row-gap:24px} .tramo{grid-template-columns:.6fr repeat(3,1fr)} .tramo i{font-size:14px} .calendario .hoy{padding:0} .calendario h3{font-size:18px}}
 
 /* preguntas en una sola columna, compactas */
-.faq{padding-block:120px} .faq h2{font-size:clamp(26px,3vw,40px)} .faq>div{margin-top:28px;max-width:860px} .faq summary{padding:14px 0;font-size:18px} .faq details p{padding-bottom:18px;font-size:16px}
 /* footer: banda celeste de borde a borde que corta con la página */
-.pie{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px;padding:96px max(20px,calc(50vw - 580px)) 40px;background:var(--cian);color:#00131B}
-.pie h2{font-size:clamp(30px,4.6vw,64px);line-height:1.08;max-width:11em;text-wrap:balance}
-.pie .btn{min-height:68px;padding:10px 44px;background:#00131B;color:#fff;box-shadow:none} .pie :focus-visible{outline-color:#00131B}
-.pie .marca{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(0,19,27,.28);font:600 16px/1.3 var(--tit);letter-spacing:-.02em} .pie .marca img{filter:brightness(0);object-fit:contain}
-@media (max-width:960px){.faq{padding-block:80px} .faq summary{font-size:17px} .faq>div{margin-top:16px} .pie{grid-template-columns:minmax(0,1fr);gap:32px;padding:64px 20px calc(28px + env(safe-area-inset-bottom))} .pie .btn{width:100%} .pie .marca{margin-top:16px}}
 
 /* equipo: retrato, nombre y credenciales; las filas se alinean entre las tres personas */
-.equipo>ul{list-style:none;padding:0;margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:32px}
-.equipo>ul>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0} .equipo>ul>li>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
-.equipo h3{margin-top:24px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.3} .rol{margin-top:4px;font-size:17px;color:var(--cian-2)}
-.cred{list-style:none;margin:20px 0 0;padding:0;font-size:16px;line-height:1.5;color:var(--txt2)} .cred li+li{margin-top:10px} .cred li:first-child{color:#fff}
-.tema{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:16px;line-height:1.5;color:var(--txt2)} .tema strong{color:#fff;font-weight:500}
-@media (max-width:960px){.equipo>ul{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:48px;margin-top:40px} .equipo>ul>li{grid-row:auto;grid-template-columns:112px minmax(0,1fr);grid-template-rows:none;column-gap:20px;align-items:center} .equipo h3{margin-top:0;font-size:18px} .rol{font-size:16px} .cred,.tema{grid-column:1/-1}}
 @media (min-width:961px){.portada{padding-top:calc(var(--cab) + 6.5svh)}}
 
 
@@ -403,7 +351,7 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
 @media (prefers-reduced-motion:no-preference){.portada .gran i,.portada .gran b{animation:sube .85s cubic-bezier(.16,1,.3,1) .1s both} .portada .gran b{animation-delay:.18s} .portada .chico{animation:asoma .6s ease-out .55s both}}
 @keyframes sube{from{transform:translateY(112%)}} @keyframes asoma{from{opacity:0}}
 /* cabezas que llegan al borde de la foto */
-.gente img:nth-child(5){translate:0 9%} .gente img:nth-child(6){translate:0 5%}
+
 
 /* celular acostado: el teléfono a la izquierda y el texto a la derecha */
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){
@@ -413,9 +361,7 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .demo .escenario{--pie:0px} .demo .rig{--w:min(30vw,calc(var(--libre)/1.42));left:25%}
   .demo .textos{left:50%;right:22px;top:var(--cab);bottom:44px} .demo .escena{justify-content:center} .demo .escena h2{font-size:clamp(20px,2.9vw,27px)}
   .demo .riel{left:50%;right:22px;top:auto;bottom:18px} .demo .nombre,.demo #entrenamiento .nombre{left:50%;right:22px;top:42%;font-size:min(5vw,42px)}
-  .dia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:13vw} .reloj{width:min(32vw,62svh)} .demo .reloj{margin:0 0 0 2vw;top:calc(50svh - 25svh)} .demo .dia ol{padding-bottom:24vh} .demo .dia li{min-height:88svh;justify-content:center;padding-block:20px;opacity:.15} .demo .dia li.on{opacity:1} .hora{font-size:26px}
-  .equipo>ul{grid-template-columns:minmax(0,1fr)} .oferta{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:32px} .calendario{grid-column:1/-1} .precio{font-size:min(8vw,64px)}
-  .dia .bajo{margin-bottom:48px} .barra{display:none} .cab:has(~.barra.ver) .btn{opacity:1;visibility:visible} footer.pie{padding-bottom:28px} .dia h3{font-size:clamp(19px,2.7vw,25px)} .dia li p{font-size:15.5px} .pie{padding-top:44px}
+  .barra{display:none} .cab:has(~.barra.ver) .btn{opacity:1;visibility:visible} footer.pie{padding-bottom:28px}
 }
 
 /* monitores grandes: el recorrido crece con la pantalla */
@@ -457,9 +403,90 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
 /* flecha fija abajo: siempre hay algo más por ver */
 .sigue{position:fixed;z-index:18;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));width:44px;height:40px;margin-left:-22px;display:grid;place-items:center;border-radius:20px;background:rgba(6,10,17,.86);color:var(--cian);transition:opacity .25s,visibility .25s,translate .3s}
 .sigue svg{width:30px;height:30px} .sigue.fuera{opacity:0;visibility:hidden} .sigue::before{content:'';position:absolute;inset:-6px -10px}
-@media (max-width:960px){.sigue.sobre{translate:0 -76px}}
+@media (max-width:960px){.sigue{z-index:20} .sigue.sobre{translate:8px -6px;background:none}}
 @media (min-width:961px){.sigue{bottom:5px}}
 .tabs button{flex:none}
 @media (max-width:960px){.rasgos{max-width:440px;margin-top:0} .abanico{margin-top:clamp(10px,2svh,20px)} .v-chat{width:min(100%,330px);height:46px}}
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){.portada .rasgos{margin-top:0;grid-area:4/2} .portada .tabs{grid-area:3/2;margin:10px 0} .sigue{left:auto;right:12px} .demo .riel{right:66px}}
 @media (max-width:960px){.demo .escena h2.larga{font-size:clamp(18px,5.3vw,28px)}}
+
+/* ================= después del recorrido ================= */
+.dia,.equipo,.oferta,.faq{--lado:max(20px,calc(50vw - 580px));padding:104px var(--lado) 0}
+.dia h2,.equipo h2,.faq h2,.oferta h2{font-size:clamp(27px,3.6vw,50px);text-wrap:balance}
+.bajo,.eq-p{margin-top:16px;font-size:19px;line-height:1.55;color:var(--txt2);text-wrap:pretty} .bajo strong,.eq-p strong{color:#fff;font-weight:600}
+
+/* un día con la app: reloj, horas y texto en una sola vista */
+.dia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(70px,11vw,170px);align-items:center;touch-action:pan-y}
+.dia .reloj{grid-row:1/3;align-self:center;width:min(100%,430px)} .dia-t{align-self:end} .dia-x{align-self:start;margin-top:34px;min-width:0}
+.horas{display:grid;grid-template-columns:repeat(7,1fr);position:relative} .horas::before{content:"";position:absolute;left:7.14%;right:7.14%;bottom:7px;height:2px;background:#1D2A3D}
+.horas button{position:relative;min-height:48px;padding:0 0 22px;border:0;background:none;color:var(--txt2);font:500 15px/1 Poppins,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .3s}
+.horas button::after{content:"";position:absolute;left:50%;bottom:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1D2A3D;transition:background .3s,scale .3s} .horas .ya::after{background:#3C7F97}
+.horas [aria-pressed=true]{color:#fff;font-weight:600} .horas [aria-pressed=true]::after{background:var(--cian);scale:1.5} .horas button:hover{color:#fff}
+.dia ol{list-style:none;margin:28px 0 0;padding:0;display:grid} .dia li{grid-area:1/1;opacity:0;visibility:hidden;translate:0 10px;transition:opacity .25s,translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s .25s} .dia li.on{opacity:1;visibility:visible;translate:0 0;transition-delay:.12s,.12s,0s}
+.dia time{display:none} .dia h3{font:700 clamp(21px,2.2vw,31px)/1.2 var(--tit);letter-spacing:-.035em;text-transform:none;text-wrap:balance}
+.dia li p{margin-top:12px;max-width:38ch;font-size:18px;line-height:1.55;color:var(--txt2)}
+.fn{display:flex;align-items:center;gap:10px;margin-top:16px;font:600 16px/1.4 Poppins,sans-serif;color:var(--cian)} .fn .ia{width:20px;height:20px;margin:0;flex:none}
+
+/* equipo */
+.eq-p{max-width:40em} .eq{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.retrato{position:relative;border-radius:18px;overflow:hidden;background:#DDE5EC} .retrato img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}
+.retrato+.quien{margin-top:16px} .quien h3{font:700 19px/1.25 var(--tit);letter-spacing:-.03em;text-transform:none;color:#fff} .quien p{margin-top:3px;font-size:16px;line-height:1.4;color:var(--cian-2)}
+.clave{margin-top:10px;font-size:16.5px;line-height:1.45;color:#fff;text-wrap:pretty}
+
+/* oferta: un pase con talón de precio */
+.oferta{scroll-margin-top:0} .oferta h2{max-width:15em}
+.pase{--talon:42%;position:relative;margin-top:36px;display:grid;grid-template-columns:var(--talon) minmax(0,1fr);border-radius:28px;background:linear-gradient(112deg,#1B354E,#12233A 48%,#152A41)}
+.pase-a{padding:40px 40px 36px} .pase-b{padding:40px 40px 36px 48px;border-left:2px dashed rgba(143,235,255,.24);position:relative}
+.pase-b::before,.pase-b::after{content:"";position:absolute;left:-15px;width:28px;height:28px;border-radius:50%;background:#0A121E} .pase-b::before{top:-14px} .pase-b::after{bottom:-14px}
+.antes{font-size:16px;color:var(--txt2)} .antes s{margin-left:4px;color:#fff;text-decoration-color:var(--cian);text-decoration-thickness:2px}
+.precio{margin-top:12px;font:800 clamp(44px,5.1vw,70px)/1 var(--tit);font-variant-numeric:tabular-nums;letter-spacing:-.06em;white-space:nowrap;color:#fff}
+.compara{margin-top:16px;font-size:16.5px;line-height:1.5} .oferta .btn{width:100%;margin-top:24px;min-height:68px;padding:10px 20px;background:var(--cian);box-shadow:none} .oferta .mini{margin-top:10px;text-align:center} .oferta .mini:empty{display:none}
+.garantia{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:16px;line-height:1.4;color:#fff} .garantia svg{flex:none;width:30px;height:30px;color:#9CE2B6}
+.pase h3{font:700 20px/1.3 var(--tit);letter-spacing:-.03em;text-transform:none;color:#fff}
+.incluye{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px} .incluye li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start} .incluye .ia{width:24px;height:24px;margin:1px 0 0;fill:var(--cian);color:var(--cian);opacity:1} .incluye p{font-size:15.5px;line-height:1.45;color:var(--txt2)} .incluye b{display:block;margin-bottom:2px;font-weight:600;font-size:16.5px;color:#fff}
+.fechas{grid-column:1/-1;list-style:none;margin:0;padding:24px 40px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid rgba(143,235,255,.13)} .fechas li{font-size:15.5px;line-height:1.45;color:var(--txt2)} .fechas b{display:block;margin-bottom:3px;font-weight:600;font-size:16.5px;color:#fff} .fechas b::first-letter{text-transform:uppercase} .fechas b span{display:inline-block} .fechas b span::first-letter{text-transform:uppercase}
+
+/* preguntas */
+.faq{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:60px;align-items:start;padding-bottom:104px} .faq details{border-bottom:1px solid rgba(255,255,255,.1)} .faq summary{padding:15px 0;font-size:17.5px} .faq details p{padding:0 40px 18px 0;font-size:16px;line-height:1.55}
+
+/* pie */
+.pie{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:36px 48px;padding:60px max(20px,calc(50vw - 580px)) 26px;background:var(--cian);color:#00131B}
+.pie h2{font-size:clamp(26px,3.5vw,48px);line-height:1.1;max-width:14em;text-wrap:balance} .pie .btn{min-height:68px;padding:10px 44px;background:#00131B;color:#fff;box-shadow:none} .pie :focus-visible{outline-color:#00131B}
+.pie .marca{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:20px;border-top:1px solid rgba(0,19,27,.26);font-size:15.5px} .pie .marca span{display:flex;align-items:center;gap:10px;font:600 15.5px/1.3 var(--tit);letter-spacing:-.02em} .pie .marca img{filter:brightness(0);object-fit:contain} .pie .marca a{color:inherit;text-underline-offset:3px}
+
+@media (max-width:960px){
+  .dia,.equipo,.oferta,.faq{padding-top:76px} .bajo,.eq-p{margin-top:10px;font-size:16.5px;line-height:1.5}
+  .dia{display:block} .dia .reloj{width:min(56vw,31svh,340px);margin:clamp(24px,5svh,44px) 0 0 max(0px,calc(50% - min(35vw,19svh,212px)))} .dia-x{margin-top:clamp(26px,5svh,40px)} .horas button{font-size:14px} .dia ol{margin-top:18px} .dia li p{margin-top:8px;font-size:16px;line-height:1.5} .fn{margin-top:10px;font-size:15px}
+  .eq{gap:20px;margin-top:28px}
+  .pase{grid-template-columns:minmax(0,1fr);margin-top:24px;border-radius:24px} .pase-a{padding:26px 22px 28px} .pase-b{padding:28px 22px 26px;border-left:0;border-top:2px dashed rgba(143,235,255,.24)} .pase-b::before,.pase-b::after{top:-15px;bottom:auto;left:-14px} .pase-b::after{left:auto;right:-14px}
+  .precio{font-size:min(12.6vw,72px)} .incluye{margin-top:18px;gap:16px} .fechas{padding:22px 22px 26px;gap:14px}
+  .faq{padding-bottom:76px} .faq summary{padding:14px 0;font-size:16.5px} .faq h2{margin-bottom:12px}
+  .pie{padding:48px 20px calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:700px){.incluye,.fechas,.faq,.pie{grid-template-columns:minmax(0,1fr)} .pie{gap:24px} .pie .btn{width:100%}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){.dia{display:grid;padding-top:64px} .dia .reloj{width:min(28vw,58svh);margin:0} .dia-x{margin-top:12px} .dia ol{margin-top:10px} .dia h3{font-size:19px} .bajo{font-size:15px} .dia h2{font-size:22px} .dia li p{font-size:15px}}
+
+/* cada sección es una hoja que se apoya sobre la anterior: fondo propio, borde redondeado y el mismo margen arriba y abajo */
+.resto{--aire:88px;--hoja:40px}
+.dia,.equipo,.oferta,.faq{position:relative;margin:0;padding-block:var(--aire) calc(var(--aire) + var(--hoja))}
+.dia,.equipo,.oferta,.faq,.pie{border-radius:var(--hoja) var(--hoja) 0 0;margin-top:calc(var(--hoja)*-1)}
+.dia,.oferta{background:#0A121E} .equipo,.faq{background:#05070B}
+.dia,.equipo,.faq,.oferta{box-shadow:inset 0 1px 0 rgba(143,235,255,.16)}
+.pie{--hoja:40px;position:relative;margin-top:-40px} .retrato{background:#DDE5EC}
+@media (max-width:960px){.resto{--aire:56px;--hoja:28px} .pie{--hoja:28px;margin-top:-28px}}
+/* fuera del recorrido la flecha va a un lado para no tapar lo que se lee */
+.sigue.lado{left:auto;right:max(16px,calc(50vw - 660px));margin:0;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(143,235,255,.22)}
+@media (max-width:960px){.sigue.lado{bottom:calc(14px + env(safe-area-inset-bottom))} .sigue.sobre{left:50%;right:auto;margin-left:-22px;bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:none}}
+
+/* celular: cada bloque se lee completo en una pantalla */
+@media (max-width:700px){
+  .resto{--aire:60px} .dia h2,.equipo h2,.faq h2,.oferta h2{font-size:clamp(25px,7.4vw,32px);letter-spacing:-.045em}
+  .dia{padding-top:calc(var(--cab) + 26px);padding-bottom:calc(var(--hoja) + 40px)} .dia .bajo{font-size:15.5px;line-height:1.45} .dia .reloj{margin-top:clamp(20px,3.6svh,34px);width:min(56vw,28svh,260px);margin-left:max(0px,calc(50% - min(35vw,17.5svh,163px)))}
+  .dia-x{margin-top:clamp(20px,3.8svh,32px)} .dia ol{margin-top:14px;min-height:0} .dia h3{font-size:20px} .dia li p{font-size:15.5px;line-height:1.45}
+  .eq{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px} .eq>li{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1)} .eq>li:first-child{border-top:0}
+  .retrato{grid-row:1/3;align-self:start;border-radius:16px} .retrato img{aspect-ratio:4/5} .retrato+.quien{margin-top:0} .quien h3{font-size:17px} .quien p{margin-top:2px;font-size:15px} .clave{margin-top:7px;font-size:15px;line-height:1.4;color:var(--txt2)}
+  .pase{margin-top:20px} .pase-a{padding:22px 20px 24px} .pase-b{padding:24px 20px 22px} .compara{margin-top:12px;font-size:15.5px;line-height:1.45} .oferta .btn{margin-top:18px;min-height:64px} .garantia{margin-top:16px;font-size:15px}
+  .incluye{grid-template-columns:auto auto;justify-content:space-between;gap:15px 10px;margin-top:16px} .incluye li{align-items:center;grid-template-columns:22px auto;gap:10px} .incluye .ia{width:22px;height:22px;margin:0} .incluye p{font-size:0;line-height:0} .incluye b{margin:0;font-size:15.5px;line-height:1.3}
+  .fechas{padding:20px 20px 22px;gap:0} .fechas li{position:relative;padding:0 0 14px 24px;font-size:15px} .fechas li:last-child{padding-bottom:0} .fechas b{margin-bottom:1px;font-size:15.5px} .fechas li::before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--cian)} .fechas li:not(:last-child)::after{content:"";position:absolute;left:4px;top:20px;bottom:-4px;width:2px;background:rgba(35,211,255,.35)}
+  .faq summary{font-size:16px;padding:13px 0} .pie{padding-top:44px;gap:20px} .pie h2{font-size:clamp(24px,7.2vw,31px)} .pie .btn{min-height:64px}
+}
