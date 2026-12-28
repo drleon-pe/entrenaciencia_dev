@@ -133,7 +133,7 @@ h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 @keyframes flota{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
 .p-lupa{left:100%;top:50%;width:86%;aspect-ratio:1} .p-lupa span{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#0d2233,#05070B 78%);box-shadow:0 0 0 1.5px rgba(143,235,255,.4),0 40px 70px -20px #000}
 /* el centro de la lupa es el mismo codo marcado en la pantalla (22.15% y 32.5% de la figura) */
-.p-lupa img{position:absolute;max-width:none;width:420%;left:-43%;top:-218%}
+.p-lupa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .p-lupa u{position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--cian);box-shadow:0 0 0 calc(var(--w)*.012) rgba(35,211,255,.3),0 0 24px rgba(35,211,255,.7)}
 .p-lupa>i{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;margin:-13%;border-radius:50%;border:2px solid var(--cian);animation:pulso 2.4s ease-out infinite} .p-lupa>i:nth-of-type(2){animation-delay:.8s} .p-lupa>i:nth-of-type(3){animation-delay:1.6s}
 @keyframes pulso{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
@@ -388,7 +388,7 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .demo .escenario{height:100lvh}
   .demo .pz{display:block;left:calc(100% + 16px);width:var(--col)} .demo .espejo .pz{left:auto;right:calc(100% + 16px)}
   .demo .pz.lejos,.demo .pz.solo-movil,.conecta-m{display:none}
-  .demo .pz:has(>.rec){width:calc(var(--col)*1.22)} .demo .pz.p-detec{width:calc(var(--col)*1.04)} .demo .pz.p-dia{width:calc(var(--col)*.98)}
+  .demo .pz:has(>.rec){width:var(--col)} .demo .pz.p-detec{width:calc(var(--col)*.94)} .demo .pz.p-menu{width:calc(var(--col)*.92)} .demo .pz.p-dia{width:calc(var(--col)*.98)}
   .demo .p-disco{width:calc(var(--col)*.66)} .demo .p-disco2{width:calc(var(--col)*.34)} .p-disco .disco{font-size:calc(var(--col)*.06)} .p-disco2 .disco{font-size:calc(var(--col)*.034)}
   .demo .p-sup{width:calc(var(--col)*.5);margin-inline:calc(var(--col)*.14)} .demo .p-lupa{width:calc(var(--col)*.9)}
   .demo .p-ondas{display:flex;height:calc(var(--col)*.5)} .demo .p-gota{display:flex} .p-gota p{display:block;font-size:13px} .p-gota svg{width:34%} .p-gota b{font-size:1.32em}
@@ -611,6 +611,16 @@ html.preventa{--cab:100px;--fr:36px} .franja{display:none} .preventa .cab{paddin
 html.preventa :is(.dia,.equipo,.oferta,.faq){scroll-margin-top:76px}
 @media (min-width:961px){.oferta .of h2{grid-column:1/-1} .of .pasev{grid-row:2} .of-p{margin-top:20px} .oferta .of .precio{font-size:clamp(44px,4.7vw,68px)} .cierra{margin-top:18px;padding-top:14px} .oferta .btn{margin-top:20px}}
 @media (max-width:400px){.preventa .franja{padding-inline:12px;font-size:12.5px} .fr-t>b,.franja .cuenta-u b{font-size:12px} .franja .cuenta{gap:3px}}
-.calma :is(.campo,.dia,.escenario) *,.calma .campo *::after{animation:none!important} .est-blanco :is(.oferta,.fin) :focus-visible{outline-color:#080C11}
+.calma :is(.campo,.dia,.escenario) *:not(.p-ondas i,.p-lupa i),.calma .campo *::after{animation:none!important} .est-blanco :is(.oferta,.fin) :focus-visible{outline-color:#080C11}
 @media (max-width:374px){.oferta .btn>span,.pie .btn>span{font-size:16.5px}}
 .incluye li:nth-child(1){--ic:#23D3FF;--io:#0083A8} .incluye li:nth-child(2){--ic:#9CE2B6;--io:#23864A} .incluye li:nth-child(3){--ic:#C3A8FF;--io:#7446D6} .incluye li:nth-child(4){--ic:#FFC300;--io:#A87600} .incluye li:nth-child(5){--ic:#7FA8FF;--io:#2F5FDB} .incluye li:nth-child(6){--ic:#FF9C8A;--io:#C9452E}
+/* de pie, ninguna pieza se sale de la pantalla */
+@media (min-width:561px) and (max-width:960px) and (min-height:501px){.demo .pz:has(>.rec){width:calc(var(--col)*.9)} .demo .pz.p-detec{width:calc(var(--col)*.84)} .demo .pz.p-figura{width:calc(var(--col)*.92)} .demo .pz.p-conecta{width:calc(var(--col)*.94)}}
+@media (max-width:560px){.demo .p-menu li{font-size:clamp(9.5px,calc(var(--col)*.064),13px);letter-spacing:-.02em}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){.demo .pz:is(.p-menu,.p-curva,.p-antes,.p-lupa){display:none}}
+/* antes y ahora: el ejercicio que molesta y el que lo reemplaza */
+.p-antes{left:108%;top:32%;width:100%;display:flex;gap:6%} .p-antes figure{margin:0;flex:1;position:relative;border-radius:calc(var(--w)*.05);overflow:hidden;box-shadow:0 0 0 1px rgba(143,235,255,.2),0 calc(var(--w)*.1) calc(var(--w)*.16) calc(var(--w)*-.05) #000}
+.p-antes img{display:block;width:100%;height:auto} .p-antes figure:first-child img{filter:grayscale(1) brightness(1.05)} .p-antes figure:last-child{box-shadow:0 0 0 2px var(--cian),0 calc(var(--w)*.1) calc(var(--w)*.16) calc(var(--w)*-.05) #000}
+.p-antes figcaption{position:absolute;inset:auto 0 0;padding:26% 0 8%;text-align:center;font:600 clamp(11px,calc(var(--w)*.045),17px)/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#fff;background:linear-gradient(transparent,rgba(5,7,11,.92))}
+@media (max-width:960px) and (min-height:501px),(max-width:960px) and (orientation:portrait){.demo .pz.p-antes{display:flex;gap:8px;width:calc(var(--col)*.93)} .p-antes figcaption{font-size:clamp(10.5px,calc(var(--col)*.066),16px)}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){.demo .pz.p-antes{display:none}}
