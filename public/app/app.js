@@ -568,3 +568,14 @@ if ('IntersectionObserver' in window) {
 
 /* ---------- la barra de arriba no tapa la portada: su fondo aparece al bajar ---------- */
 { const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < innerHeight * .12); ver(); addEventListener('scroll', ver, { passive: true }); }
+
+/* ---------- equipo médico: cambia de persona al tocar un área; si nadie toca, avanza solo ---------- */
+(() => {
+  const T = [...document.querySelectorAll('.areas button')], F = document.querySelectorAll('.fotos img'), Q = document.querySelectorAll('.quien > div'); if (!T.length) return;
+  let act = 0, tocado = document.documentElement.classList.contains('calma'), reloj = 0;
+  const ver = n => { act = n; T.forEach((t, i) => { const s = i === n; t.setAttribute('aria-selected', s); t.tabIndex = s ? 0 : -1; F[i].classList.toggle('on', s); Q[i].classList.toggle('on', s); }); };
+  const elige = n => { tocado = true; clearInterval(reloj); ver((n + T.length) % T.length); };
+  T.forEach((t, i) => { t.addEventListener('click', () => elige(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); elige(act + d); T[act].focus(); } }); });
+  ver(0);
+  new IntersectionObserver(v => { clearInterval(reloj); if (v.at(-1).isIntersecting && !tocado) reloj = setInterval(() => { if (!document.hidden) ver((act + 1) % T.length); }, 6000); }, { threshold: .5 }).observe(document.querySelector('.persona'));
+})();

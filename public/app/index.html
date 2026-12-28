@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/hoy.webp?v=2" imagesrcset="/app/img/hoy-m.webp?v=2 560w, /app/img/hoy.webp?v=2 786w" imagesizes="(max-width:960px) 250px, 290px">
-<link rel="stylesheet" href="/app/app.css?v=263">
+<link rel="stylesheet" href="/app/app.css?v=264">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -351,11 +351,23 @@
 <!-- ============ EQUIPO: cierra el recorrido ============ -->
 <section class="medicos" id="equipo" aria-labelledby="t-eq">
   <h2 id="t-eq">Tu equipo médico te acompaña</h2>
-  <ul class="dudas">
-    <li><p>¿Cómo sé si estoy progresando?</p><div><b>Dr. Gonzalo León</b><span>Médico cirujano, director médico</span></div><img src="/app/img/retrato-g.webp" width="940" height="900" loading="lazy" decoding="async" alt="Dr. Gonzalo León"></li>
-    <li><p>¿Qué determina mi peso?</p><div><b>Lic. Rafaela Silva</b><span>Nutricionista clínica</span></div><img src="/app/img/retrato-r.webp" width="940" height="900" loading="lazy" decoding="async" alt="Lic. Rafaela Silva"></li>
-    <li><p>¿Cómo retomo tras un tropiezo?</p><div><b>Ps. Ana Paula Ceballos</b><span>Psicóloga clínica</span></div><img src="/app/img/retrato-a.webp" width="940" height="900" loading="lazy" decoding="async" alt="Ps. Ana Paula Ceballos"></li>
-  </ul>
+  <div class="persona">
+    <div class="fotos">
+      <img src="/app/img/retrato-g.webp" width="940" height="900" loading="lazy" decoding="async" alt="Gonzalo León" class="on">
+      <img src="/app/img/retrato-r.webp" width="940" height="900" loading="lazy" decoding="async" alt="Rafaela Silva">
+      <img src="/app/img/retrato-a.webp" width="940" height="900" loading="lazy" decoding="async" alt="Ana Paula Ceballos">
+    </div>
+    <div class="quien">
+      <div role="tabpanel" id="per-g" aria-labelledby="tab-g" class="on"><h3>Gonzalo<br>León</h3><b>Médico cirujano, director médico</b><p>Entrenamiento basado en evidencia, recomposición corporal y longevidad.</p></div>
+      <div role="tabpanel" id="per-r" aria-labelledby="tab-r"><h3>Rafaela<br>Silva</h3><b>Nutricionista clínica</b><p>Nutrición clínica y hormonal, salud digestiva y composición corporal.</p></div>
+      <div role="tabpanel" id="per-a" aria-labelledby="tab-a"><h3>Ana Paula<br>Ceballos</h3><b>Psicóloga clínica</b><p>Conducta alimentaria, obesidad y terapia <span style="white-space:nowrap">cognitivo-conductual</span>.</p></div>
+    </div>
+    <div class="areas" role="tablist" aria-label="Áreas del equipo">
+      <button type="button" role="tab" id="tab-g" aria-controls="per-g" aria-selected="true">Entrenamiento</button>
+      <button type="button" role="tab" id="tab-r" aria-controls="per-r" aria-selected="false">Nutrición</button>
+      <button type="button" role="tab" id="tab-a" aria-controls="per-a" aria-selected="false">Hábitos</button>
+    </div>
+  </div>
   <div class="aval"><p><b>500<u>+</u></b><span>estudios revisados, la mayoría publicados en</span></p><div class="cinta"><div><img src="/app/img/rev-1.webp" alt="The American Journal of Clinical Nutrition" width="1372" height="156" style="--h:22px" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="Applied Physiology, Nutrition, and Metabolism" width="478" height="156" style="--h:38px" decoding="async"><img src="/app/img/rev-0.webp" alt="American College of Sports Medicine" width="524" height="156" style="--h:36px" decoding="async"><img src="/app/img/rev-4.webp" alt="National Strength and Conditioning Association" width="548" height="156" style="--h:36px" decoding="async"></div><div aria-hidden="true"><img src="/app/img/rev-1.webp" alt="" width="1372" height="156" style="--h:22px" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="" width="478" height="156" style="--h:38px" decoding="async"><img src="/app/img/rev-0.webp" alt="" width="524" height="156" style="--h:36px" decoding="async"><img src="/app/img/rev-4.webp" alt="" width="548" height="156" style="--h:36px" decoding="async"></div></div></div>
 </section>
 
@@ -505,6 +517,6 @@
 
 <a class="sigue" id="sigue" href="#equipo" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=263" defer></script>
+<script src="/app/app.js?v=264" defer></script>
 </body>
 </html>
