@@ -420,10 +420,24 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   let fin; addEventListener('scroll', () => { ver(); clearTimeout(fin); fin = setTimeout(ver, 160); }, { passive: true }); addEventListener('resize', ver); ver();
 })();
 
-/* ---------- logo de la cabecera: k en el hero, kinesis al bajar ---------- */
+/* ---------- logo de la cabecera: k en el hero; el scroll escribe kinesis y al subir se recoge.
+   Sigue al dedo, pero tarda al menos 1.2 s de punta a punta: con un golpe de scroll también se ve ---------- */
 (() => {
-  const cab = document.querySelector('.cab'), kl = cab.querySelector('.kl'); if (!kl) return;
+  const kl = document.querySelector('.cab .kl'); if (!kl) return;
   const punto = kl.querySelector('img'), mide = () => punto.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
-  const ver = () => cab.classList.toggle('escrito', scrollY > innerHeight * .3);
-  mide(); document.fonts?.ready.then(mide); addEventListener('resize', mide); addEventListener('scroll', ver, { passive: true }); ver();
+  const meta = () => Math.min(1, Math.max(0, (scrollY / innerHeight - .04) / .5));
+  let p = meta(), antes = 0, va = 0;
+  const pinta = () => kl.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(4));
+  const paso = t => {
+    const m = meta(), d = Math.min(50, t - antes) / 1200; antes = t;
+    p = CALMA ? m : p < m ? Math.min(m, p + d) : Math.max(m, p - d); pinta();
+    va = p === m ? 0 : requestAnimationFrame(paso);
+  };
+  const sigue = () => { if (!va) { antes = performance.now(); va = requestAnimationFrame(paso); } };
+  mide(); pinta(); document.fonts?.ready.then(mide); addEventListener('resize', mide); addEventListener('scroll', sigue, { passive: true });
 })();
+/* ---------- lo que se repite sin fin se detiene fuera de pantalla: menos batería y menos calor en el teléfono ---------- */
+if ('IntersectionObserver' in window) {
+  const ojo = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('quieto', !e.isIntersecting)), { rootMargin: '120px' });
+  document.querySelectorAll('.portada .flexi, .marcas, .dia .desliza').forEach(e => ojo.observe(e));
+}
