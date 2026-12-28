@@ -169,7 +169,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const escenario = pista.querySelector('.escenario'), textos = pista.querySelector('.textos'); let zPortada = 1, bajaPortada = 0;
   let INTRO = .35, pie = false; // tramo inicial en que cruza el nombre; de pie dura más porque es una portada completa
   const nombre = pista.querySelector('.nombre'), marcas = $('.marcas').map(el => ({ el, v: tramo(el) })), toques = $('.toque').map(el => ({ el, t: +el.dataset.t }));
-  let entra = 1, sale = 0, px = 0, py = 0;
+  let paso = 1, entra = 1, sale = 0, px = 0, py = 0;
   const vivo = pista.querySelector('.vivo'), base = vivo && pantallas.findIndex(im => im.compareDocumentPosition(vivo) & 4 && im.nextElementSibling === vivo);
   // rollo: una captura larga que baja dentro del teléfono con el scroll
   const rollos = $('.rollo').map(el => { const [a, b] = tramo(el); return { el, a, b, n: pantallas.indexOf(el.previousElementSibling) }; });
@@ -186,17 +186,22 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const medir = () => {
     pista.classList.remove('dormida'); anchoV = innerWidth; altoV = innerHeight; movil = anchoV < 961;
     pie = DEPIE(); INTRO = pie ? .8 : .35; pista.dataset.intro = INTRO; paradas = pie ? todas.filter(p => p > 0) : todas;
-    alto = recorrido(pista); ancho = rig.offsetWidth; cima = pista.offsetTop; izq = rig.offsetLeft; acomodar();
+    alto = recorrido(pista); paso = escenario.offsetHeight; // no depende de la barra de Safari
+    ancho = rig.offsetWidth; cima = pista.offsetTop; izq = rig.offsetLeft; acomodar();
     if (pie && nombre) { // portada: el teléfono entero cabe entre el nombre y la flecha
       const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = textos.offsetTop - 38 + parseFloat(getComputedStyle(escenario).getPropertyValue('--pie')) - 60;
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
     pista.classList.toggle('dormida', lejana()); leer();
   };
+  // la escena está clavada a la ventana: entre una sección y otra se funde, no se arrastra con la página
+  const primera = !pista.previousElementSibling?.classList.contains('demo-pista'), ultima = !pista.nextElementSibling?.classList.contains('demo-pista');
   const leer = () => {
     const y = scrollY - cima;
     crudo = lim(y / alto) * (FIN + INTRO) - INTRO; meta = reposar(crudo);
-    entra = lim(1 + y / innerHeight); sale = lim((y - alto) / innerHeight);
+    entra = lim(1 + y / paso); sale = lim((y - alto) / paso);
+    const luz = Math.min(primera ? suave(.62, .95, entra) : suave(.36, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.08, .44, sale));
+    pon(escenario, 'opacity', +luz.toFixed(3)); pon(escenario, 'visibility', luz < .01 ? 'hidden' : 'visible');
     if (s !== null && (entra === 0 || sale === 1) && meta === s) return; // lejos de la vista: nada que pintar
     if (!corriendo) { corriendo = true; requestAnimationFrame(cuadro); }
   };
@@ -253,13 +258,11 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       pon(c.el, '--v', v.toFixed(3));
     });
     marcas.forEach(({ el, v: [a, b] }) => { const v = listo ? vis(a, b) : 0; ver(el, v); if (el._ya !== v > .01) el.classList.toggle('ya', el._ya = v > .01); });
-    // el teléfono gira apenas entre escenas y queda de frente cuando hay que leerlo
-    const gira = Math.sin(s * 2 * Math.PI) * -5 * lado;
-    // entra girando desde abajo y se va inclinándose; quieto, sigue apenas al puntero
-    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? 1 - zPortada : .22) * q - .12 * sale, alCentro = pie ? q * (anchoV / 2 - izq) : 0;
+    // el teléfono solo se mueve al presentar la sección; después queda fijo y de frente
+    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? 1 - zPortada : .1) * q, alCentro = pie ? q * (anchoV / 2 - izq) : 0;
     // de pie el teléfono asoma abajo durante la portada y sube a su lugar cuando el nombre se va
-    const baja = pie ? `${(q * bajaPortada + (1 - entra) * 60).toFixed(1)}px` : `${(q * 7 - sale * 6).toFixed(2)}%`;
-    pon(tel, 'transform', `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(gira + q * (pie ? 9 : 42) * lado + px * 5).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 24) - sale * 20 - py * 4).toFixed(2)}deg) rotateZ(${(-q * (pie ? 2 : 7) * lado).toFixed(2)}deg)`);
+    const baja = pie ? `${(q * bajaPortada + (1 - entra) * 24).toFixed(1)}px` : `${(q * 4).toFixed(2)}%`;
+    pon(tel, 'transform', `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(q * (pie ? 9 : 18) * lado).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 10)).toFixed(2)}deg) rotateZ(${(-q * 2 * lado).toFixed(2)}deg)`);
     if (nombre && pie) { // portada: primero el ícono, luego el nombre; se van hacia arriba antes de que suba el teléfono
       const va = suave(-.52, -.3, s), v = 1 - va;
       pon(nombre, 'opacity', +v.toFixed(3)); pon(nombre, 'visibility', v < .01 ? 'hidden' : 'visible');

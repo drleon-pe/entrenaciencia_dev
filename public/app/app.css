@@ -42,7 +42,7 @@ h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 /* ---------- demo ---------- */
 .demo .fija{display:none}
 .demo .demo-pista{height:calc(100vh*(1 + var(--fin)*1.35));height:calc(100svh*(1 + var(--fin)*1.35))}
-.demo .escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;}
+.demo .escenario{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;overflow:hidden;}
 .demo .textos{position:absolute;z-index:6;left:max(40px,calc(50vw - 580px));top:0;bottom:0;width:min(500px,40vw);max-width:none;margin:0;padding:0;display:block;pointer-events:none}
 .demo .escena{position:absolute;inset:0;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;will-change:transform,opacity}
 .demo .escena{opacity:0}
@@ -525,3 +525,8 @@ footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:c
 .pant>.guardada{visibility:hidden}
 .pz:not(.on) *{animation-play-state:paused}
 .fin-tel .iphone:first-child::after,.fin-tel .iphone:last-child::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#05070B;opacity:.27}
+
+/* la escena queda clavada detrás; la portada y el cierre pasan por encima */
+.demo .portada,.demo .resto{position:relative;z-index:3}
+.demo .portada{background-color:var(--noche)}
+.demo .resto{background-color:var(--noche)}
