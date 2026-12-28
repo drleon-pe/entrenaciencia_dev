@@ -475,10 +475,11 @@ if ('IntersectionObserver' in window) {
   const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia');
   const ver = () => raiz.classList.toggle('imantada', !baja.matches || dia.getBoundingClientRect().top > 60);
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
-  // de pie, los datos de la reserva pasan a su segunda pantalla
+  // de pie: si caben, las condiciones van bajo el botón; en pantallas bajas cierran la segunda pantalla
   const datos = document.querySelector('.datos'), of2 = document.querySelector('.of-2'), ofp = document.querySelector('.of-p'), angosta = matchMedia('(max-width:700px)');
-  const mudar = () => angosta.matches ? of2.prepend(datos) : ofp.append(datos);
-  mudar(); angosta.addEventListener('change', mudar);
+  const regla = document.createElement('i'); regla.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh'; document.body.append(regla);
+  const mudar = () => { const baja = angosta.matches && regla.offsetHeight < 735; if (baja) of2.querySelector('.incluye').after(datos); else ofp.append(datos); of2.classList.toggle('con-textos', angosta.matches && !baja); };
+  mudar(); angosta.addEventListener('change', mudar); addEventListener('orientationchange', () => setTimeout(mudar, 300));
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
   const bloques = [...document.querySelectorAll('.dia,.oferta,.of-2,.faq,.fin,.base')];
   const puntos = () => {
@@ -533,6 +534,7 @@ if ('IntersectionObserver' in window) {
     const y = innerHeight * .5, hoy = L.find(a => { const r = blanco(a).getBoundingClientRect(); return r.top < y && r.bottom > y; });
     L.forEach(a => a === hoy ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     m.hidden = false; b.setAttribute('aria-expanded', 'true');
+    m.scrollLeft = hoy ? hoy.offsetLeft - (m.clientWidth - hoy.offsetWidth) / 2 : 0;
   };
   b.addEventListener('click', () => m.hidden ? abrir() : cerrar());
   // salta directo a la sección, sin recorrer todo lo que hay en medio
@@ -542,7 +544,7 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('keydown', e => {
     if (m.hidden) return;
     if (e.key === 'Escape') cerrar(true);
-    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); e.stopImmediatePropagation(); L[(L.indexOf(document.activeElement) + d + L.length) % L.length].focus(); }
+    const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopImmediatePropagation(); L[(L.indexOf(document.activeElement) + d + L.length) % L.length].focus(); }
   }, true);
   let y0 = 0; addEventListener('scroll', () => { if (m.hidden) y0 = scrollY; else if (Math.abs(scrollY - y0) > 60) cerrar(); }, { passive: true });
 })();
