@@ -62,7 +62,17 @@ function llegar(id) {
     tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); t.classList.toggle('al', !d); });
     tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === act));
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
+    historias(act === 4);
   };
+  // Aprende: desde Hoy se abre la historia y los videos pasan de lado, uno por profesional
+  const cine = caja.querySelector('.cine'), caras = [...document.querySelectorAll('.v-cortos button')]; let vista = 0, turno = 0;
+  const poner = v => { vista = v; cine.dataset.v = v; caras.forEach((b, i) => b.classList.toggle('on', i === v - 1)); };
+  const historias = (al, desde = CALMA ? 2 : 0) => {
+    clearTimeout(turno); if (!al) { if (vista) poner(0); return; }
+    cine.querySelectorAll('[data-src]').forEach(cargar); poner(desde); if (CALMA) return;
+    const sigue = () => { turno = setTimeout(() => { if (!document.hidden && scrollY < innerHeight * .6) poner(vista > 2 ? 1 : vista + 1); sigue(); }, vista ? 2700 : 1500); }; sigue();
+  };
+  caras.forEach((b, i) => b.addEventListener('click', () => { contar10(); historias(true, i + 1); }));
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
   const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'equipo'];
   const elegir = n => { ir(n); contar10(); };
@@ -184,7 +194,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const vivo = pista.querySelector('.vivo'), base = vivo && pantallas.findIndex(im => im.compareDocumentPosition(vivo) & 4 && im.nextElementSibling === vivo);
   // rollo: una captura larga que baja dentro del teléfono con el scroll
   const rollos = $('.rollo').map(el => { const [a, b] = tramo(el); return { el, a, b, n: pantallas.indexOf(el.previousElementSibling) }; });
-  let crudo = 0, sc = 0; const plato = pista.querySelector('.p-detec');
+  let yAntes = scrollY, crudo = 0, sc = 0; const plato = pista.querySelector('.p-detec');
   let meta = 0, s = null, act = -1, corriendo = false, alto = 1, ancho = 1;
 
   const todas = pista.dataset.paradas.split(',').map(Number);
@@ -207,6 +217,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const primera = !pista.previousElementSibling?.classList.contains('demo-pista'), ultima = !pista.nextElementSibling?.classList.contains('demo-pista');
   const leer = () => {
     const y = scrollY - cima;
+    if (Math.abs(scrollY - yAntes) > innerHeight * 1.2) s = null; // salto del menú o de la portada: se muestra el destino, sin recorrer lo que hay en medio
+    yAntes = scrollY;
     crudo = lim(y / alto) * (FIN + INTRO) - INTRO; meta = crudo;
     entra = lim(1 + y / paso); sale = lim((y - alto) / paso);
     const luz = Math.min(primera ? suave(.62, .95, entra) : suave(.36, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.08, .44, sale));
@@ -385,10 +397,10 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   new IntersectionObserver(v => { viva = v[0].isIntersecting; marcha(CADA); }, { threshold: .5 }).observe(reloj);
 })();
 
-/* ---------- la reserva pasa de negro a blanco cuando entra en pantalla ---------- */
+/* ---------- sobre la reserva blanca, la barra de arriba termina en un borde limpio ---------- */
 (() => {
   const o = document.getElementById('reserva'), cab = document.querySelector('.cab');
-  const ver = () => { const r = o.getBoundingClientRect(), pie = cab.getBoundingClientRect().bottom; o.classList.toggle('clara', r.top < innerHeight * .5); cab.classList.toggle('corta', r.top < pie + 44 && r.bottom > pie + 40); };
+  const ver = () => { const r = o.getBoundingClientRect(), pie = cab.getBoundingClientRect().bottom; cab.classList.toggle('corta', r.top < pie + 44 && r.bottom > pie + 40); };
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
 })();
 /* ---------- reserva pagada ---------- */
@@ -417,7 +429,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
   const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.garantia'), compara = document.querySelector('.oferta .pasev'), fondo = document.querySelector('.base');
-  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq,' + (innerWidth < 961 ? '.respaldo' : '.x'))];
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
     return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
@@ -463,9 +475,7 @@ if ('IntersectionObserver' in window) {
   const resto = document.querySelector('.resto'), raiz = document.documentElement, margen = () => parseFloat(getComputedStyle(resto).scrollMarginTop) || 0, tope = () => resto.getBoundingClientRect().top + scrollY - margen();
   const ver = () => raiz.classList.toggle('imantada', resto.getBoundingClientRect().top - margen() > 2);
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
-  // de pie, los estudios quedan debajo del equipo y son otra parada
-  const respaldo = () => { const r = document.querySelector('.respaldo'); return r.offsetTop > innerHeight * .4 ? [Math.round(r.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(r).scrollMarginTop) || 0))] : []; };
-  const puntos = () => [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...respaldo(), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop), tope()].sort((a, b) => a - b);
+  const puntos = () => [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop), tope()].sort((a, b) => a - b);
   // el avance es un resorte: arranca y frena suave, y si llega otro gesto sigue desde donde va
   let destino = null, pos = 0, vel = 0, reloj = 0;
   const parar = () => { destino = null; };
