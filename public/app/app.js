@@ -368,12 +368,12 @@ if (OFERTA.checkout) {
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
-  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('#reserva .btn');
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('#reserva .btn'), compara = document.querySelector('.compara'), fondo = document.querySelector('.base');
   const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.dia,.equipo,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
     return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
-      ...bloques.map(b => arriba(b))].sort((a, b) => a - b);
+      ...bloques.map(b => arriba(b) - (parseFloat(getComputedStyle(b).scrollMarginTop) || 0))].sort((a, b) => a - b);
   };
   f.addEventListener('click', e => {
     e.preventDefault();
@@ -381,8 +381,8 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
     scrollTo({ top: y ?? document.documentElement.scrollHeight, behavior: document.documentElement.classList.contains('calma') ? 'auto' : 'smooth' });
   });
   const ver = () => {
-    const H = innerHeight, b = compra.getBoundingClientRect();
-    f.classList.toggle('fuera', scrollY + H > document.documentElement.scrollHeight - 60 || (b.top < H - 4 && b.bottom > H - 48));
+    const H = innerHeight, b = { top: compara.getBoundingClientRect().top, bottom: compra.getBoundingClientRect().bottom }; // no tapa el precio ni el botón
+    f.classList.toggle('fuera', fondo.getBoundingClientRect().top < H - 70 || (b.top < H - 10 && b.bottom > H - 60));
     f.classList.toggle('sobre', barra.classList.contains('ver')); f.classList.toggle('lado', resto.getBoundingClientRect().top < H * .5);
   };
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
