@@ -13,7 +13,7 @@ const DEPIE = () => innerWidth < 961 && !ACOSTADO.matches;
 const OFERTA = {
   lanzamiento: 'US$ 45',   // lo que costarían 3 meses al precio normal; de ahí baja el número al entrar
   precio: 'US$ 14.99',
-  duracion: '3 meses',
+  cupos: '',          // número REAL de cupos con descuento, ej. '300'. Solo si Hotmart deja de vender al llegar a ese número; vacío = no se menciona
   cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
   fecha: 'primera semana de febrero de 2027',
   garantia: 'Úsala 14 días. Si no es para ti, te devolvemos el 100%.', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
@@ -37,7 +37,7 @@ function contar(el, ms = 700) {
   const paso = t => {
     const p = Math.min(1, Math.max(0, (t - t0) / ms)), v = desde + (hasta - desde) * (1 - (1 - p) ** 4);
     nodo.data = p === 1 ? fin : fin.replace(m, v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }));
-    if (p < 1) requestAnimationFrame(paso);
+    if (p < 1) requestAnimationFrame(paso); else el.style.minWidth = '';
   };
   requestAnimationFrame(paso);
 }
@@ -69,12 +69,15 @@ function llegar(id) {
   const elegir = n => { ir(n); contar10(); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
-  tels.forEach((t, i) => t.addEventListener('click', () => tocar(i)));
+  tels.forEach((t, i) => {
+    t.tabIndex = 0; t.setAttribute('role', 'link'); t.setAttribute('aria-label', 'Ver ' + tabs[i].textContent.trim());
+    t.addEventListener('click', () => tocar(i)); t.addEventListener('keydown', e => { if (e.key === 'Enter') tocar(i); });
+  });
   caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   caja.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
   // cada 10 segundos pasa a la siguiente parte; al elegir una, la cuenta empieza de nuevo
-  const contar10 = () => { clearInterval(reloj); reloj = setInterval(() => {
-    if (document.hidden || scrollY > innerHeight * .6 || document.querySelector('.tabs:hover')) return;
+  const contar10 = () => { clearInterval(reloj); if (CALMA) return; reloj = setInterval(() => {
+    if (document.hidden || scrollY > innerHeight * .6 || (matchMedia('(hover:hover)').matches && document.querySelector('.tabs:hover'))) return;
     ir(act + 1);
   }, 10000); };
   contar10();
@@ -278,13 +281,16 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     riel.forEach((r, i) => { const e = escenas[i], a = Math.max(e.a, 0); pon(r, '--l', lim((s - a) / (e.b - a)).toFixed(3)); });
     pon(barraRiel, 'opacity', +suave(-.1, .04, s).toFixed(3));
   }
+  // las escenas se ocultan al pasar: el texto completo queda aparte para lectores de pantalla y buscadores
+  const texto = document.createElement('div'); texto.className = 'oculto'; texto.innerHTML = escenas.map(e => e.el.innerHTML).join(''); texto.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  escenario.setAttribute('aria-hidden', 'true'); pista.prepend(texto);
   // cada recorrido despierta cuando se acerca y se apaga al quedar lejos: así Safari no carga con todas las pantallas a la vez
   const traer = () => [...pantallas, ...$('.rollo img')].forEach(im => { cargar(im); });
-  new IntersectionObserver(([v], o) => { if (v.isIntersecting) { o.disconnect(); pista.querySelectorAll('img[loading]').forEach(i => { i.loading = 'eager'; }); traer(); } }, { rootMargin: '150% 0px' }).observe(pista);
-  new IntersectionObserver(([v]) => { if (v.isIntersecting && pista.classList.contains('dormida')) { pista.classList.remove('dormida'); acomodar(); leer(); } else if (!v.isIntersecting) pista.classList.add('dormida'); }, { rootMargin: '70% 0px' }).observe(pista);
+  new IntersectionObserver((es, o) => { if (es.some(v => v.isIntersecting)) { o.disconnect(); pista.querySelectorAll('img[loading]').forEach(i => { i.loading = 'eager'; }); traer(); } }, { rootMargin: '150% 0px' }).observe(pista);
+  new IntersectionObserver(es => { const v = es.at(-1); if (v.isIntersecting && pista.classList.contains('dormida')) { pista.classList.remove('dormida'); acomodar(); leer(); } else if (!v.isIntersecting) pista.classList.add('dormida'); }, { rootMargin: '70% 0px' }).observe(pista);
   new ResizeObserver(() => { cima = pista.offsetTop; }).observe(document.body);
   addEventListener('scroll', leer, { passive: true });
-  document.fonts?.ready.then(medir); addEventListener('load', medir); // letras e imágenes cambian los altos de la columna
+  document.fonts?.ready.then(medir); addEventListener('load', medir); addEventListener('remedir', medir); // letras e imágenes cambian los altos de la columna
   // en el iPhone la barra de Safari cambia el alto en pleno scroll: eso no obliga a medir todo otra vez
   addEventListener('resize', () => { if (pie && innerWidth === anchoV && Math.abs(innerHeight - altoV) < 170) leer(); else medir(); });
   if (matchMedia('(hover:hover) and (min-width:961px)').matches) pista.addEventListener('pointermove', e => {
@@ -315,6 +321,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 (() => {
   const precio = document.querySelector('.precio span'); if (!OFERTA.precio) return;
   if (!CALMA) { const pase = document.querySelector('.pasev'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); pase.classList.add('entra'); } }, { threshold: .25 }).observe(pase); }
+  if (CALMA) return;
   precio.dataset.desde = OFERTA.lanzamiento.replace(/[^\d.]/g, '');
   new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); contar(precio, 900); } }, { threshold: 1 }).observe(precio);
 })();
@@ -367,6 +374,7 @@ if (OFERTA.checkout) {
   b.href = OFERTA.checkout; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
   document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
 } else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
+if (OFERTA.cupos) { const c = document.querySelector('.cupos'); c.innerHTML = `Solo <b>${OFERTA.cupos} cupos</b> con este descuento`; c.hidden = false; }
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- cuenta regresiva: fecha fija, igual para todos ---------- */
 (() => {
@@ -377,7 +385,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
     if (q <= 0) { // al terminar no queda ninguna promesa vencida en pantalla
       clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La preventa de Kinesis terminó';
       document.querySelectorAll('#comprar,.pie .btn').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
-      dispatchEvent(new Event('resize')); return;
+      dispatchEvent(new Event('remedir')); dispatchEvent(new Event('resize')); return;
     }
     [q / 86400, q / 3600 % 24, q / 60 % 60, q % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); partes[i].forEach(e => { if (e.textContent !== t) e.textContent = t; }); });
   };
