@@ -62,19 +62,9 @@ function llegar(id) {
     tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); t.classList.toggle('al', !d); });
     tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === act));
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
-    historias(act === 4);
   };
-  // Aprende: desde Hoy se abre la historia y los videos pasan de lado, uno por profesional
-  const cine = caja.querySelector('.cine'), caras = [...document.querySelectorAll('.v-cortos button')]; let vista = 0, turno = 0;
-  const poner = v => { vista = v; cine.dataset.v = v; caras.forEach((b, i) => b.classList.toggle('on', i === v - 1)); };
-  const historias = (al, desde = CALMA ? 2 : 0) => {
-    clearTimeout(turno); if (!al) { if (vista) poner(0); return; }
-    cine.querySelectorAll('[data-src]').forEach(cargar); poner(desde); if (CALMA) return;
-    const sigue = () => { turno = setTimeout(() => { if (!document.hidden && scrollY < innerHeight * .6) poner(vista > 2 ? 1 : vista + 1); sigue(); }, vista ? 2700 : 1500); }; sigue();
-  };
-  caras.forEach((b, i) => b.addEventListener('click', () => { contar10(); historias(true, i + 1); }));
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
-  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'equipo'];
+  const DESTINO = ['hoy', 'entrenamiento', 'nutricion', 'coach', 'suplementos'];
   const elegir = n => { ir(n); contar10(); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
@@ -84,15 +74,18 @@ function llegar(id) {
   });
   caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   caja.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
-  // cada 10 segundos pasa a la siguiente parte; al elegir una, la cuenta empieza de nuevo
-  const contar10 = () => { clearInterval(reloj); reloj = setInterval(() => {
-    if (document.hidden || scrollY > innerHeight * .6 || (matchMedia('(hover:hover)').matches && document.querySelector('.tabs:hover'))) return;
-    ir(act + 1);
+  // tras 10 segundos sin actividad pasa a la siguiente parte; tocar, deslizar, escribir o mover el cursor reinicia la cuenta
+  const contar10 = () => { clearTimeout(reloj); reloj = setTimeout(() => {
+    if (!document.hidden && scrollY < innerHeight * .6) ir(act + 1);
+    contar10();
   }, 10000); };
+  let ultima = 0; const activo = () => { const t = performance.now(); if (t - ultima > 200) { ultima = t; contar10(); } };
+  ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel', 'scroll', 'keydown'].forEach(e => addEventListener(e, activo, { passive: true }));
+  document.addEventListener('visibilitychange', activo);
   contar10();
   // lo que le puedes decir al coach va cambiando mientras su pestaña está al frente
   const frase = document.querySelector('.v-chat s'), DICE = ['Me voy de viaje', 'Me duele el hombro', '¿Qué pido en un restaurante?', 'Me tomé unos tragos, ¿qué hago?']; let q = 0;
-  setInterval(() => { if (document.hidden || act !== 2 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
+  setInterval(() => { if (document.hidden || act !== 3 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
@@ -428,7 +421,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 })();
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
-  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.garantia'), compara = document.querySelector('.oferta .pasev'), fondo = document.querySelector('.base');
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), fondo = document.querySelector('.base');
   const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
@@ -440,12 +433,15 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
     const y = paradas().find(p => p > scrollY + 30);
     scrollTo({ top: y ?? document.documentElement.scrollHeight, behavior: document.documentElement.classList.contains('calma') ? 'auto' : 'smooth' });
   });
-  const ver = () => {
-    const H = innerHeight, b = { top: compara.getBoundingClientRect().top, bottom: compra.getBoundingClientRect().bottom }; // no tapa el precio ni el botón
-    f.classList.toggle('fuera', fondo.getBoundingClientRect().top < H - 70 || (b.top < H - 10 && b.bottom > H - 60));
-    f.classList.toggle('sobre', barra.classList.contains('ver')); f.classList.toggle('lado', resto.getBoundingClientRect().top < H * .5);
+  // en las secciones de lectura solo aparece al detenerse y si hay lugar: nunca encima de un texto o una caja
+  const cosas = [...resto.querySelectorAll('h2,h3,p,ul,dl,button,a,summary,.pasev,.reloj')], oferta = document.querySelector('.oferta');
+  const libre = () => { const s = f.getBoundingClientRect(); return !cosas.some(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left && r.left < s.right; }); };
+  const ver = quieta => {
+    const lee = resto.getBoundingClientRect().top < innerHeight * .5, o = oferta.getBoundingClientRect(), y = innerHeight - 24;
+    f.classList.toggle('sobre', barra.classList.contains('ver')); f.classList.toggle('claro', o.top < y && o.bottom > y);
+    f.classList.toggle('fuera', fondo.getBoundingClientRect().top < innerHeight - 70 || (lee && (quieta !== true || !libre())));
   };
-  let fin; addEventListener('scroll', () => { ver(); clearTimeout(fin); fin = setTimeout(ver, 160); }, { passive: true }); addEventListener('resize', ver); ver();
+  let fin; addEventListener('scroll', () => { ver(); clearTimeout(fin); fin = setTimeout(ver, 180, true); }, { passive: true }); addEventListener('resize', () => ver(true)); ver(true);
 })();
 
 /* ---------- logo de la cabecera: k en el hero; el scroll escribe kinesis y al subir se recoge.
@@ -467,15 +463,30 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- lo que se repite sin fin se detiene fuera de pantalla: menos batería y menos calor en el teléfono ---------- */
 if ('IntersectionObserver' in window) {
   const ojo = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('quieto', !e.isIntersecting)), { rootMargin: '120px' });
-  document.querySelectorAll('.portada .flexi, .abanico, .marcas, .cinta').forEach(e => ojo.observe(e));
+  document.querySelectorAll('.portada .flexi, .abanico, .marcas').forEach(e => ojo.observe(e));
 }
-/* ---------- frenos: en el recorrido, cada gesto avanza una pantalla; de "Un día con Kinesis" hacia abajo se desliza libre.
+/* ---------- frenos: cada gesto avanza una pantalla y se detiene encuadrada, de la portada al pie.
    Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
 (() => {
-  const resto = document.querySelector('.resto'), raiz = document.documentElement, margen = () => parseFloat(getComputedStyle(resto).scrollMarginTop) || 0, tope = () => resto.getBoundingClientRect().top + scrollY - margen();
-  const ver = () => raiz.classList.toggle('imantada', resto.getBoundingClientRect().top - margen() > 2);
+  // con el celular acostado las secciones de abajo no caben en una pantalla: ahí se desliza libre
+  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia');
+  const ver = () => raiz.classList.toggle('imantada', !baja.matches || dia.getBoundingClientRect().top > 60);
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
-  const puntos = () => [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop), tope()].sort((a, b) => a - b);
+  // de pie, los datos de la reserva pasan a su segunda pantalla
+  const datos = document.querySelector('.datos'), of2 = document.querySelector('.of-2'), ofp = document.querySelector('.of-p'), angosta = matchMedia('(max-width:700px)');
+  const mudar = () => angosta.matches ? of2.prepend(datos) : ofp.append(datos);
+  mudar(); angosta.addEventListener('change', mudar);
+  // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
+  const bloques = [...document.querySelectorAll('.dia,.oferta,.of-2,.faq,.fin,.base')];
+  const puntos = () => {
+    const total = document.documentElement.scrollHeight, P = [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop)];
+    const B = bloques.filter(b => getComputedStyle(b).scrollSnapAlign !== 'none').map(b => ({ y: b.getBoundingClientRect().top + scrollY, m: parseFloat(getComputedStyle(b).scrollMarginTop) || 0 }));
+    B.forEach(({ y, m }, i) => {
+      const ve = innerHeight - m, sobra = (B[i + 1]?.y ?? total) - y - ve, a = y - m; P.push(a);
+      if (sobra > 40) for (let k = 1, n = Math.ceil(sobra / (ve * .8)); k <= n; k++) P.push(a + sobra * k / n);
+    });
+    return P.map(p => Math.round(Math.min(p, total - innerHeight))).sort((a, b) => a - b);
+  };
   // el avance es un resorte: arranca y frena suave, y si llega otro gesto sigue desde donde va
   let destino = null, pos = 0, vel = 0, reloj = 0;
   const parar = () => { destino = null; };
@@ -495,7 +506,6 @@ if ('IntersectionObserver' in window) {
   };
   addEventListener('wheel', e => {
     if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const T = tope(); if (scrollY > T + 2 || (scrollY > T - 2 && e.deltaY > 0)) return; // aquí ya se desliza libre
     e.preventDefault();
     const t = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), nuevo = t - ultimo > 140; ultimo = t;
     if (nuevo) junta = previo = 0;
@@ -506,7 +516,7 @@ if ('IntersectionObserver' in window) {
   }, { passive: false });
   addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,textarea,select,[role=tablist]') || (e.key === ' ' && e.target.closest('a,button,summary'))) return;
-    const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key], T = tope(); if (!d || scrollY > T + 2 || (scrollY > T - 2 && d > 0)) return;
+    const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!d) return;
     e.preventDefault(); paso(d);
   });
 })();
@@ -533,3 +543,21 @@ if ('IntersectionObserver' in window) {
   }, true);
   let y0 = 0; addEventListener('scroll', () => { if (m.hidden) y0 = scrollY; else if (Math.abs(scrollY - y0) > 60) cerrar(); }, { passive: true });
 })();
+
+/* ---------- revistas: la banda corre cuadro a cuadro; en Safari la animación de CSS se quedaba quieta ---------- */
+(() => {
+  const c = document.querySelector('.cinta'); if (!c || CALMA) return;
+  const [a, b] = c.children; let x = 0, antes = 0, viva = false;
+  const corre = t => {
+    if (!viva) return;
+    x = (x + Math.min(50, t - (antes || t)) * .05) % (a.offsetWidth || 1); antes = t;
+    a.style.transform = b.style.transform = `translate3d(${-x}px,0,0)`; requestAnimationFrame(corre);
+  };
+  new IntersectionObserver(v => { const ve = v.at(-1).isIntersecting; if (ve && !viva) { viva = true; antes = 0; requestAnimationFrame(corre); } else if (!ve) viva = false; }, { rootMargin: '80px' }).observe(c);
+})();
+
+/* ---------- un solo botón de reservar a la vez: el de la barra se esconde cuando la página muestra el suyo ---------- */
+if ('IntersectionObserver' in window) {
+  const cab = document.querySelector('.cab'), a = new Set(), ojo = new IntersectionObserver(v => { v.forEach(e => e.isIntersecting ? a.add(e.target) : a.delete(e.target)); cab.classList.toggle('sin-btn', a.size > 0); }, { rootMargin: '-70px 0px 0px' });
+  document.querySelectorAll('#comprar,.fin .btn').forEach(b => ojo.observe(b));
+}
