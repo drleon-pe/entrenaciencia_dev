@@ -312,40 +312,51 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 /* ---------- oferta: el precio baja de tres mensualidades al de preventa ---------- */
 (() => {
   const precio = document.querySelector('.precio span'); if (!OFERTA.precio) return;
+  if (!CALMA) { const cartas = document.querySelector('.cartas'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); cartas.classList.add('entra'); } }, { threshold: .4 }).observe(cartas); }
   precio.dataset.desde = OFERTA.lanzamiento.replace(/[^\d.]/g, '');
   new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); contar(precio, 900); } }, { threshold: 1 }).observe(precio);
 })();
 
-/* ---------- un día con la app: eliges la hora, deslizas o avanza solo; el anillo se cierra a medianoche ---------- */
+/* ---------- un día con la app: se pasa de izquierda a derecha y la hora se va llenando ---------- */
 (() => {
-  const sec = document.querySelector('.dia'), reloj = sec.querySelector('.reloj'), arco = sec.querySelector('.cierre-dia'), hora = sec.querySelector('.hora'), ampm = sec.querySelector('em');
-  const li = [...sec.querySelectorAll('li')], bot = [...sec.querySelectorAll('.horas button')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]);
+  const sec = document.querySelector('.dia'), reloj = sec.querySelector('.reloj'), arco = sec.querySelector('.cierre-dia'), hora = sec.querySelector('.hora'), ampm = sec.querySelector('.reloj em');
+  const li = [...sec.querySelectorAll('li')], capas = ['.gente img', '.mano:not(.dos) img'].map(q => [...sec.querySelectorAll(q)]);
+  const riel = sec.querySelector('.desliza'), flechas = [...sec.querySelectorAll('.fl')];
   const H = li.map(l => +l.dataset.h), ULT = li.length - 1, COLOR = { Hoy: '#23D3FF', Entrenar: '#23D3FF', 'Nutrición': '#9CE2B6', Coach: '#8FB0FF', Progreso: '#FFC300' };
-  let act = 0, t = 0, cuadro = 0, turno = 0, viva = false, x0 = null;
+  const texto = v => { const m = Math.round((v % 1) * 60); return [`${(Math.floor(v) + 11) % 12 + 1}:${String(m).padStart(2, '0')}`, v % 24 < 12 ? 'a. m.' : 'p. m.']; };
+  let act = -1, u = 0, cuadro = 0, turno = 0, viva = false, tocado = false, x0 = null, arrastra = false;
+  const limita = (v, a, b) => Math.min(b, Math.max(a, v));
+  // u: 0 = primer momento, 6 = último; entre dos momentos la hora avanza de corrido
   const pinta = v => {
-    t = v; const u = Math.round(v * 12) / 12, m = Math.round((u % 1) * 60);
-    arco.style.strokeDasharray = `${Math.max(.01, v / .24)} 100`;
-    hora.textContent = `${(Math.floor(u) + 11) % 12 + 1}:${String(m).padStart(2, '0')}`; ampm.textContent = u % 24 < 12 ? 'a. m.' : 'p. m.';
+    u = v; const i = Math.min(ULT - 1, Math.floor(v)), h = Math.round((H[i] + (H[i + 1] - H[i]) * (v - i)) * 12) / 12, n = Math.round(v), [a, b] = texto(h);
+    arco.style.strokeDasharray = `${h / .24} 100`; hora.textContent = a; ampm.textContent = b;
+    riel.style.setProperty('--f', (v / ULT).toFixed(4));
+    if (n === act) return;
+    act = n; reloj.classList.toggle('doble', n === 1); sec.style.setProperty('--tono', COLOR[li[n].dataset.p]);
+    [li, ...capas].forEach(c => c.forEach((e, k) => e.classList.toggle('on', k === n)));
+    riel.setAttribute('aria-valuenow', n); riel.setAttribute('aria-valuetext', texto(H[n]).join(' '));
+    flechas[0].disabled = n === 0; flechas[1].disabled = n === ULT;
   };
-  const correr = (hasta, luego) => {
-    cancelAnimationFrame(cuadro); if (CALMA) { pinta(hasta); luego?.(); return; }
-    const de = t, t0 = performance.now();
-    const paso = n => { const p = Math.min(1, Math.max(0, (n - t0) / 800)); pinta(de + (hasta - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); else luego?.(); };
+  const ir = n => {
+    n = limita(n, 0, ULT); cancelAnimationFrame(cuadro); if (CALMA) return pinta(n);
+    const de = u, t0 = performance.now();
+    const paso = t => { const p = limita((t - t0) / 620, 0, 1); pinta(de + (n - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); };
     cuadro = requestAnimationFrame(paso);
   };
-  const mostrar = n => {
-    act = n; reloj.classList.toggle('doble', n === 1); reloj.style.color = COLOR[li[n].dataset.p];
-    [li, ...capas].forEach(c => c.forEach((e, k) => e.classList.toggle('on', k === n)));
-    bot.forEach((b, k) => { b.setAttribute('aria-pressed', k === n); b.classList.toggle('ya', k < n); });
-  };
-  const ir = n => { if (n > ULT) correr(24, () => { pinta(0); ir(0); }); else { mostrar(Math.max(0, n)); correr(H[act]); } };
-  const contarTurno = () => { clearInterval(turno); turno = setInterval(() => { if (viva && !document.hidden && !sec.querySelector('.dia-x:hover')) ir(act + 1); }, 7000); };
-  const elegir = n => { ir(n); contarTurno(); };
-  bot.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
-  sec.addEventListener('touchstart', e => { x0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-  sec.addEventListener('touchend', e => { const c = e.changedTouches[0], dx = c.clientX - x0[0]; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(c.clientY - x0[1]) * 1.4) elegir(dx < 0 ? act + 1 : Math.max(0, act - 1)); }, { passive: true });
-  mostrar(0); pinta(CALMA ? H[0] : 0);
-  new IntersectionObserver(v => { const antes = viva; viva = v[0].isIntersecting; if (viva && !antes && t === 0) correr(H[0]); if (viva && !antes) contarTurno(); }, { threshold: .5 }).observe(reloj);
+  const toma = () => { tocado = true; clearInterval(turno); sec.classList.add('tocado'); };
+  const enX = (x, el, m) => { const r = el.getBoundingClientRect(); return limita((x - r.left - m) / (r.width - m * 2), 0, 1) * ULT; };
+  flechas.forEach(b => b.addEventListener('click', () => { toma(); ir(act + +b.dataset.d); }));
+  riel.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); toma(); ir(act + d); } });
+  riel.addEventListener('pointerdown', e => { toma(); arrastra = true; riel.setPointerCapture(e.pointerId); cancelAnimationFrame(cuadro); pinta(enX(e.clientX, riel, 30)); });
+  riel.addEventListener('pointermove', e => { if (arrastra || e.pointerType === 'mouse') { toma(); cancelAnimationFrame(cuadro); pinta(enX(e.clientX, riel, 30)); } });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => riel.addEventListener(k, e => { if (k !== 'pointerleave' || e.pointerType === 'mouse') { arrastra = false; ir(Math.round(u)); } }));
+  // en computadora basta pasar el mouse sobre la imagen; en celular se desliza como un carrusel
+  reloj.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; toma(); cancelAnimationFrame(cuadro); pinta(enX(e.clientX, reloj, 40)); });
+  reloj.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ir(Math.round(u)); });
+  sec.addEventListener('touchstart', e => { x0 = e.target.closest('.pasa') ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  sec.addEventListener('touchend', e => { if (!x0) return; const c = e.changedTouches[0], dx = c.clientX - x0[0]; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(c.clientY - x0[1]) * 1.4) { toma(); ir(act + (dx < 0 ? 1 : -1)); } }, { passive: true });
+  pinta(0);
+  new IntersectionObserver(v => { viva = v[0].isIntersecting; clearInterval(turno); if (viva && !tocado && !CALMA) turno = setInterval(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); }, 7000); }, { threshold: .5 }).observe(reloj);
 })();
 
 /* ---------- reserva pagada ---------- */

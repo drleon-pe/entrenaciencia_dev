@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp" imagesrcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" imagesizes="(max-width:960px) 181px, 786px">
-<link rel="stylesheet" href="/app/app.css?v=149">
+<link rel="stylesheet" href="/app/app.css?v=150">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 </head>
 <body>
@@ -74,7 +74,7 @@
     <div class="textos">
       <div class="escena" data-v="0,0.5">
         <h2>Un programa hecho para ti</h2>
-        <p>Nos dices cuánta experiencia tienes, qué músculos quieres priorizar y cuánto tiempo tienes. Con eso la app <strong>arma tu programa completo</strong>.</p>
+        <p>Nos cuentas tu experiencia, qué músculos quieres priorizar y cuánto tiempo tienes. Con eso la app <strong>arma tu programa completo</strong>.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy" width="786" height="1704">
       </div>
       <div class="escena" data-v="0.5,0.95">
@@ -171,7 +171,7 @@
       </div>
       <div class="escena" data-v="0.6,1.05">
         <h2>Cuéntale qué comiste</h2>
-        <p>Contar calorías funciona, pero cansa, y por eso lo dejas a la semana. Aquí <strong>lo dices o lo escribes</strong>, como se lo contarías a alguien.</p>
+        <p>Contar calorías funciona, pero cansa, y por eso muchos lo dejan a la semana. Aquí <strong>lo dices o lo escribes</strong>, como se lo contarías a alguien.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/voz.webp" srcset="/app/img/voz-m.webp 560w, /app/img/voz.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Registro por voz: hamburguesas de pavo con puré de camote, aguacate y pimiento" width="786" height="1704">
       </div>
       <div class="escena" data-v="1.05,2">
@@ -304,7 +304,7 @@
     <div class="textos">
       <div class="escena" data-v="-1,0.6">
         <h2>La balanza no lo cuenta todo</h2>
-        <p>Ves tu peso, tus medidas y cuánto falta para tu meta. Si un día subes, miras <strong>la tendencia, no el susto</strong>.</p>
+        <p>Ves tu peso, tus medidas y cuánto falta para tu meta. Si un día subes de peso, miras <strong>la tendencia, no el susto</strong>.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/cuerpo-tab.webp" srcset="/app/img/cuerpo-tab-m.webp 560w, /app/img/cuerpo-tab.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Progreso del cuerpo: 55% de la meta completado y la tendencia de peso" width="786" height="1704">
       </div>
       <div class="escena" data-v="0.6,1.9">
@@ -486,7 +486,11 @@
     <p><b class="hora">6:30</b><em>a. m.</em></p>
   </div>
   <div class="dia-x">
-  <div class="horas" role="group" aria-label="Momentos del día"><button type="button" aria-pressed="true" aria-label="6:30 a. m.">6:30</button><button type="button" aria-pressed="false" aria-label="8:00 a. m.">8:00</button><button type="button" aria-pressed="false" aria-label="1:00 p. m.">1:00</button><button type="button" aria-pressed="false" aria-label="6:00 p. m.">6:00</button><button type="button" aria-pressed="false" aria-label="6:45 p. m.">6:45</button><button type="button" aria-pressed="false" aria-label="9:00 p. m.">9:00</button><button type="button" aria-pressed="false" aria-label="10:30 p. m.">10:30</button></div>
+  <div class="pasa">
+    <button type="button" class="fl" data-d="-1" aria-label="Momento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="desliza" role="slider" tabindex="0" aria-label="Hora del día" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="6:30 a. m."><i class="lleno"></i><span class="pista-t">Desliza tu día</span><i class="asa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+    <button type="button" class="fl" data-d="1" aria-label="Momento siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
   <ol>
     <li data-h="6.5" data-p="Hoy">
       <time>6:30 a. m.</time>
@@ -559,19 +563,23 @@
 
 <!-- ============ OFERTA: el pase de acceso ============ -->
 <section class="oferta" id="reserva" aria-labelledby="t-of">
-  <h2 id="t-of">Tres meses de Kinesis por el precio de uno</h2>
-  <div class="pase">
-    <div class="pase-a">
-      <p class="antes">3 meses a precio normal <s>US$ 45</s></p>
-      <p class="precio"><span class="ph" data-ph="precio">Precio por definir</span></p>
-      <p class="compara">Un solo pago, solo antes de que salga la app. Después costará US$&nbsp;15 al mes o US$&nbsp;80 al año.</p>
+  <div class="of">
+    <h2 id="t-of">Tres meses de Kinesis por el precio de uno</h2>
+    <div class="cartas" aria-hidden="true">
+      <div class="carta"><p><b>Mes 3</b><span>Incluido</span></p></div>
+      <div class="carta"><p><b>Mes 2</b><span>Incluido</span></p></div>
+      <div class="carta"><p><b>Mes 1</b><span>Pagas solo este</span></p><img src="/app/img/k-estela.svg" alt="" width="210" height="236"><p class="pie-c"><span class="kin">kinesis<b>.</b></span><span>Febrero 2027</span></p></div>
+    </div>
+    <div class="of-p">
+      <p class="precio"><span class="ph" data-ph="precio">Precio por definir</span><s>US$ 45</s></p>
+      <p class="compara">Un solo pago por 3 meses, y no se renueva solo. Cuando salga la app costará US$&nbsp;15 al mes o US$&nbsp;80 al año.</p>
       <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
       <p class="mini" id="aviso" role="status"></p>
       <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 12l2.600 2.600 4.800-5.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ph="garantia"></span></p>
     </div>
-    <div class="pase-b">
-      <h3>Tu acceso incluye</h3>
-      <ul class="incluye">
+  </div>
+  <h3 class="of-h">Tu acceso incluye</h3>
+  <ul class="incluye">
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><p><b>Entrenamiento</b>Tu programa, con el peso y las repeticiones de cada serie</p></li>
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><p><b>Nutrición</b>Registras con voz, foto o texto y tus calorías se ajustan</p></li>
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.600 3.600 0 0 0-5.100-5.100z"/></svg><p><b>Suplementos</b>Un aviso para cada toma, también con receta</p></li>
@@ -579,13 +587,11 @@
         <li><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><p><b>Coach</b>Una salida para viajes, restaurantes y días complicados</p></li>
         <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2l8.500 3.200v6.300c0 5.200-3.700 9-8.500 10.500-4.800-1.500-8.500-5.300-8.500-10.500V5.200zM10.700 7v3.700H7v2.600h3.700V17h2.600v-3.700H17v-2.600h-3.700V7z"/></svg><p><b>Criterio clínico</b>Medicina, nutrición y psicología detrás de la app</p></li>
       </ul>
-    </div>
-    <ol class="fechas">
-      <li><b>Hoy</b>Reservas y te llega la confirmación</li>
-      <li><b><span data-ph="fecha">primera semana de febrero de 2027</span></b>Sale la app y te enviamos tu acceso</li>
-      <li><b>Ese mismo día</b>Empiezan tus 3 meses, no cuando pagas</li>
-    </ol>
-  </div>
+  <ol class="fechas">
+    <li><b>Hoy</b>Reservas y te llega la confirmación</li>
+    <li><b><span data-ph="fecha">primera semana de febrero de 2027</span></b>Sale la app y te enviamos tu acceso</li>
+    <li><b>Desde ese día</b>Empiezan a correr tus 3 meses</li>
+  </ol>
 </section>
 
 <!-- ============ PREGUNTAS ============ -->
@@ -608,7 +614,7 @@
   <div class="fin">
     <div class="fin-t">
       <h2>Que una semana difícil no te saque del plan</h2>
-      <p>Tu comida y tu entrenamiento, en un solo lugar desde febrero.</p>
+      <p>Tu entrenamiento, tu comida y tu coach en una sola app, desde febrero de 2027.</p>
       <a class="btn" href="#reserva"><span>Reservar<small>Accede al precio de lanzamiento</small></span></a>
     </div>
     <div class="fin-tel" aria-hidden="true">
@@ -632,6 +638,6 @@
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span><b>Preventa: 3 meses</b><em class="ph" data-ph="precio">Precio por definir</em></span><a class="btn btn-s" href="#reserva">Reservar</a></div>
-<script src="/app/app.js?v=149" defer></script>
+<script src="/app/app.js?v=150" defer></script>
 </body>
 </html>
