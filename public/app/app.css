@@ -563,13 +563,13 @@ footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:c
 @media (max-width:700px){.fin .btn{padding-inline:14px} .incluye b{white-space:nowrap}}
 @media (max-width:374px){.incluye{gap:16px 6px} .incluye li{gap:8px} .incluye b{font-size:15px} .fin .btn small{font-size:13.5px}}
 
-/* footer: botones y base legal */
-.base{flex-wrap:wrap;gap:26px 40px;padding-top:34px} .base .botones{display:flex;flex-wrap:wrap;gap:10px}
-.base .botones a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;background:rgba(220,233,247,.045);box-shadow:inset 0 0 0 1px rgba(220,233,247,.14);color:#E6EFF8;font-weight:500;font-size:16px;transition:background .2s,box-shadow .2s} .botones svg{flex:none;width:21px;height:21px;color:var(--cian)}
-.base .botones a:hover{background:rgba(35,211,255,.1);box-shadow:inset 0 0 0 1px rgba(35,211,255,.5)} .base a:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
-.legal{flex:0 0 100%;display:grid;gap:14px;padding-top:24px;border-top:1px solid rgba(220,233,247,.1)} .legal p{max-width:74ch;font-size:15px;line-height:1.55;color:#A9BBCB} .base .legal nav{gap:0 26px} .base .legal nav a{padding:11px 0;font-size:15px;text-decoration:underline;text-decoration-color:rgba(180,198,214,.4);text-underline-offset:4px} .legal small{font-size:14px;color:#8FA5B9}
+/* footer: botones de ícono iguales y un solo enlace legal */
+.base{flex-wrap:wrap;gap:26px 40px;padding-top:34px} .base .botones{display:flex;gap:12px}
+.base .botones a{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;background:rgba(220,233,247,.045);box-shadow:inset 0 0 0 1px rgba(220,233,247,.16);color:#E6EFF8;transition:background .2s,box-shadow .2s,color .2s} .botones svg{width:23px;height:23px}
+.base .botones a:hover{background:rgba(35,211,255,.12);box-shadow:inset 0 0 0 1px rgba(35,211,255,.55);color:var(--cian)} .base a:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
+.firma-l{flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;border-top:1px solid rgba(220,233,247,.1)} .firma-l small{font-size:14px;color:#8FA5B9} .base .firma-l a{padding:11px 0;font-size:15px}
 .acepta{margin-top:14px;max-width:440px;font-size:14.5px;line-height:1.5;color:var(--txt2)} .acepta a{color:#fff;text-underline-offset:3px}
-@media (max-width:700px){.base{gap:22px;padding-top:28px} .base .botones{display:grid;grid-template-columns:1fr 1fr;width:100%} .base .botones a{padding:0 14px} .base .botones a:last-child{grid-column:1/-1;justify-content:center} .legal{width:100%} .base .legal nav{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 14px} .base .legal nav a{font-size:14.5px}}
+@media (max-width:700px){.base{align-items:center;gap:26px;padding-top:30px} .base .botones{display:flex;width:auto;justify-content:center;gap:12px} .base .botones a{padding:0} .firma-l{width:100%}}
 
 /* página legal */
 .doc{max-width:760px;margin:auto;padding:calc(var(--cab) + 44px) 20px 80px} .doc h1{text-transform:none;letter-spacing:-.04em;font-weight:700;font-size:clamp(29px,5vw,46px);line-height:1.1}
