@@ -745,3 +745,9 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 /* Progreso en el hero: el título se queda arriba mientras bajan los gráficos */
 .autobaja .est{-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
 .kw img,.portada .gran .es img{max-width:none}
+/* cabecera: en el hero es la k con su trazo; al bajar, el punto corre y escribe kinesis. Al subir se recoge */
+.kl{position:relative;--t:.8s cubic-bezier(.62,0,.18,1);display:block;font:300 27px/1.2 var(--tit);letter-spacing:-.06em;white-space:nowrap;color:#fff}
+.kl b{display:inline-block;font-weight:500;transition:font-weight var(--t)} .kl i{display:inline-block;font-style:normal;clip-path:inset(-.4em 100% -.4em 0);transition:clip-path var(--t)}
+.cab .marca .kl img{display:inline-block;max-width:none;width:.778em;height:.874em;margin:0 0 0 -.5em;vertical-align:-.012em;object-fit:fill;transform-origin:0 100%;transform:translate(var(--dx,-3em),.43em) scale(1.87);transition:transform var(--t)}
+.cab.escrito .kl b{font-weight:300} .cab.escrito .kl i{clip-path:inset(-.4em -.2em -.4em 0)} .cab.escrito .marca .kl img{transform:none}
+@media (max-width:960px){.kl{font-size:24px}} .calma .kl *{transition:none!important}

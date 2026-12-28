@@ -419,3 +419,11 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   };
   let fin; addEventListener('scroll', () => { ver(); clearTimeout(fin); fin = setTimeout(ver, 160); }, { passive: true }); addEventListener('resize', ver); ver();
 })();
+
+/* ---------- logo de la cabecera: k en el hero, kinesis al bajar ---------- */
+(() => {
+  const cab = document.querySelector('.cab'), kl = cab.querySelector('.kl'); if (!kl) return;
+  const punto = kl.querySelector('img'), mide = () => punto.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
+  const ver = () => cab.classList.toggle('escrito', scrollY > innerHeight * .3);
+  mide(); document.fonts?.ready.then(mide); addEventListener('resize', mide); addEventListener('scroll', ver, { passive: true }); ver();
+})();
