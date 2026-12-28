@@ -874,7 +874,7 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 .m-app,.m-mas{display:flex} .m-mas{margin-top:8px;padding-top:8px;border-top:1px solid rgba(220,233,247,.1)}
 .menu a{flex:1 1 0;justify-content:center;gap:9px;min-width:0;min-height:44px;padding:0 4px;border-radius:15px;font:400 13px/1 Poppins,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:#B9C6D2} .menu svg{flex:none;width:20px;height:20px;margin:0;color:var(--cian);fill:currentColor} .menu a[aria-current]{background:rgba(35,211,255,.13);color:#fff}
 .m-app a{flex-direction:column;gap:7px;min-height:58px;font-size:12px}
-@media (max-width:700px){.menu{padding-inline:8px} .m-app a{padding:0;font-size:clamp(9px,2.5vw,11.5px);letter-spacing:-.02em} .menu a:active{background:rgba(220,233,247,.09)} .m-mas a{font-size:12.5px}}
+@media (max-width:700px){.menu{padding-inline:8px} .m-app a{padding:0;font-size:clamp(10px,2.95vw,12px)} .menu a:active{background:rgba(220,233,247,.09)} .m-mas a{font-size:12.5px}}
 @media (max-height:500px){.menu{display:flex;gap:10px;padding-block:6px 8px} .menu[hidden]{display:none} .m-app{flex:6} .m-mas{flex:2.4;margin:0;padding:0 0 0 10px;border:0;border-left:1px solid rgba(220,233,247,.1)} .m-mas a{flex-direction:column;gap:7px;font-size:12px}}
 /* celular: equipo, estudios y revistas entran juntos en una pantalla; --e es el alto que sobra */
 @media (max-width:700px) and (orientation:portrait){.medicos{--e:clamp(0px,100svh - 640px,220px);gap:calc(12px + var(--e)*.09);align-content:start;min-height:calc(100svh + var(--hoja,28px));padding:calc(var(--cab) + 12px + var(--e)*.05) 20px calc(var(--hoja,28px) + 46px)} .medicos h2{font-size:clamp(20px,5.9vw,28px)} .med-t>p{margin-top:6px;font-size:calc(13.5px + var(--e)*.008);line-height:1.4}
@@ -951,3 +951,13 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
 }
 @media (max-width:700px) and (orientation:portrait){.oferta .of:has(.datos) .pasev{aspect-ratio:1.78} .oferta .of:has(.datos) .datos>div{padding-block:10px} .oferta .of,.of-2{padding-top:30px}}
 .cab.arriba:has(.menu:not([hidden]))::before{opacity:1;transition-duration:.12s}
+/* pie en celular y tableta: mide lo que ocupa y el scroll se detiene al final de la página */
+@media (max-width:960px){.pie .base{min-height:0;scroll-snap-align:end;gap:22px;padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))} footer.pie{padding-bottom:0}}
+/* reserva: la tarjeta dice el precio de hoy y el de febrero; el botón va solo, con una línea debajo */
+.oferta .of .of-p{padding-top:0}
+.oferta .of .pasev .precio{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;bottom:7%}
+.oferta .of .pasev .precio>.lue{margin-top:.75em;font:400 14px/1.3 Poppins,sans-serif;font-size:max(14px,3.7cqw);letter-spacing:0;white-space:nowrap;color:#CDB98F} .lue b{font-weight:600;color:#F3DDAE}
+.oferta .of .btn{min-height:64px;border-radius:32px;margin-top:0} .oferta .of .btn span{font-weight:500;letter-spacing:-.045em}
+.nota{margin:14px 0 0;text-align:center;font-size:15px;line-height:1.4;color:#465665} .nota b{font-weight:600;color:#080C11} .cerrada .nota{display:none}
+@media (max-width:700px) and (orientation:portrait){.oferta .of:has(.datos) .pasev,.oferta .of .pasev{aspect-ratio:1.46}}
+.datos dd{text-wrap:balance}

@@ -42,9 +42,10 @@ function contar(el, ms = 700) {
 }
 
 /* en el iPhone la ventana crece al encogerse la barra de Safari; la escena mide lo mismo siempre */
+let ALTO = () => innerHeight; // alto de la ventana con las barras del navegador a la vista
 { const v = document.createElement('i'), l = document.createElement('i'), R = document.documentElement.style; v.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh'; l.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh'; document.body.append(v, l);
   const mide = () => { const s = v.offsetHeight, m = innerWidth < 961 && innerHeight > 500 ? 1 : 0; R.setProperty('--dif', m * Math.max(0, l.offsetHeight - s) + 'px'); R.setProperty('--mas', m * Math.min(160, Math.max(0, innerHeight - s)) + 'px'); };
-  mide(); addEventListener('resize', mide); visualViewport?.addEventListener('resize', mide); }
+  ALTO = () => v.offsetHeight; mide(); addEventListener('resize', mide); visualViewport?.addEventListener('resize', mide); }
 const recorrido = p => p.offsetHeight - p.querySelector('.escenario').offsetHeight;
 const lugar = (p, x) => p.offsetTop + (x + +p.dataset.intro) / (+p.dataset.fin + +p.dataset.intro) * recorrido(p);
 
@@ -203,7 +204,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     alto = recorrido(pista); paso = escenario.offsetHeight; // no depende de la barra de Safari
     ancho = rig.offsetWidth; cima = pista.offsetTop; izq = rig.offsetLeft; acomodar();
     if (pie && nombre) { // portada: el teléfono entero cabe entre el nombre y la flecha
-      const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = textos.offsetTop - 38 + parseFloat(getComputedStyle(escenario).getPropertyValue('--pie')) - 60;
+      const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = ALTO() - 60;
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
     imanes.forEach(({ el, x }) => { el.style.top = Math.round(x === null ? 0 : lugar(pista, x) - cima) + 'px'; });
