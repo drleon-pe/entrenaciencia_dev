@@ -486,17 +486,21 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .faq summary{font-size:16px;padding:13px 0}
 }
 
-/* cierre: la app asoma desde el borde y debajo queda la firma de la marca */
-footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:var(--aire)}
-.fin{--lado:max(20px,calc(50vw - 580px));position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:48px;align-items:center;height:560px;padding:0 var(--lado);background:#0A1B28}
-.fin h2{font-size:clamp(32px,4vw,58px);line-height:1.08;max-width:10.5em;text-wrap:balance;color:#fff} .fin-t p{margin-top:18px;max-width:28em;font-size:19px;line-height:1.5;color:#B4C6D6} .fin .btn{margin-top:32px;min-height:68px;padding:10px 46px;background:var(--cian);box-shadow:none}
-.fin-tel{position:relative;align-self:stretch} .fin-tel .iphone{top:84px;left:50%;width:270px;padding:6px;border-radius:42px;translate:-50% 0;box-shadow:0 30px 60px -18px rgba(0,0,0,.75)} .fin-tel .iphone img{border-radius:36px}
-.fin-tel .iphone:first-child{translate:-118% 92px;width:236px;border-radius:37px} .fin-tel .iphone:first-child img{border-radius:31px} .fin-tel .iphone:last-child{translate:18% 92px;width:236px;border-radius:37px} .fin-tel .iphone:last-child img{border-radius:31px} .fin-tel .iphone:nth-child(2){z-index:2}
+/* cierre: el mismo lenguaje de la portada, con la luz arriba y los teléfonos que se pierden hacia abajo */
+footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:calc(var(--aire) + var(--hoja))}
+.fin{--p:clamp(210px,19vw,290px);position:relative;margin-top:-40px;padding:88px 20px 0;overflow:hidden;border-radius:40px 40px 0 0;text-align:center;background:radial-gradient(60% 70% at 50% 0,rgba(35,211,255,.2),transparent),#05070B;box-shadow:inset 0 1px 0 rgba(143,235,255,.16)}
+.fin h2{margin-inline:auto;max-width:16em;text-wrap:balance;color:#fff} .fin-t p{margin:16px auto 0;font-size:19px;line-height:1.5;color:var(--txt2)} .fin .btn{margin-top:28px;min-height:68px;padding:10px 46px;background:var(--cian);box-shadow:none}
+.fin-tel{position:relative;height:calc(var(--p)*1.22);margin:44px -20px 0;perspective:1600px;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+.fin-tel .iphone{top:6px;left:50%;width:var(--p);padding:calc(var(--p)*.026);border-radius:15.5%/7.2%;translate:none;margin-left:calc(var(--p)/-2);background:linear-gradient(140deg,#5a6478,#1b2230 40%,#39435a);z-index:2} .fin-tel .iphone img{border-radius:13.4%/6.2%}
+.fin-tel .iphone:first-child{z-index:1;transform:translateX(-78%) translateY(3.5%) rotateY(14deg) scale(.87);filter:brightness(.73)} .fin-tel .iphone:last-child{z-index:1;transform:translateX(78%) translateY(3.5%) rotateY(-14deg) scale(.87);filter:brightness(.73)}
 .base{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:26px max(20px,calc(50vw - 580px)) calc(26px + env(safe-area-inset-bottom))} .base a{color:#B4C6D6;text-decoration:none;font-size:16px;transition:color .2s} .base a:hover{color:#fff}
 .base .marca{display:flex;align-items:center;gap:12px;color:#fff;font:600 16px/1.3 var(--tit);letter-spacing:-.02em} .base .marca img{object-fit:contain} .base nav{display:flex;flex-wrap:wrap;gap:4px 28px} .base nav a{padding:10px 0}
-@media (max-width:960px) and (min-width:701px){.fin{height:480px;column-gap:20px} .fin-tel .iphone{width:220px} .fin-tel .iphone:first-child{display:none} .fin-tel .iphone:last-child{translate:4% 92px;width:200px} .fin-tel .iphone:nth-child(2){translate:-72% 0}}
 @media (max-width:700px){
-  .fin{display:block;height:auto;padding:56px 20px 0;text-align:center} .fin h2{margin-inline:auto;font-size:clamp(27px,8vw,35px)} .fin-t p{margin:12px auto 0;font-size:16px} .fin .btn{width:100%;margin-top:22px;min-height:64px}
-  .fin-tel{height:250px;margin-top:36px} .fin-tel .iphone{top:0;width:170px;padding:4px;border-radius:28px} .fin-tel .iphone img{border-radius:24px} .fin-tel .iphone:first-child,.fin-tel .iphone:last-child{width:146px;border-radius:24px} .fin-tel .iphone:first-child img,.fin-tel .iphone:last-child img{border-radius:20px} .fin-tel .iphone:first-child{translate:-122% 44px} .fin-tel .iphone:last-child{translate:22% 44px}
   .base{flex-direction:column;align-items:flex-start;gap:10px;padding-top:24px} .base nav{display:grid;grid-template-columns:auto auto;gap:0 32px;width:100%} .base nav a{padding:11px 0}
 }
+@media (max-width:960px){.fin{--p:min(52vw,300px);margin-top:-28px;padding-top:60px;border-radius:28px 28px 0 0} .fin-t p{margin-top:12px;font-size:16.5px} .fin .btn{margin-top:22px;min-height:64px} .fin-tel{margin-top:32px}}
+@media (max-width:700px){.fin .btn{width:100%}}
+
+/* los títulos de abajo son los mismos del recorrido */
+.dia h2,.equipo h2,.oferta h2,.faq h2,.pie h2{text-transform:uppercase;font-weight:800;letter-spacing:-.045em;line-height:1.1;font-size:clamp(27px,3.3vw,46px)} .oferta h2{max-width:17em}
+@media (max-width:700px){.dia h2,.equipo h2,.oferta h2,.faq h2,.pie h2{font-size:clamp(21px,6.3vw,28px)}}
