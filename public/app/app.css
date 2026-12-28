@@ -515,5 +515,5 @@ footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:c
 @media (max-width:960px){.firma{flex-direction:column;gap:clamp(6px,1.1svh,12px)} .portada .gran{font-size:min(15.5vw,9.5svh,112px)} .por .x{font-size:1.4em;margin-right:0} .firma .por{font-size:clamp(14px,min(4.1vw,2.5svh),23px);white-space:nowrap} .firma .por em{display:inline} .firma .por img{width:2.2em} .portada .chico{margin-top:.6em;font-size:clamp(13px,min(3.75vw,2.3svh),21px);text-wrap:balance}}
 @media (max-height:500px) and (orientation:landscape){.firma{flex-direction:column;gap:2px} .portada .gran{font-size:min(6.4vw,13svh)} .por .x{font-size:1.4em;margin-right:0} .firma .por{font-size:14px;white-space:nowrap} .firma .por em{display:inline} .firma .por img{width:2em} .portada .chico{margin-top:.25em;font-size:13px}}
 @media (prefers-reduced-motion:no-preference){.firma .por{animation:asoma .6s ease-out .45s both}}
-.cab .marca .ka{width:auto;height:32px}
-@media (max-width:960px){.cab .marca .ka{height:28px}}
+.cab .marca .ka{width:auto;height:44px}
+@media (max-width:960px){.cab .marca .ka{height:40px}}
