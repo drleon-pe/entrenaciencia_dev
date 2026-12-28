@@ -387,7 +387,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   });
   const ver = () => {
     const H = innerHeight, b = compra.getBoundingClientRect();
-    f.classList.toggle('fuera', pie.getBoundingClientRect().top < H - 70 || (b.top < H && b.bottom > H - 90));
+    f.classList.toggle('fuera', scrollY + H > document.documentElement.scrollHeight - 60 || (b.top < H - 4 && b.bottom > H - 48));
     f.classList.toggle('sobre', barra.classList.contains('ver'));
   };
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
