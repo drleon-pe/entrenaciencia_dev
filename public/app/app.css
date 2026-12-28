@@ -582,13 +582,13 @@ footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:c
 
 /* ===== dos estilos en prueba para la oferta y el cierre: ?estilo=titanio (por defecto) o ?estilo=blanco. Al elegir uno, borrar el otro ===== */
 .est-titanio .oferta{background:#050608} .est-titanio .faq{background:#050608} .est-titanio .oferta .btn,.est-titanio .fin .btn{background:#F2F5F8;color:#07090C}
-.est-titanio .precio s{color:#98A3AE;text-decoration-color:#F2F5F8} .est-titanio .garantia svg{color:#DDE5EC} .est-titanio .incluye .ia{color:#DDE5EC;fill:#DDE5EC} .est-titanio .incluye .ia *{stroke:#DDE5EC} .est-titanio .incluye .ia [fill="none"] *,.est-titanio .incluye .ia [fill="none"]{fill:none}
+.est-titanio .precio s{color:#98A3AE;text-decoration-color:#F2F5F8} .est-titanio .garantia svg{color:#DDE5EC} .est-titanio .incluye .ia{color:var(--ic);fill:var(--ic)} .est-titanio .incluye .ia *{stroke:var(--ic)} .est-titanio .incluye .ia [fill="none"] *,.est-titanio .incluye .ia [fill="none"]{fill:none}
 .est-titanio .fechas li::after{background:#DDE5EC} .est-titanio .fechas li::before{background:rgba(255,255,255,.2)} .est-titanio .fin{background:radial-gradient(60% 60% at 50% 0,rgba(205,220,235,.17),transparent),#050608} .est-titanio .fin-tel::after{background:linear-gradient(rgba(5,6,8,0),#050608 86%)} .est-titanio .pie{background:#050608}
 
 
 .est-blanco .oferta{background:linear-gradient(#FFFFFF,#EDF3F7);color:#0B1620;border-radius:44px;margin-inline:10px;box-shadow:none} .est-blanco .oferta h2,.est-blanco .of-h,.est-blanco .precio,.est-blanco .garantia,.est-blanco .incluye b,.est-blanco .fechas b,.est-blanco .acepta a{color:#080C11}
 .est-blanco .compara,.est-blanco .incluye p,.est-blanco .fechas,.est-blanco .acepta,.est-blanco .oferta .mini{color:#465665} .est-blanco .precio s{color:#5E6E7D;text-decoration-color:#080C11} .est-blanco .oferta .btn,.est-blanco .fin .btn{background:#080C11;color:#fff} .est-blanco .garantia svg{color:#007A9E}
-.est-blanco .incluye .ia{color:#0083A8;fill:#0083A8} .est-blanco .incluye .ia *{stroke:#0083A8} .est-blanco .incluye .ia [fill="none"],.est-blanco .incluye .ia [fill="none"] *{fill:none} .est-blanco .fechas li::after{background:#080C11} .est-blanco .fechas li::before{background:rgba(8,12,17,.22)}
+.est-blanco .incluye .ia{color:var(--io);fill:var(--io)} .est-blanco .incluye .ia *{stroke:var(--io)} .est-blanco .incluye .ia [fill="none"],.est-blanco .incluye .ia [fill="none"] *{fill:none} .est-blanco .fechas li::after{background:#080C11} .est-blanco .fechas li::before{background:rgba(8,12,17,.22)}
 .est-blanco .faq{background:#05070B;box-shadow:none;border-radius:0;margin-top:0} .est-blanco .equipo{padding-bottom:var(--aire)} .est-blanco .faq{padding-bottom:var(--aire)}
 .est-blanco .fin{background:linear-gradient(#FFFFFF,#EDF3F7);border-radius:44px;margin:0 10px;box-shadow:none} .est-blanco .fin h2{color:#080C11} .est-blanco .fin-t p{color:#465665} .est-blanco .fin-tel{margin-inline:0} .est-blanco .fin-tel::after{display:none}
 .est-blanco .oferta .pasev{box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.25),0 2px 4px rgba(10,40,60,.12),0 44px 60px -30px rgba(10,40,60,.55)}
@@ -613,3 +613,4 @@ html.preventa :is(.dia,.equipo,.oferta,.faq){scroll-margin-top:76px}
 @media (max-width:400px){.preventa .franja{padding-inline:12px;font-size:12.5px} .fr-t>b,.franja .cuenta-u b{font-size:12px} .franja .cuenta{gap:3px}}
 .calma :is(.campo,.dia,.escenario) *,.calma .campo *::after{animation:none!important} .est-blanco :is(.oferta,.fin) :focus-visible{outline-color:#080C11}
 @media (max-width:374px){.oferta .btn>span,.pie .btn>span{font-size:16.5px}}
+.incluye li:nth-child(1){--ic:#23D3FF;--io:#0083A8} .incluye li:nth-child(2){--ic:#9CE2B6;--io:#23864A} .incluye li:nth-child(3){--ic:#C3A8FF;--io:#7446D6} .incluye li:nth-child(4){--ic:#FFC300;--io:#A87600} .incluye li:nth-child(5){--ic:#7FA8FF;--io:#2F5FDB} .incluye li:nth-child(6){--ic:#FF9C8A;--io:#C9452E}
