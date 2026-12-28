@@ -110,10 +110,15 @@ function llegar(id) {
   pinta(NADA);
 })();
 
+const cargar = im => { if (!im.dataset.src) return; if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; delete im.dataset.srcset; };
+
 /* ---------- demo guiada por el scroll: cada .demo-pista es un teléfono independiente ---------- */
 if (document.documentElement.classList.contains('demo')) document.querySelectorAll('.demo-pista').forEach(pista => {
   const $ = (s, r = pista) => [...r.querySelectorAll(s)];
   const rig = pista.querySelector('.rig'), tel = pista.querySelector('.tel'), campo = pista.querySelector('.campo'), barraRiel = pista.querySelector('.riel');
+  // solo se escribe lo que cambió: Safari recalcula estilos por cada escritura
+  const pon = (el, p, v) => { const e = el._e || (el._e = {}); if (e[p] === v) return; e[p] = v; if (p[0] === '-') el.style.setProperty(p, v); else el.style[p] = v; };
+  let cima = 0, izq = 0, movil = false, anchoV = 0, altoV = 0;
   const lado = pista.classList.contains('espejo') ? -1 : 1;
   const FIN = +pista.dataset.fin;
   const pantallas = $('.pant>img'), riel = $('.riel i'), pant = pista.querySelector('.pant');
@@ -177,17 +182,19 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     let i = paradas.length - 1; while (i >= 0 && paradas[i] > r) i--; if (i < 0 || i === paradas.length - 1) return r;
     const a = paradas[i], b = paradas[i + 1]; return a + (b - a) * suave(.24, .76, (r - a) / (b - a));
   };
+  const lejana = () => { const y = scrollY - cima; return y < -innerHeight * 1.8 || y > alto + innerHeight * 1.8; };
   const medir = () => {
+    pista.classList.remove('dormida'); anchoV = innerWidth; altoV = innerHeight; movil = anchoV < 961;
     pie = DEPIE(); INTRO = pie ? .8 : .35; pista.dataset.intro = INTRO; paradas = pie ? todas.filter(p => p > 0) : todas;
-    alto = recorrido(pista); ancho = rig.offsetWidth; acomodar();
+    alto = recorrido(pista); ancho = rig.offsetWidth; cima = pista.offsetTop; izq = rig.offsetLeft; acomodar();
     if (pie && nombre) { // portada: el teléfono entero cabe entre el nombre y la flecha
       const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = textos.offsetTop - 38 + parseFloat(getComputedStyle(escenario).getPropertyValue('--pie')) - 60;
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
-    leer();
+    pista.classList.toggle('dormida', lejana()); leer();
   };
   const leer = () => {
-    const y = scrollY - pista.offsetTop;
+    const y = scrollY - cima;
     crudo = lim(y / alto) * (FIN + INTRO) - INTRO; meta = reposar(crudo);
     entra = lim(1 + y / innerHeight); sale = lim((y - alto) / innerHeight);
     if (s !== null && (entra === 0 || sale === 1) && meta === s) return; // lejos de la vista: nada que pintar
@@ -196,8 +203,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   function cuadro(t) {
     const dt = Math.min(100, t - (antes || t - 16)); antes = t;
     if (s === null) { s = meta; sc = crudo; }
-    sc += (crudo - sc) * (1 - Math.exp(-dt / 95)); if (Math.abs(crudo - sc) < .0006) sc = crudo;
-    s += (meta - s) * (1 - Math.exp(-dt / 95));
+    sc += (crudo - sc) * (1 - Math.exp(-dt / 60)); if (Math.abs(crudo - sc) < .0006) sc = crudo;
+    s += (meta - s) * (1 - Math.exp(-dt / 60));
     if (Math.abs(meta - s) < .0006) s = meta;
     pintar();
     if (s !== meta || sc !== crudo) requestAnimationFrame(cuadro); else { corriendo = false; antes = 0; }
@@ -206,9 +213,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     escenas.forEach(({ el, a, b }) => {
       const e = a < 0 ? suave(-.1, .04, s) : suave(a - .02, a + .13, s), f = b >= FIN ? 0 : suave(b - .13, b - .02, s);
       const v = Math.min(e, 1 - f);
-      el.style.opacity = v;
-      el.style.transform = `translate3d(0,${(((1 - e) - f) * (innerWidth < 961 ? 16 : 40)).toFixed(1)}px,0)`;
-      el.style.visibility = v < .02 ? 'hidden' : 'visible';
+      pon(el, 'opacity', +v.toFixed(3)); pon(el, 'visibility', v < .02 ? 'hidden' : 'visible');
+      pon(el, 'transform', `translate3d(0,${(((1 - e) - f) * (movil ? 16 : 40)).toFixed(1)}px,0)`);
     });
     let n = 0; pantallas.forEach((im, i) => { if (s >= +im.dataset.s) n = i; });
     if (n !== act) {
@@ -217,62 +223,65 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       rig.style.setProperty('--sube', pantallas[n].dataset.sube);
       if (vivo) vivo.setAttribute('class', 'vivo ' + (vivo.classList.contains('sel') ? 'sel ' : '') + (base < n ? 'antes' : base > n ? 'luego' : ''));
       pantallas.forEach((im, i) => {
-        if (Math.abs(i - n) < 3 && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
-        im.className = i < n ? 'antes' : i > n ? 'luego' : '';
+        if (Math.abs(i - n) < 3) { cargar(im); if (i === n + 1) im.decode?.().catch(() => {}); } // la siguiente se descomprime antes de aparecer
+        im.className = (i < n ? 'antes' : i > n ? 'luego' : '') + (Math.abs(i - n) > 1 ? ' guardada' : '');
       });
     }
     vivo?.paso?.(s);
-    rollos.forEach(({ el, a, b, n: i }) => { el.className = 'rollo' + (i < n ? ' antes' : i > n ? ' luego' : ''); el.style.setProperty('--y', lim((sc - a) / (b - a)).toFixed(4)); });
+    rollos.forEach(({ el, a, b, n: i }) => { const k = 'rollo' + (i < n ? ' antes' : i > n ? ' luego' : '') + (Math.abs(i - n) > 1 ? ' guardada' : ''); if (el.className !== k) el.className = k; pon(el, '--y', lim((sc - a) / (b - a)).toFixed(4)); });
     const vis = (a, b) => Math.min(a < 0 ? 1 : suave(a, a + .1, s), 1 - suave(b - .08, b, s));
-    const ver = (el, v) => { el.style.visibility = v < .01 ? 'hidden' : 'visible'; el.style.opacity = v; };
+    const ver = (el, v) => { pon(el, 'visibility', v < .01 ? 'hidden' : 'visible'); pon(el, 'opacity', +v.toFixed(3)); };
     piezas.forEach(p => {
       const v = p.fuera ? 0 : vis(p.a, p.b) * (pie ? suave(-.04, .16, s) : 1), u = ancho / 100, f = 1 - v, sale = s > (p.a + p.b) / 2;
-      ver(p.el, v); p.el.classList.toggle('on', v > .01);
+      ver(p.el, v); if (p.on !== v > .01) p.el.classList.toggle('on', p.on = v > .01);
       if (v < .01) return;
       // profundidad: lo cercano se mueve más que lo lejano, con el scroll y con el puntero
       const fin = Math.min(p.b, FIN), q = lim((s - p.a) / (fin - p.a)), d = p.z * u * (pie ? .3 : 1), k = pie ? p.tilt?.map(n => n * .35) : p.tilt;
       const x = p.x * u * f - px * d * 9, y = (sale ? -40 : p.y) * u * f + (.5 - q) * d * 16 - py * d * 6;
       const g = k ? ` perspective(${(ancho * 3).toFixed(0)}px) rotateX(${(k[0] + (k[2] - k[0]) * q).toFixed(2)}deg) rotateY(${(k[1] + (k[3] - k[1]) * q).toFixed(2)}deg)` : '';
-      p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)${g} rotate(${(p.giro * (s - p.a) * .5).toFixed(2)}deg) scale(${(1 - .3 * f).toFixed(3)})`;
+      pon(p.el, 'transform', `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)${g} rotate(${(p.giro * (s - p.a) * .5).toFixed(2)}deg) scale(${(1 - .3 * f).toFixed(3)})`);
     });
     if (plato) { // gira mientras tomas la foto, se corre al costado y ahí se nombran los ingredientes
-      const e = suave(1.48, 1.72, sc), corre = innerWidth < 961 ? 0 : (1 - suave(1.4, 1.6, sc)) * ancho * .42;
-      plato.style.setProperty('--g', `${(-45 * (1 - suave(1.04, 1.6, sc))).toFixed(1)}deg`); plato.style.setProperty('--e', e.toFixed(3));
-      plato.style.translate = `${corre.toFixed(1)}px 0`;
+      const e = suave(1.48, 1.72, sc), corre = movil ? 0 : (1 - suave(1.4, 1.6, sc)) * ancho * .42;
+      pon(plato, '--g', `${(-45 * (1 - suave(1.04, 1.6, sc))).toFixed(1)}deg`); pon(plato, '--e', e.toFixed(3));
+      pon(plato, 'translate', `${corre.toFixed(1)}px 0`);
     }
-    toques.forEach(({ el, t }) => { const o = lim((s - t + .13) / .13); ver(el, o > 0 && s < t ? Math.min(1, o * 4) : 0); el.style.setProperty('--o', o.toFixed(3)); });
+    toques.forEach(({ el, t }) => { const o = lim((s - t + .13) / .13); ver(el, o > 0 && s < t ? Math.min(1, o * 4) : 0); pon(el, '--o', o.toFixed(3)); });
     cajas.forEach(c => {
       const v = listo && c.n === act ? vis(c.a, c.b) : 0;
       ver(c.el, c.fuera ? 0 : v); ver(c.foco, v);
-      c.el.style.setProperty('--v', v.toFixed(3));
+      pon(c.el, '--v', v.toFixed(3));
     });
-    marcas.forEach(({ el, v: [a, b] }) => { const v = listo ? vis(a, b) : 0; ver(el, v); el.classList.toggle('ya', v > .01); });
+    marcas.forEach(({ el, v: [a, b] }) => { const v = listo ? vis(a, b) : 0; ver(el, v); if (el._ya !== v > .01) el.classList.toggle('ya', el._ya = v > .01); });
     // el teléfono gira apenas entre escenas y queda de frente cuando hay que leerlo
     const gira = Math.sin(s * 2 * Math.PI) * -5 * lado;
     // entra girando desde abajo y se va inclinándose; quieto, sigue apenas al puntero
-    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? 1 - zPortada : .22) * q - .12 * sale, alCentro = pie ? q * (innerWidth / 2 - rig.offsetLeft) : 0;
+    const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? 1 - zPortada : .22) * q - .12 * sale, alCentro = pie ? q * (anchoV / 2 - izq) : 0;
     // de pie el teléfono asoma abajo durante la portada y sube a su lugar cuando el nombre se va
     const baja = pie ? `${(q * bajaPortada + (1 - entra) * 60).toFixed(1)}px` : `${(q * 7 - sale * 6).toFixed(2)}%`;
-    tel.style.transform = `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(gira + q * (pie ? 9 : 42) * lado + px * 5).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 24) - sale * 20 - py * 4).toFixed(2)}deg) rotateZ(${(-q * (pie ? 2 : 7) * lado).toFixed(2)}deg)`;
+    pon(tel, 'transform', `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(gira + q * (pie ? 9 : 42) * lado + px * 5).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 24) - sale * 20 - py * 4).toFixed(2)}deg) rotateZ(${(-q * (pie ? 2 : 7) * lado).toFixed(2)}deg)`);
     if (nombre && pie) { // portada: primero el ícono, luego el nombre; se van hacia arriba antes de que suba el teléfono
       const va = suave(-.52, -.3, s), v = 1 - va;
-      nombre.style.opacity = v; nombre.style.visibility = v < .01 ? 'hidden' : 'visible';
-      nombre.style.transform = `translate3d(0,${(-va * 18).toFixed(2)}vh,0) scale(${(1 - va * .18).toFixed(3)})`;
+      pon(nombre, 'opacity', +v.toFixed(3)); pon(nombre, 'visibility', v < .01 ? 'hidden' : 'visible');
+      pon(nombre, 'transform', `translate3d(0,${(-va * 18).toFixed(2)}vh,0) scale(${(1 - va * .18).toFixed(3)})`);
       nombre.classList.toggle('ya', entra > .52);
     } else if (nombre) {
-      const v = suave(.35, .8, entra) * (1 - suave(-.2, -.04, s)), movil = innerWidth < 961;
-      nombre.style.opacity = v; nombre.style.visibility = v < .01 ? 'hidden' : 'visible';
+      const v = suave(.35, .8, entra) * (1 - suave(-.2, -.04, s));
+      pon(nombre, 'opacity', +v.toFixed(3)); pon(nombre, 'visibility', v < .01 ? 'hidden' : 'visible');
       const viaje = (1 - entra) * .5 - (entra === 1 ? (s + INTRO) / INTRO * .5 : 0);
-      nombre.style.transform = `translate3d(0,calc(${movil ? 0 : -50}% + ${(viaje * (movil ? 50 : 150)).toFixed(1)}px),0)`;
+      pon(nombre, 'transform', `translate3d(0,calc(${movil ? 0 : -50}% + ${(viaje * (movil ? 50 : 150)).toFixed(1)}px),0)`);
     }
-    riel.forEach((r, i) => { const e = escenas[i], a = Math.max(e.a, 0); r.style.setProperty('--l', lim((s - a) / (e.b - a)).toFixed(3)); });
-    barraRiel.style.opacity = suave(-.1, .04, s);
+    riel.forEach((r, i) => { const e = escenas[i], a = Math.max(e.a, 0); pon(r, '--l', lim((s - a) / (e.b - a)).toFixed(3)); });
+    pon(barraRiel, 'opacity', +suave(-.1, .04, s).toFixed(3));
   }
-  // las pantallas se precargan apenas termina de cargar la página
-  addEventListener('load', () => [...pantallas, ...$('.rollo img')].forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }));
+  // cada recorrido despierta cuando se acerca y se apaga al quedar lejos: así Safari no carga con todas las pantallas a la vez
+  const traer = () => [...pantallas, ...$('.rollo img')].forEach(im => { cargar(im); });
+  new IntersectionObserver(([v]) => { if (v.isIntersecting) { traer(); pista.classList.remove('dormida'); } else pista.classList.add('dormida'); }, { rootMargin: '150% 0px' }).observe(pista);
+  new ResizeObserver(() => { cima = pista.offsetTop; }).observe(document.body);
   addEventListener('scroll', leer, { passive: true });
   document.fonts?.ready.then(medir); addEventListener('load', medir); // letras e imágenes cambian los altos de la columna
-  addEventListener('resize', medir);
+  // en el iPhone la barra de Safari cambia el alto en pleno scroll: eso no obliga a medir todo otra vez
+  addEventListener('resize', () => { if (pie && innerWidth === anchoV && Math.abs(innerHeight - altoV) < 170) leer(); else medir(); });
   if (matchMedia('(hover:hover) and (min-width:961px)').matches) pista.addEventListener('pointermove', e => {
     px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
     if (!corriendo && s !== null) { corriendo = true; requestAnimationFrame(cuadro); }
@@ -284,7 +293,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 (() => {
   const c = document.querySelector('.p-cuenta'); if (!c) return;
   const b = c.querySelector('b'), aro = c.querySelector('.corre'); let q = 82;
-  setInterval(() => { if (!c.classList.contains('on')) { q = 82; } else if (q > 0) q--; b.textContent = `${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; aro.style.strokeDashoffset = 100 - q / 82 * 100; }, 1000);
+  setInterval(() => { if (!c.classList.contains('on')) { if (q === 82) return; q = 82; } else if (q > 0) q--; b.textContent = `${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; aro.style.strokeDashoffset = 100 - q / 82 * 100; }, 1000);
 })();
 
 /* ---------- barra fija del celular: aparece al terminar el recorrido y se esconde en la oferta ---------- */
