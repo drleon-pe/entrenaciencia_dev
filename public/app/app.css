@@ -505,10 +505,15 @@ footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:c
 .dia h2,.equipo h2,.oferta h2,.faq h2,.pie h2{text-transform:uppercase;font-weight:800;letter-spacing:-.045em;line-height:1.1;font-size:clamp(27px,3.3vw,46px)} .oferta h2{max-width:17em}
 @media (max-width:700px){.dia h2,.equipo h2,.oferta h2,.faq h2,.pie h2{font-size:clamp(21px,6.3vw,28px)}}
 
-/* nombre de la app y la firma de la marca */
-.portada .por{display:block;margin-top:.35em;font:600 clamp(15px,min(1.7vw,3svh),27px)/1.25 var(--tit);letter-spacing:-.03em;color:#fff} .portada .por u{text-decoration:none;color:var(--cian);margin-right:.15em}
-.portada .chico{margin-top:.5em}
-@media (max-width:960px){.portada .por{font-size:clamp(15px,min(4.7vw,2.8svh),26px)} .portada .chico{margin-top:.45em;font-size:clamp(13px,min(3.75vw,2.3svh),21px);text-wrap:balance}}
-@media (prefers-reduced-motion:no-preference){.portada .por{animation:asoma .6s ease-out .45s both}}
-.portada .gran b{margin-left:.045em}
-@media (max-height:500px) and (orientation:landscape){.portada .por{margin-top:.15em;font-size:15px} .portada .chico{margin-top:.2em;font-size:13px}}
+/* logo: kinesis. fino, y al lado la firma oficial de Entrena con Ciencia */
+.firma{display:flex;align-items:center;justify-content:center;gap:clamp(20px,2.2vw,36px)}
+.portada .gran,.kin{font-family:var(--tit);font-stretch:normal;font-weight:300;letter-spacing:-.06em;text-transform:none;color:#fff} .portada .gran{font-size:min(7.4vw,13svh,122px);line-height:1.08} .portada .gran b,.kin b{margin-left:.02em;font-weight:800;color:var(--cian)}
+.por{display:flex;align-items:center;gap:.55em;font:800 clamp(17px,min(1.75vw,3.1svh),28px)/1.06 Poppins,sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#fff} .por img{width:2.9em;height:auto;flex:none} .por em{display:block;font-style:normal;color:var(--cian)}
+.por .x{text-decoration:none;font:300 1.75em/1 var(--tit);color:#8FA5B9;margin-right:calc(clamp(20px,2.2vw,36px) - .55em)}
+.portada .chico{margin-top:.7em}
+.base .marca{gap:16px} .kin{font-size:25px;line-height:1.2} .base .por{font-size:13px} .base .por .x{margin-right:7px}
+@media (max-width:960px){.firma{flex-direction:column;gap:clamp(6px,1.1svh,12px)} .portada .gran{font-size:min(15.5vw,9.5svh,112px)} .por .x{font-size:1.4em;margin-right:0} .firma .por{font-size:clamp(14px,min(4.1vw,2.5svh),23px);white-space:nowrap} .firma .por em{display:inline} .firma .por img{width:2.2em} .portada .chico{margin-top:.6em;font-size:clamp(13px,min(3.75vw,2.3svh),21px);text-wrap:balance}}
+@media (max-height:500px) and (orientation:landscape){.firma{flex-direction:column;gap:2px} .portada .gran{font-size:min(6.4vw,13svh)} .por .x{font-size:1.4em;margin-right:0} .firma .por{font-size:14px;white-space:nowrap} .firma .por em{display:inline} .firma .por img{width:2em} .portada .chico{margin-top:.25em;font-size:13px}}
+@media (prefers-reduced-motion:no-preference){.firma .por{animation:asoma .6s ease-out .45s both}}
+.cab .marca .ka{width:auto;height:32px}
+@media (max-width:960px){.cab .marca .ka{height:28px}}
