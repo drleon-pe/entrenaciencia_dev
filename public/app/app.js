@@ -385,6 +385,12 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   new IntersectionObserver(v => { viva = v[0].isIntersecting; marcha(CADA); }, { threshold: .5 }).observe(reloj);
 })();
 
+/* ---------- la reserva pasa de negro a blanco cuando entra en pantalla ---------- */
+(() => {
+  const o = document.getElementById('reserva'), cab = document.querySelector('.cab');
+  const ver = () => { const r = o.getBoundingClientRect(), pie = cab.getBoundingClientRect().bottom; o.classList.toggle('clara', r.top < innerHeight * .5); cab.classList.toggle('corta', r.top < pie + 44 && r.bottom > pie + 40); };
+  addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+})();
 /* ---------- reserva pagada ---------- */
 if (OFERTA.checkout) {
   const b = document.getElementById('comprar');

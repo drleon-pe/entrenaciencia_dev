@@ -837,3 +837,14 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 @media (max-width:960px){.dia h2 small{font-size:15px;margin-left:2px}} @media (max-width:700px) and (max-height:700px){.dia h2 .kw{font-size:1.4em} .resto .dia .reloj{margin-top:10px} .dia li p{padding-right:34px}}
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){.of .pasev{align-self:start}}
 @media (max-width:374px){.franja .cuenta-u:last-child{display:none} .preventa .franja{gap:6px}}
+/* solo la tarjeta es dorada: botón y datos con los colores de la página */
+.oferta .of .btn{background:linear-gradient(100deg,#5BE4FF,#23D3FF 55%,#12A9D8);color:#04121A} @media (hover:hover){.oferta .of .btn:hover{background:linear-gradient(100deg,#7BEAFF,#45DAFF 55%,#23B9E6)}}
+.datos div,.oferta .datos .garantia{border-top-color:rgba(220,233,247,.13)} .datos dt{color:#93A3B3}
+@media (min-width:961px) and (max-height:820px){.datos{margin-top:16px} .datos div,.oferta .datos .garantia{padding-block:11px;font-size:15.5px} .of-p{margin-top:22px}}
+/* reserva en blanco: el fondo y los textos cambian juntos; la tarjeta negra no cambia */
+.oferta,.oferta :is(h2,h3,.of-l,strong,dt,dd,.datos div,.incluye p,.incluye b,.acepta,.acepta a,.mini){transition:background-color .9s cubic-bezier(.4,0,.2,1),color .9s cubic-bezier(.4,0,.2,1),border-color .9s} .oferta .ia{transition:color .9s,fill .9s} .calma .oferta,.calma .oferta *{transition:none!important}
+.est-titanio .oferta.clara{background-color:#fff} .oferta.clara :is(h2,h3,strong,dd,.incluye b,.acepta a){color:#080C11} .oferta.clara :is(.of-l,.incluye p,.acepta,.mini){color:#465665} .oferta.clara .datos dt{color:#5A6977} .oferta.clara .datos div,.oferta.clara .datos .garantia{color:#080C11;border-top-color:rgba(8,12,17,.13)} .oferta.clara .incluye li{--ic:#0083A8}
+.oferta.clara .pasev{box-shadow:inset 0 0 0 1px rgba(226,190,120,.6),inset 0 1px 0 rgba(255,236,196,.55),0 2px 6px rgba(8,12,17,.18),0 44px 60px -28px rgba(8,12,17,.55);transition:box-shadow .9s}
+.oferta.clara :focus-visible{outline-color:#080C11}
+/* sobre el blanco, la cabecera termina en un borde limpio en vez de una sombra */
+.cab.corta::before{height:var(--cab);background:var(--noche)}
