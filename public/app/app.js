@@ -13,7 +13,7 @@ const DEPIE = () => innerWidth < 961 && !ACOSTADO.matches;
 const OFERTA = {
   lanzamiento: 'US$ 45',   // lo que costarían 3 meses al precio normal; de ahí baja el número al entrar
   precio: 'US$ 14.99',
-  cupos: '',          // número REAL de cupos con descuento, ej. '300'. Solo si Hotmart deja de vender al llegar a ese número; vacío = no se menciona
+  cupos: '500',        // número REAL de cupos con descuento, ej. '300'. Solo si Hotmart deja de vender al llegar a ese número; vacío = no se menciona
   cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
   fecha: 'primera semana de febrero de 2027',
   garantia: 'Úsala 14 días. Si no es para ti, te devolvemos el 100%.', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
@@ -255,10 +255,11 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       const g = k ? ` perspective(${(ancho * 3).toFixed(0)}px) rotateX(${(k[0] + (k[2] - k[0]) * q).toFixed(2)}deg) rotateY(${(k[1] + (k[3] - k[1]) * q).toFixed(2)}deg)` : '';
       pon(p.el, 'transform', `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)${g} rotate(${(p.giro * (s - p.a) * .5).toFixed(2)}deg) scale(${(1 - .3 * f).toFixed(3)})`);
     });
-    if (plato) { // gira mientras tomas la foto, se corre al costado y ahí se nombran los ingredientes
-      const e = suave(1.48, 1.72, sc), corre = movil ? 0 : (1 - suave(1.4, 1.6, sc)) * ancho * .42;
-      pon(plato, '--g', `${(-45 * (1 - suave(1.04, 1.6, sc))).toFixed(1)}deg`); pon(plato, '--e', e.toFixed(3));
-      pon(plato, 'translate', `${corre.toFixed(1)}px 0`);
+    if (plato) { // sale de atrás del teléfono con un giro suave; cuando se detiene, se nombran los ingredientes
+      const e = suave(1.48, 1.72, sc), sale = suave(1.07, 1.34, sc), tras = ancho / 2 - plato.offsetLeft - plato.offsetWidth / 2;
+      pon(plato, '--g', `${(-60 * (1 - suave(1.07, 1.6, sc))).toFixed(1)}deg`); pon(plato, '--e', e.toFixed(3));
+      pon(plato, 'translate', `${(tras * (1 - sale)).toFixed(1)}px 0`); pon(plato, 'scale', (.8 + .2 * sale).toFixed(3));
+      if (sc < 1.5 && +plato.style.opacity) pon(plato, 'opacity', 1); // nace escondido, no se desvanece
     }
     toques.forEach(({ el, t }) => { const o = lim((s - t + .13) / .13); ver(el, o > 0 && s < t ? Math.min(1, o * 4) : 0); pon(el, '--o', o.toFixed(3)); });
     cajas.forEach(c => {
@@ -379,7 +380,7 @@ if (OFERTA.checkout) {
   b.href = OFERTA.checkout; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
   document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
 } else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
-if (OFERTA.cupos) { const c = document.querySelector('.cupos'); c.innerHTML = `Solo <b>${OFERTA.cupos} cupos</b> con este descuento`; c.hidden = false; }
+if (OFERTA.cupos) { const c = document.querySelector('.cupos'); c.innerHTML = `Solo ${OFERTA.cupos} accesos de preventa`; c.hidden = false; }
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- cuenta regresiva: fecha fija, igual para todos ---------- */
 (() => {
