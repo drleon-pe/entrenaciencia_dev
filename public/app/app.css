@@ -185,8 +185,8 @@ h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .semana7{flex:none;display:flex;gap:5px} .semana7 i{display:grid;justify-items:center;gap:4px;font:500 11px/1 Poppins,sans-serif;color:var(--txt2)} .semana7 u{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#101A29;box-shadow:inset 0 0 0 1px rgba(143,235,255,.14)} .semana7 svg{width:17px;height:17px;fill:#04121A}
 .semana7 .e u{background:#1C3A4C} .semana7 .e svg{fill:var(--cian)} .semana7 .hueco u{background:none;box-shadow:none;border:1.5px dashed rgba(35,211,255,.6)} .semana7 .m u{background:var(--cian);box-shadow:none;position:relative;z-index:1}
 .semana7 .m{position:relative} .semana7 .m::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1;border-radius:50%;background:#101A29;box-shadow:inset 0 0 0 1px rgba(143,235,255,.14)}
-.demo .flexi.on .semana7 .m u{animation:muda 1.7s cubic-bezier(.5,0,.2,1) .15s both}
-@keyframes muda{0%,22%{transform:translate(-111px,0)}40%{transform:translate(-56px,-5px) scale(1.12)}58%,100%{transform:none}}
+html.demo:not(.calma) .flexi.on .semana7 .m u{animation:muda 6s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes muda{0%,38%{transform:translate(-111px,0)}44%{transform:translate(-56px,-5px) scale(1.12)}50%,88%{transform:none}94%{transform:translate(-56px,-5px) scale(1.12)}100%{transform:translate(-111px,0)}}
 .accion{margin-top:clamp(14px,2.8svh,28px);display:flex;align-items:center;gap:18px} .accion small{font-size:14px;color:var(--txt2)}
 .tabs{display:flex;gap:4px;margin-top:clamp(16px,3.2svh,34px);padding:5px;border-radius:99px;background:#0F1624;box-shadow:inset 0 0 0 1px rgba(143,235,255,.12)}
 .tabs button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--txt2);font:600 15px/1 Poppins,sans-serif;cursor:pointer;transition:background .35s,color .35s}
@@ -684,10 +684,8 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 .autobaja{display:none}
 @media (max-width:700px) and (min-height:501px){.pt .autobaja{display:block;position:absolute;inset:calc(var(--p)*.026);overflow:hidden;border-radius:13.4%/6.2%;background:#05070B} .pt .autobaja img{position:absolute;inset:0 0 auto;width:100%;height:auto;border-radius:0} .autobaja .est{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .al .autobaja img:first-child{animation:baja-sola 10s linear both}}
-@keyframes baja-sola{0%,15%{transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)} 24%,41%{transform:translateY(-15.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 49%,62%{transform:translateY(-34.3%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 70%,82%{transform:translateY(-50.1%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 90%,100%{transform:translateY(-80.8%);animation-timing-function:cubic-bezier(.6,0,.2,1)} }
-@keyframes baja-sola-alto{0%,15%{transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)} 24%,41%{transform:translateY(-15.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 49%,62%{transform:translateY(-34.3%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 70%,82%{transform:translateY(-50.1%);animation-timing-function:cubic-bezier(.6,0,.2,1)} 90%,100%{transform:translateY(-66.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)} }
-@media (max-width:700px) and (min-height:720px){.al .autobaja img:first-child{animation-name:baja-sola-alto}}
-.calma .al .autobaja img:first-child{animation:none;transform:translateY(-15.2%)}
+@keyframes baja-sola{0%,8%{transform:translateY(-0%);animation-timing-function:cubic-bezier(.6,0,.2,1)}14%,30%{transform:translateY(-3.5%);animation-timing-function:cubic-bezier(.6,0,.2,1)}41%,50%{transform:translateY(-12.9%);animation-timing-function:cubic-bezier(.6,0,.2,1)}59%,73%{transform:translateY(-23.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)}82%,89%{transform:translateY(-31.4%);animation-timing-function:cubic-bezier(.6,0,.2,1)}97%,100%{transform:translateY(-48%);animation-timing-function:cubic-bezier(.6,0,.2,1)}}
+.calma .al .autobaja img:first-child{animation:none;transform:translateY(-3.5%)}
 /* los datos viajan de cada logo al teléfono */
 .v-apps i{display:none}
 @media (max-width:700px) and (min-height:501px){.v-apps i{--l:calc(50% - var(--p)/2 - 30px);display:block;position:absolute;bottom:calc(100% + var(--y));width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#23D3FF 70%,#E9FBFF);box-shadow:0 0 12px 1px rgba(35,211,255,.55);opacity:0}
@@ -737,3 +735,13 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 /* Un día con Kinesis: el título entra pegado al borde de su tarjeta */
 .resto .dia{padding-top:44px} @media (max-width:960px){.resto .dia{padding-top:32px}}
 @media (min-width:961px){html.preventa .resto .dia{scroll-margin-top:108px}}
+/* logo completo: la palabra kinesis y el trazo que cae en el punto */
+.kw{display:inline-block;font:300 1em/1.08 var(--tit);letter-spacing:-.06em;text-transform:none;white-space:nowrap;color:#fff} .kw i{font-style:normal}
+.kw img,.portada .gran .es img{display:inline-block;width:.778em;height:.874em;margin:0 0 0 -.5em;vertical-align:-.012em;object-fit:fill}
+.cab .marca .kw{font-size:27px} .cab .marca .kw img{width:.778em;height:.874em} .dia h2 .kw{font-size:1.16em}
+.portada .gran .es{margin-left:0;letter-spacing:0} .portada .gran{clip-path:inset(-.2em -.2em -.06em)}
+@media (max-width:960px){.cab .marca .kw{font-size:23px} :root{--vela:10px}}
+@media (max-width:700px) and (min-height:501px){.portada{padding-top:calc(var(--cab) + 26px)}}
+/* Progreso en el hero: el título se queda arriba mientras bajan los gráficos */
+.autobaja .est{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.kw img,.portada .gran .es img{max-width:none}
