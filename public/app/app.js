@@ -15,7 +15,7 @@ const OFERTA = {
   precio: 'US$ 14.99',
   cupos: '500',        // número REAL de cupos con descuento, ej. '300'. Solo si Hotmart deja de vender al llegar a ese número; vacío = no se menciona
   cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
-  fecha: 'primera semana de febrero de 2027',
+  fecha: '1 de febrero de 2027',
   garantia: 'Úsala 14 días. Si no es para ti, te devolvemos el 100%.', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
   checkout: ''        // enlace de pago de Hotmart
 };
