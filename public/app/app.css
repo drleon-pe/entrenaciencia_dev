@@ -684,8 +684,8 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 .autobaja{display:none}
 @media (max-width:700px) and (min-height:501px){.pt .autobaja{display:block;position:absolute;inset:calc(var(--p)*.026);overflow:hidden;border-radius:13.4%/6.2%;background:#05070B} .pt .autobaja img{position:absolute;inset:0 0 auto;width:100%;height:auto;border-radius:0} .autobaja .est{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .al .autobaja img:first-child{animation:baja-sola 10s linear both}}
-@keyframes baja-sola{0%,8%{transform:translateY(-0%);animation-timing-function:cubic-bezier(.6,0,.2,1)}14%,30%{transform:translateY(-3.5%);animation-timing-function:cubic-bezier(.6,0,.2,1)}41%,50%{transform:translateY(-12.9%);animation-timing-function:cubic-bezier(.6,0,.2,1)}59%,73%{transform:translateY(-23.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)}82%,89%{transform:translateY(-31.4%);animation-timing-function:cubic-bezier(.6,0,.2,1)}97%,100%{transform:translateY(-48%);animation-timing-function:cubic-bezier(.6,0,.2,1)}}
-.calma .al .autobaja img:first-child{animation:none;transform:translateY(-3.5%)}
+@keyframes baja-sola{0%,8%{transform:translateY(-0%);animation-timing-function:cubic-bezier(.6,0,.2,1)}14%,30%{transform:translateY(-2.5%);animation-timing-function:cubic-bezier(.6,0,.2,1)}41%,50%{transform:translateY(-12%);animation-timing-function:cubic-bezier(.6,0,.2,1)}59%,73%{transform:translateY(-22.2%);animation-timing-function:cubic-bezier(.6,0,.2,1)}82%,89%{transform:translateY(-30.5%);animation-timing-function:cubic-bezier(.6,0,.2,1)}97%,100%{transform:translateY(-47.1%);animation-timing-function:cubic-bezier(.6,0,.2,1)}}
+.calma .al .autobaja img:first-child{animation:none;transform:translateY(-2.5%)}
 /* los datos viajan de cada logo al teléfono */
 .v-apps i{display:none}
 @media (max-width:700px) and (min-height:501px){.v-apps i{--l:calc(50% - var(--p)/2 - 30px);display:block;position:absolute;bottom:calc(100% + var(--y));width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#23D3FF 70%,#E9FBFF);box-shadow:0 0 12px 1px rgba(35,211,255,.55);opacity:0}
@@ -743,5 +743,5 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 @media (max-width:960px){.cab .marca .kw{font-size:23px} :root{--vela:10px}}
 @media (max-width:700px) and (min-height:501px){.portada{padding-top:calc(var(--cab) + 26px)}}
 /* Progreso en el hero: el título se queda arriba mientras bajan los gráficos */
-.autobaja .est{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.autobaja .est{-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
 .kw img,.portada .gran .es img{max-width:none}
