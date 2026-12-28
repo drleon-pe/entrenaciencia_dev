@@ -7,11 +7,10 @@ const DEPIE = () => innerWidth < 961 && !ACOSTADO.matches;
 
 /* ====== DATOS DE LA OFERTA: completar aquí y desaparecen los avisos amarillos ======
    vacío = se ve el placeholder
-   Precios normales al salir: US$ 15 al mes o US$ 80 al año (están escritos en index.html, sección #reserva).
+   El precio normal no se muestra en la página (decisión del 28 dic 2026).
    Miembro fundador: primer año por US$ 20 y renovación del segundo con 50% de descuento, hasta el día del lanzamiento.
    Ese día hay que cerrar la oferta en Hotmart: la página promete que el precio termina ahí. */
 const OFERTA = {
-  lanzamiento: 'US$ 80',   // precio normal del año; de ahí baja el número al entrar
   precio: 'US$ 20',      // primer año de miembro fundador; el segundo se renueva con 50% de descuento
   cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
   fecha: '1 de febrero de 2027',
@@ -339,13 +338,10 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   addEventListener('scroll', ver, { passive: true }); ver();
 })();
 
-/* ---------- oferta: el precio baja del año normal al de fundador ---------- */
+/* ---------- oferta: la tarjeta entra al llegar ---------- */
 (() => {
-  const precio = document.querySelector('.precio span'); if (!OFERTA.precio) return;
+  if (!OFERTA.precio) return;
   if (!CALMA) { const pase = document.querySelector('.pasev'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); pase.classList.add('entra'); } }, { threshold: .25 }).observe(pase); }
-  if (CALMA) return;
-  precio.dataset.desde = OFERTA.lanzamiento.replace(/[^\d.]/g, '');
-  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); contar(precio, 900); } }, { threshold: 1 }).observe(precio);
 })();
 
 /* ---------- un día con la app: línea de tiempo con horas; avanza sola, y se toca una hora o se desliza ---------- */
@@ -426,7 +422,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
   const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), fondo = document.querySelector('.base');
-  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq')];
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.fin,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
     return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
@@ -473,14 +469,11 @@ if ('IntersectionObserver' in window) {
    Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
 (() => {
   // con el celular acostado las secciones de abajo no caben en una pantalla: ahí se desliza libre
-  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia');
-  const ver = () => raiz.classList.toggle('imantada', !baja.matches || dia.getBoundingClientRect().top > 60);
+  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia'), of = document.querySelector('.oferta');
+  const cabeza = () => (parseFloat(getComputedStyle(of).scrollMarginTop) || 0) + 2;
+  const ver = () => raiz.classList.toggle('imantada', (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
   // de pie: si caben, las condiciones van bajo el botón; en pantallas bajas cierran la segunda pantalla
-  const datos = document.querySelector('.datos'), of2 = document.querySelector('.of-2'), ofp = document.querySelector('.of-p'), angosta = matchMedia('(max-width:700px)');
-  const regla = document.createElement('i'); regla.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh'; document.body.append(regla);
-  const mudar = () => { const baja = angosta.matches && regla.offsetHeight < 735; if (baja) of2.querySelector('.incluye').after(datos); else ofp.append(datos); of2.classList.toggle('con-textos', angosta.matches && !baja); };
-  mudar(); angosta.addEventListener('change', mudar); addEventListener('orientationchange', () => setTimeout(mudar, 300));
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
   const bloques = [...document.querySelectorAll('.dia,.oferta,.of-2,.faq,.fin,.base')];
   const puntos = () => {
@@ -509,8 +502,11 @@ if ('IntersectionObserver' in window) {
     const y = destino ?? scrollY, P = puntos(), n = d > 0 ? P.find(p => p > y + 4) : P.filter(p => p < y - 4).pop();
     if (n === undefined) return; hasta = performance.now() + 520; ir(n);
   };
+  // de miembro fundador hacia abajo se lee con scroll normal
+  const libre = d => { const y = destino ?? scrollY, o = of.getBoundingClientRect().top + scrollY - cabeza(); return d > 0 ? y >= o : y > o + 4; };
   addEventListener('wheel', e => {
     if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (libre(e.deltaY)) { parar(); ultimo = performance.now(); junta = -1; previo = 1e4; return; }
     e.preventDefault();
     const t = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), nuevo = t - ultimo > 140; ultimo = t;
     if (nuevo) junta = previo = 0;
@@ -522,6 +518,7 @@ if ('IntersectionObserver' in window) {
   addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,textarea,select,[role=tablist]') || (e.key === ' ' && e.target.closest('a,button,summary'))) return;
     const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!d) return;
+    if (libre(d)) { parar(); return; }
     e.preventDefault(); paso(d);
   });
 })();

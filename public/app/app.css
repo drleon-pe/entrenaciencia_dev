@@ -961,3 +961,26 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
 .nota{margin:14px 0 0;text-align:center;font-size:15px;line-height:1.4;color:#465665} .nota b{font-weight:600;color:#080C11} .cerrada .nota{display:none}
 @media (max-width:700px) and (orientation:portrait){.oferta .of:has(.datos) .pasev,.oferta .of .pasev{aspect-ratio:1.46}}
 .datos dd{text-wrap:balance}
+/* Safari puede dibujar la página debajo de la hora y la batería: la franja y la cabecera dejan ese espacio libre */
+:root{--sa:env(safe-area-inset-top,0px)}
+@media (max-width:960px) and (min-height:501px){html.preventa{--cab:calc(90px + var(--sa))} :root{--m:calc(76px + var(--sa))}
+  .preventa .cab{padding-top:calc(var(--fr) + var(--sa))} .preventa .franja{box-sizing:border-box;height:calc(var(--fr) + var(--sa));padding-top:var(--sa)}}
+/* de miembro fundador hacia abajo: una sola pieza seguida, scroll libre y preguntas que abren hacia abajo */
+.of-2,.fin,.faq,.base{scroll-snap-align:none!important}
+.oferta .of{min-height:0;padding:clamp(34px,6svh,64px) 0 clamp(26px,4svh,44px);border-bottom:0!important} .oferta .of-2{min-height:0;padding:0 0 clamp(34px,6svh,64px)}
+html:not(.est-blanco) .resto .faq{min-height:0;align-content:start;padding-block:clamp(34px,6svh,64px) 34px;border-bottom:0} .faq{overflow-anchor:none}
+footer.pie{display:block;min-height:0} div.pie .fin{min-height:0!important}
+/* equipo médico: la duda en grande y quién la responde al lado; debajo, los estudios */
+section.medicos{display:flex;flex-direction:column;justify-content:center;gap:0;padding-top:calc(var(--cab) + 16px);padding-bottom:calc(var(--hoja,40px) + 54px)}
+.medicos>*{width:min(100%,1040px);margin-inline:auto} .medicos h2{max-width:none;text-align:center;text-wrap:balance}
+.medicos .dudas{margin:clamp(14px,3svh,34px) auto 0} .medicos .dudas li{display:grid;grid-template-columns:minmax(0,1fr) 250px 104px;gap:32px;align-items:center;padding:clamp(12px,2svh,20px) 0;border-top:1px solid rgba(220,233,247,.15)}
+.dudas p{margin:0;font:300 clamp(26px,2.5vw,36px)/1.12 var(--tit);letter-spacing:-.065em;color:#fff;text-wrap:balance}
+.medicos .dudas li b{font:600 16.5px/1.35 Poppins,sans-serif;letter-spacing:0} .medicos .dudas li span{margin-top:2px;font-size:15px;line-height:1.35;color:#A9BACA}
+.medicos .dudas li>img{width:104px;height:clamp(92px,14.5svh,124px);border-radius:18px;object-fit:cover;object-position:50% 0;background:#0B1624}
+.aval{padding-top:clamp(12px,2.4svh,24px);border-top:1px solid rgba(220,233,247,.15)} .aval p{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:0;font-size:16px;color:var(--txt2)} .aval p>span{white-space:nowrap} .aval b{font:300 40px/1 var(--tit);letter-spacing:-.07em;color:#fff} .aval u{text-decoration:none;color:var(--cian)}
+.aval .cinta{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)} .aval .cinta::before,.aval .cinta::after{display:none}
+@media (max-width:960px){section.medicos{padding-bottom:calc(var(--hoja,28px) + 44px)} .medicos .dudas li{grid-template-columns:minmax(0,1fr) auto;gap:clamp(6px,1.2svh,12px) 16px;padding:clamp(11px,2svh,20px) 0} .dudas p{grid-area:1/1;align-self:end;font-size:clamp(20px,5.9vw,34px)} .dudas li>div{grid-area:2/1;align-self:start} .medicos .dudas li>img{grid-area:1/2/3/3;width:clamp(80px,22vw,130px);height:clamp(92px,14.6svh,150px)}}
+@media (max-width:700px){.medicos .dudas li b{font-size:14.5px} .medicos .dudas li span{margin:0;font-size:13.5px} .aval p{gap:7px;font-size:min(3.2vw,13.5px)} .aval b{font-size:min(7vw,30px)}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){section.medicos{padding-top:calc(var(--cab) + 8px);padding-bottom:calc(var(--hoja,28px) + 8px)} .medicos .dudas{margin-top:8px} .medicos .dudas li{grid-template-columns:minmax(0,1fr) 220px 52px;padding:7px 0;align-items:center} .dudas p{grid-area:auto;align-self:center;font-size:20px} .dudas li>div{grid-area:auto;align-self:center} .medicos .dudas li>img{grid-area:auto;width:52px;height:52px;border-radius:12px} .aval{padding-top:8px} .aval b{font-size:24px} .aval p{font-size:13.5px} .aval .cinta{display:none}}
+@media (max-width:700px) and (max-height:720px) and (orientation:portrait){section.medicos{padding-top:calc(var(--cab) + 8px);padding-bottom:calc(var(--hoja,28px) + 42px)} .medicos .dudas{margin-top:10px} .medicos .dudas li{padding:9px 0;row-gap:5px} .dudas p{font-size:min(5.5vw,22px)} .medicos .dudas li>img{width:78px;height:88px;border-radius:15px} .aval{padding-top:8px}}
+@media (max-width:700px){.aval p{font-size:min(3.05vw,13.5px)} .aval b{font-size:min(6.6vw,28px)}}
