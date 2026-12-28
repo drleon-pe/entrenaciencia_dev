@@ -182,7 +182,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     let i = paradas.length - 1; while (i >= 0 && paradas[i] > r) i--; if (i < 0 || i === paradas.length - 1) return r;
     const a = paradas[i], b = paradas[i + 1]; return a + (b - a) * suave(.24, .76, (r - a) / (b - a));
   };
-  const lejana = () => { const y = scrollY - cima; return y < -innerHeight * 1.8 || y > alto + innerHeight * 1.8; };
+  const lejana = () => { const y = scrollY - cima; return y < -innerHeight * 1.7 || y > alto + innerHeight * 1.7; };
   const medir = () => {
     pista.classList.remove('dormida'); anchoV = innerWidth; altoV = innerHeight; movil = anchoV < 961;
     pie = DEPIE(); INTRO = pie ? .8 : .35; pista.dataset.intro = INTRO; paradas = pie ? todas.filter(p => p > 0) : todas;
@@ -208,8 +208,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   function cuadro(t) {
     const dt = Math.min(100, t - (antes || t - 16)); antes = t;
     if (s === null) { s = meta; sc = crudo; }
-    sc += (crudo - sc) * (1 - Math.exp(-dt / 60)); if (Math.abs(crudo - sc) < .0006) sc = crudo;
-    s += (meta - s) * (1 - Math.exp(-dt / 60));
+    sc += (crudo - sc) * (1 - Math.exp(-dt / (movil ? 32 : 60))); if (Math.abs(crudo - sc) < .0006) sc = crudo;
+    s += (meta - s) * (1 - Math.exp(-dt / (movil ? 32 : 60)));
     if (Math.abs(meta - s) < .0006) s = meta;
     pintar();
     if (s !== meta || sc !== crudo) requestAnimationFrame(cuadro); else { corriendo = false; antes = 0; }
@@ -279,7 +279,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   }
   // cada recorrido despierta cuando se acerca y se apaga al quedar lejos: así Safari no carga con todas las pantallas a la vez
   const traer = () => [...pantallas, ...$('.rollo img')].forEach(im => { cargar(im); });
-  new IntersectionObserver(([v]) => { if (v.isIntersecting) { traer(); pista.classList.remove('dormida'); } else pista.classList.add('dormida'); }, { rootMargin: '150% 0px' }).observe(pista);
+  new IntersectionObserver(([v], o) => { if (v.isIntersecting) { o.disconnect(); pista.querySelectorAll('img[loading]').forEach(i => { i.loading = 'eager'; }); traer(); } }, { rootMargin: '150% 0px' }).observe(pista);
+  new IntersectionObserver(([v]) => { if (v.isIntersecting && pista.classList.contains('dormida')) { pista.classList.remove('dormida'); acomodar(); leer(); } else if (!v.isIntersecting) pista.classList.add('dormida'); }, { rootMargin: '70% 0px' }).observe(pista);
   new ResizeObserver(() => { cima = pista.offsetTop; }).observe(document.body);
   addEventListener('scroll', leer, { passive: true });
   document.fonts?.ready.then(medir); addEventListener('load', medir); // letras e imágenes cambian los altos de la columna
@@ -312,7 +313,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 /* ---------- oferta: el precio baja de tres mensualidades al de preventa ---------- */
 (() => {
   const precio = document.querySelector('.precio span'); if (!OFERTA.precio) return;
-  if (!CALMA) { const cartas = document.querySelector('.cartas'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); cartas.classList.add('entra'); } }, { threshold: .4 }).observe(cartas); }
+  if (!CALMA) { const pase = document.querySelector('.pasev'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); pase.classList.add('entra'); } }, { threshold: .25 }).observe(pase); }
   precio.dataset.desde = OFERTA.lanzamiento.replace(/[^\d.]/g, '');
   new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); contar(precio, 900); } }, { threshold: 1 }).observe(precio);
 })();
@@ -368,7 +369,7 @@ if (OFERTA.checkout) {
 if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
-  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('#reserva .btn'), compara = document.querySelector('.compara'), fondo = document.querySelector('.base');
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.acepta'), compara = document.querySelector('.compara'), fondo = document.querySelector('.base');
   const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.dia,.equipo,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
@@ -385,5 +386,5 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
     f.classList.toggle('fuera', fondo.getBoundingClientRect().top < H - 70 || (b.top < H - 10 && b.bottom > H - 60));
     f.classList.toggle('sobre', barra.classList.contains('ver')); f.classList.toggle('lado', resto.getBoundingClientRect().top < H * .5);
   };
-  addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+  let fin; addEventListener('scroll', () => { ver(); clearTimeout(fin); fin = setTimeout(ver, 160); }, { passive: true }); addEventListener('resize', ver); ver();
 })();
