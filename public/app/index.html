@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/entrenar.webp" imagesrcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" imagesizes="(max-width:960px) 181px, 786px">
-<link rel="stylesheet" href="/app/app.css?v=213">
+<link rel="stylesheet" href="/app/app.css?v=222">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -566,7 +566,7 @@
       <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>Al empezar</b><span>Cómo leer tu plan y usar cada parte de la app.</span></li>
       <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>Al entrenar</b><span>Los términos técnicos, cómo ejecutar una buena técnica y cuándo subir los pesos o la intensidad.</span></li>
       <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>Al comer</b><span>Qué son las calorías y el balance energético, por qué preferir ciertas comidas y para qué sirve la proteína.</span></li>
-      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>En los días difíciles</b><span>Cómo retomar tu plan sin culpa después de una mala semana.</span></li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.300-5.200a.8.8 0 0 0 0-1.400l-8.300-5.200a.8.8 0 0 0-1.200.7z"/></svg></i><b>En los días difíciles</b><span>Protocolos para tus días más complicados: qué hacer si cambian tus planes, cómo retomar y cómo ser constante.</span></li>
     </ol>
   </div>
 </section>
@@ -577,13 +577,16 @@
     <h2 id="t-of">Reserva ya con descuento de preventa</h2>
     <div class="pasev" aria-hidden="true"><p><b>3 meses</b><span>con descuento de preventa</span></p><img src="/app/img/k-oscura.svg" alt="" width="210" height="236"><p class="pie-c"><span class="kin">kinesis<b>.</b></span><span>Febrero 2027</span></p></div>
     <div class="of-p">
-      <p class="precio"><span data-ph="precio">US$ 14.99</span><s>US$ 45</s><em class="ahorro">Ahorras US$ 30</em></p>
-      <p class="compara"><strong>Asegura hoy 3 meses por el precio de uno y úsalos desde febrero.</strong> Es un solo pago y no se renueva solo. Después sube a US$&nbsp;15 al mes o US$&nbsp;80 al año.</p>
-      <div class="cierra"><p class="cupos" hidden></p><p>Hasta el <b>31 de enero</b> o hasta agotarse</p><div class="cuenta" role="timer" aria-label="Tiempo que queda de preventa"><span class="cuenta-u"><b data-t="d">--</b>días</span><span class="cuenta-u"><b data-t="h">--</b>horas</span><span class="cuenta-u"><b data-t="m">--</b>min</span><span class="cuenta-u"><b data-t="s">--</b>seg</span></div></div>
-      <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar con descuento<small>El precio sube el 1 de febrero</small></span></a>
-      <p class="mini" id="aviso" role="status"></p>
-      <p class="acepta">Al reservar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
+      <div class="panel">
+        <p class="lema">3 meses por el precio de uno</p>
+        <p class="precio"><span data-ph="precio">US$ 14.99</span></p>
+        <p class="rebaja"><s>US$ 45</s><em>Ahorras US$ 30</em></p>
+        <div class="cierra"><p class="cupos" hidden></p><p>Hasta el <b>31 de enero</b> o hasta agotarse</p></div>
+        <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reservar con descuento</span></a>
+        <p class="mini" id="aviso" role="status"></p>
+      <ul class="cajas"><li><b>Un solo pago</b>No se renueva solo</li><li><b>Desde febrero</b>US$&nbsp;15 al mes o US$&nbsp;80 al&nbsp;año</li></ul>
       <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10-4.600-1.400-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 12l2.600 2.600 4.800-5.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ph="garantia">Úsala 14 días. Si no es para ti, te devolvemos el 100%.</span></p>
+      </div>
     </div>
   </div>
   <h3 class="of-h">Tu acceso incluye</h3>
@@ -600,6 +603,7 @@
     <li><b>31 de enero</b>Termina el descuento y el precio sube</li>
     <li><b><span data-ph="fecha">primera semana de febrero de 2027</span></b>Sale la app, te enviamos tu acceso y empiezan tus 3 meses</li>
   </ol>
+  <p class="acepta">Al reservar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
 </section>
 
 <!-- ============ PREGUNTAS ============ -->
@@ -649,6 +653,6 @@
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span><b>Con descuento</b><em data-ph="precio">US$ 14.99</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=213" defer></script>
+<script src="/app/app.js?v=222" defer></script>
 </body>
 </html>

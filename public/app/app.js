@@ -400,7 +400,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 })();
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
-  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.acepta'), compara = document.querySelector('.compara'), fondo = document.querySelector('.base');
+  const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), compra = document.querySelector('.garantia'), compara = document.querySelector('.lema'), fondo = document.querySelector('.base');
   const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.dia,.equipo,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
