@@ -91,7 +91,7 @@ const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetH
     const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t), q = CALMA ? n : t;
     pant.forEach((p, i) => {
       const d = q - i, e = suave((d + 1 - .1) / .8), s = suave((d - .1) / .8), ve = e > 0 && s < 1; // e: entra; s: sale
-      pon(p, 'visibility', ve ? 'visible' : 'hidden'); if (!ve) return;
+      pon(p, 'visibility', ve ? 'visible' : 'hidden'); if (!ve) { p.classList.remove('toca'); return; } if (n === i) p.classList.add('toca'); // la voz y la cámara pasan una tras otra solo mientras se ven
       pon(p, 'transform', `translate3d(${((1 - e) * 101 - s * 32).toFixed(2)}%,0,0)`); pon(p, 'opacity', (1 - s * .7).toFixed(3));
     });
     textos.forEach((x, i) => {
