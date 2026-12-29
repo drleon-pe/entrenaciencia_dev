@@ -1266,3 +1266,9 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 /* de pie: el texto se separa del dock y del teléfono; las insignias bajan menos para no tocar la flecha */
 @media (max-width:700px) and (min-height:611px) and (orientation:portrait){#inicio .casa .intro{top:13px} #inicio .casa .tiendas{margin-top:calc(var(--fr1)*1.4 + clamp(18px,3.3svh,28px))!important}}
 @media (min-width:701px) and (max-width:960px) and (orientation:portrait){#inicio .casa .intro{top:22px}}
+/* celular y tableta: la franja, el menú y Comprar comparten el mismo margen de 20 px */
+@media (max-width:960px){.preventa .franja{padding-inline:20px!important} #abre-menu svg{translate:-1.7px 0}}
+/* las dos insignias miden lo mismo: el espacio entre ellas cae en el centro, sobre la flecha */
+#inicio .tiendas{display:inline-grid!important;grid-template-columns:1fr 1fr;width:max-content;max-width:100%} #inicio .tiendas>a{box-sizing:border-box;width:100%;min-width:0;justify-content:center}
+/* la portada se desliza libre: solo se mueve con el dedo, la rueda o el teclado */
+.pista-hero .iman{scroll-snap-align:none}

@@ -86,9 +86,18 @@ const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetH
     sale = Math.max(0, g.top - arriba - document.querySelector('.cab').offsetHeight); alto = g.height;
     pinta();
   };
+  // la página se queda donde la dejan; la pantalla pasa completa de una pestaña a otra, nunca a medias
+  let va = null, antes = 0;
+  const sigue = n => {
+    const ya = performance.now(), dt = Math.min(48, ya - antes); antes = ya;
+    if (va === null || CALMA) return va = n;
+    va += (n - va) * (1 - Math.exp(-dt / 95)); if (Math.abs(n - va) < .004) va = n;
+    if (va !== n && !id) id = requestAnimationFrame(pinta);
+    return va;
+  };
   const pinta = () => {
     id = 0; if (scrollY <= 0) fresco = false; else if (!fresco) { fresco = true; mide(); return; } // se mide de nuevo justo al empezar a bajar
-    const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t), q = CALMA ? n : t;
+    const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t), q = sigue(n);
     pant.forEach((p, i) => {
       const d = q - i, e = suave((d + 1 - .1) / .8), s = suave((d - .1) / .8), ve = e > 0 && s < 1; // e: entra; s: sale
       pon(p, 'visibility', ve ? 'visible' : 'hidden'); if (!ve) { p.classList.remove('toca'); return; } if (n === i) p.classList.add('toca'); // la voz y la cámara pasan una tras otra solo mientras se ven
@@ -494,9 +503,9 @@ if ('IntersectionObserver' in window) {
    Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
 (() => {
   // con el celular acostado las secciones de abajo no caben en una pantalla: ahí se desliza libre
-  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia'), of = document.querySelector('.oferta');
+  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia'), of = document.querySelector('.oferta'), rec = document.getElementById('entrenamiento');
   const cabeza = () => (parseFloat(getComputedStyle(of).scrollMarginTop) || 0) + 2;
-  const ver = () => raiz.classList.toggle('imantada', (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
+  const ver = () => raiz.classList.toggle('imantada', scrollY >= rec.offsetTop - 2 && (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
   // de pie: si caben, las condiciones van bajo el botón; en pantallas bajas cierran la segunda pantalla
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
@@ -531,6 +540,12 @@ if ('IntersectionObserver' in window) {
   const libre = d => { const y = destino ?? scrollY, o = of.getBoundingClientRect().top + scrollY - cabeza(); return d > 0 ? y >= o : y > o + 4; };
   addEventListener('wheel', e => {
     if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    // en la portada la página se mueve lo mismo que la rueda o el trackpad, y nada más
+    if (destino === null && (e.deltaY > 0 ? scrollY < finHero() - 1 : scrollY > 0 && scrollY <= finHero() + 1)) {
+      e.preventDefault(); const paso1 = e.deltaY * (e.deltaMode ? 30 : 1);
+      scrollTo({ top: Math.max(0, Math.min(finHero(), scrollY + paso1)), behavior: 'instant' });
+      ultimo = performance.now(); previo = Math.abs(paso1); junta = -1; return;
+    }
     if (libre(e.deltaY)) { parar(); ultimo = performance.now(); junta = -1; previo = 1e4; return; }
     e.preventDefault();
     const t = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), nuevo = t - ultimo > 140; ultimo = t;
