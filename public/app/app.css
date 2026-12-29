@@ -1206,3 +1206,19 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 #inicio .casa{z-index:4!important} .cab::before{transition:none}
 @media (max-width:960px) and (orientation:portrait){#inicio .casa h1{position:relative;top:8px}}
 #inicio .casa .por{will-change:opacity}
+/* insignias de tiendas: negras, dos líneas */
+#inicio .casa .tiendas a{height:48px;padding:0 15px 0 11px;gap:9px;border-radius:9px;background:#000;box-shadow:inset 0 0 0 1px #A6A6A6;font:500 19px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Roboto,"Segoe UI",sans-serif;letter-spacing:-.02em;text-align:left} #inicio .casa .tiendas a:hover{background:#15181d} #inicio .casa .tiendas svg{width:25px;height:25px} #inicio .casa .tiendas span{display:block;white-space:nowrap} #inicio .casa .tiendas i{display:block;font:400 10px/1 -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",sans-serif;letter-spacing:.01em;margin-bottom:4px}
+@media (min-width:961px){#inicio .casa .tiendas a{height:clamp(52px,3.9vw,62px);padding:0 20px 0 15px;gap:11px;border-radius:10px;font-size:clamp(21px,1.6vw,26px)} #inicio .casa .tiendas svg{width:28px;height:28px} #inicio .casa .tiendas i{font-size:clamp(11px,.82vw,13px)}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){#inicio .casa .tiendas a{height:62px;padding:0 22px 0 16px;gap:12px;border-radius:11px;font-size:25px} #inicio .casa .tiendas svg{width:32px;height:32px} #inicio .casa .tiendas i{font-size:13px}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){#inicio .casa .tiendas a{height:42px;font-size:17px} #inicio .casa .tiendas svg{width:22px;height:22px} #inicio .casa .tiendas i{font-size:9px;margin-bottom:3px}}
+/* celular: teléfono y dock más chicos, más aire entre las partes */
+@media (max-width:700px) and (orientation:portrait) and (min-height:501px){
+  #inicio .pt{--p:55vw;left:22.5vw} #inicio .tabs{--h:min(8vw,34px);left:min(3.4vw,15px);padding:4px} #inicio .tabs::before{left:4px;top:4px} #inicio .tabs .ia{width:17px;height:17px}
+  #inicio{--baja:116} #inicio .casa h1{top:16px} #inicio .casa .intro p{font-size:min(5.5vw,26px)!important} #inicio .casa .tiendas{gap:10px;margin-top:clamp(16px,2.8svh,24px)}
+  #inicio .abanico{-webkit-mask:linear-gradient(#000 54%,transparent 68%)!important;mask:linear-gradient(#000 54%,transparent 68%)!important}
+}
+@media (max-width:700px) and (min-height:700px) and (orientation:portrait){#inicio{--baja:134} #inicio .casa h1{top:20px}}
+@media (max-width:700px) and (max-height:610px) and (orientation:portrait) and (min-height:501px){#inicio{--baja:88} #inicio .casa h1{top:9px} #inicio .casa .tiendas{margin-top:12px} #inicio .casa .tiendas a{height:42px;font-size:17px} #inicio .casa .tiendas svg{width:22px;height:22px} #inicio .casa .tiendas i{font-size:9px;margin-bottom:3px}}
+@media (max-width:345px){#inicio .casa .tiendas{gap:7px} #inicio .casa .tiendas a{padding:0 10px 0 8px;gap:7px;font-size:16px}}
+@media (max-width:700px) and (min-height:700px) and (orientation:portrait){#inicio .abanico{-webkit-mask:linear-gradient(#000 60%,transparent 73%)!important;mask:linear-gradient(#000 60%,transparent 73%)!important}}
+@media (max-width:700px) and (min-height:790px) and (orientation:portrait){#inicio .pt{--p:60vw;left:20vw} #inicio .abanico{-webkit-mask:linear-gradient(#000 64%,transparent 77%)!important;mask:linear-gradient(#000 64%,transparent 77%)!important}}
