@@ -27,17 +27,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/hoy.webp?v=2" imagesrcset="/app/img/hoy-m.webp?v=2 560w, /app/img/hoy.webp?v=2 786w" imagesizes="(max-width:960px) 250px, 290px">
-<link rel="stylesheet" href="/app/app.css?v=272">
+<link rel="stylesheet" href="/app/app.css?v=273">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
 <body>
-<a class="saltar" href="#reserva">Ir a la preventa</a>
+<a class="saltar" href="#reserva">Ir a la oferta</a>
 
 <header class="cab">
-  <a class="franja" href="#reserva"><span class="fr-t"><b>Fundadores: US$ 20 por un año</b><span>75% de descuento</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
+  <a class="franja" href="#reserva"><span class="fr-t"><b>Oferta: US$ 20 por un año</b><span>(75% descuento)</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
   <div class="marca"><div class="kl"><a class="a-inicio" href="#inicio" aria-label="Kinesis, ir al inicio"><b aria-hidden="true">k</b><i aria-hidden="true">inesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></a><button type="button" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Ver las secciones"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></g></svg></button></div></div>
-  <a class="btn btn-s" href="#reserva">Reserva ya</a>
+  <a class="btn btn-s" href="#reserva">Comprar</a>
   <nav class="menu" id="menu" aria-label="Secciones de la página" hidden><div class="m-app"><a href="#entrenamiento"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><span>Entrenar</span></a><a href="#nutricion"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></a><a href="#coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></a><a href="#progreso"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><span>Progreso</span></a><a href="#suplementos" aria-label="Suplementos"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg><span>Suplem.</span></a><a href="#aprende"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 3h15A2.500 2.500 0 0 1 22 5.500v10a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 15.500v-10A2.500 2.500 0 0 1 4.500 3ZM10 7.200v6.600l5.600-3.300ZM7 20h10a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2Z"/></svg><span>Aprende</span></a></div><div class="m-mas"><a href="#reserva"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4.500h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM4.600 9v2.600h14.800V9zM5.500 14.600v1.800h5v-1.800z"/></svg><span>Precio fundador</span></a></div></nav>
 </header>
 
@@ -428,7 +428,7 @@
     </div>
     <div class="pasev"><p class="pv-n"><b>Fundador</b><span>Membresía de un año</span></p><img src="/app/img/k-oro.svg" alt=""><p class="precio"><span data-ph="precio">US$ 20</span><small class="lue"><b>El precio sube</b> el 1 de febrero</small></p></div>
     <div class="of-p">
-      <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Reserva por US$&nbsp;20</span></a>
+      <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Comprar por US$&nbsp;20</span></a>
       <p class="nota"><b>75% off</b> hasta el 31 de enero</p>
       <p class="mini" id="aviso" role="status"></p>
     </div>
@@ -449,7 +449,7 @@
       </ul>
     </div>
   </div>
-  <p class="acepta">Al reservar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
+  <p class="acepta">Al comprar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
 </section>
 
 <!-- ============ CIERRE ============ -->
@@ -457,7 +457,7 @@
   <div class="fin">
     <div class="fin-t">
       <h2><span>Estar en forma</span> <span>nunca fue tan fácil</span></h2>
-      <a class="btn" href="#reserva"><span>Reserva por US$&nbsp;20</span></a>
+      <a class="btn" href="#reserva"><span>Comprar por US$&nbsp;20</span></a>
     </div>
     <div class="fin-tel" aria-hidden="true">
       <div class="iphone"><img decoding="async" loading="lazy" src="/app/img/nutricion.webp" srcset="/app/img/nutricion-m.webp 560w, /app/img/nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="" width="786" height="1704"></div>
@@ -471,11 +471,11 @@
 <section class="faq" id="preguntas">
   <h2>Preguntas frecuentes</h2>
   <div>
-    <details class="faq-pre"><summary>¿Qué es ser miembro fundador?</summary><p>Es ser de las primeras personas en usar Kinesis y ayudarnos a desarrollarla. Reservas hoy, entras el 1 de febrero y, mientras la usas, <strong>nos cuentas qué te sirve, qué no y qué te gustaría que agreguemos</strong>.</p></details>
-    <details class="faq-pre"><summary>¿Por qué cuesta menos ahora?</summary><p>Porque reservas antes de poder usarla y nos ayudas a mejorarla con tus recomendaciones. <strong>El precio de fundador termina el 31 de enero</strong>, porque el 1 de febrero la app sale al mercado. Desde ese día, el año costará más.</p></details>
+    <details class="faq-pre"><summary>¿Qué es ser miembro fundador?</summary><p>Es ser de las primeras personas en usar Kinesis y ayudarnos a desarrollarla. Compras tu membresía hoy, entras el 1 de febrero y, mientras la usas, <strong>nos cuentas qué te sirve, qué no y qué te gustaría que agreguemos</strong>.</p></details>
+    <details class="faq-pre"><summary>¿Por qué cuesta menos ahora?</summary><p>Porque la compras antes de poder usarla y nos ayudas a mejorarla con tus recomendaciones. <strong>El precio de fundador termina el 31 de enero</strong>, porque el 1 de febrero la app sale al mercado. Desde ese día, el año costará más.</p></details>
     <details><summary>¿Puedo usar la app hoy?</summary><p>Todavía no. Está en desarrollo y las pantallas que ves son del diseño, así que algunos detalles pueden cambiar. Las personas de las fotos se crearon con inteligencia artificial. Sale el <span data-ph="fecha">1 de febrero de 2027</span>.</p></details>
     <details><summary>¿Funciona en iPhone y Android?</summary><p>Sí, <strong>funciona en los dos</strong> desde el lanzamiento. En iPhone se conecta con Apple Health y en Android, con Health Connect.</p></details>
-    <details><summary>¿Qué pasa después de pagar?</summary><p>Hotmart te envía el comprobante y nosotros te confirmamos tu reserva por correo. Cuando salga la app, te escribimos a esa misma dirección con tu acceso.</p></details>
+    <details><summary>¿Qué pasa después de pagar?</summary><p>Hotmart te envía el comprobante y nosotros te confirmamos tu membresía por correo. Cuando salga la app, te escribimos a esa misma dirección con tu acceso.</p></details>
     <details><summary>¿Qué pasa cuando termina mi primer año?</summary><p>No se te cobra nada de forma automática. Si quieres seguir, <strong>renuevas tu segundo año con 50% de descuento</strong> sobre el precio normal. Desde el tercer año pagas el precio vigente.</p></details>
     <details><summary>¿Qué pasa si me arrepiento?</summary><p>Tienes <strong>14 días desde que empiezas a usar la app</strong>, no desde que pagas. Si no es para ti, nos escribes a <a href="mailto:contacto@entrenaciencia.com">contacto@entrenaciencia.com</a> y te devolvemos el 100%.</p></details>
     <details><summary>¿Reemplaza a mi médico o nutricionista?</summary><p>No. La app no diagnostica ni trata enfermedades. Si tienes una condición médica, estás embarazada o has tenido un trastorno de la conducta alimentaria, consulta primero con tu profesional de salud.</p></details>
@@ -498,7 +498,7 @@
 </footer>
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
-<div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=272" defer></script>
+<div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Comprar</a></div>
+<script src="/app/app.js?v=273" defer></script>
 </body>
 </html>

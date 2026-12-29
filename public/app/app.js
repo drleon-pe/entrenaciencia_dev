@@ -418,7 +418,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
     const q = Math.ceil((fin - Date.now()) / 1000);
     if (q <= 0) { // al terminar no queda ninguna promesa vencida en pantalla
       clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La membresía de fundador ya cerró';
-      document.querySelectorAll('#comprar,.pie .btn').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
+      document.querySelectorAll('#comprar,.fin .btn,.pie .btn').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
       dispatchEvent(new Event('remedir')); dispatchEvent(new Event('resize')); return;
     }
     [q / 86400, q / 3600 % 24, q / 60 % 60, q % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); partes[i].forEach(e => { if (e.textContent !== t) e.textContent = t; }); });
