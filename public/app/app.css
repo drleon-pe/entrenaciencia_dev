@@ -1174,12 +1174,12 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:960px) and (orientation:portrait) and (min-height:501px){
 #inicio .rasgos{top:calc(var(--cab) + 4px);align-items:stretch} #inicio .casa{display:flex!important;flex-direction:column;justify-content:space-between} #inicio .casa h1{text-align:center} #inicio .flexi:not(.casa){align-self:end;margin-bottom:clamp(8px,3.4svh,34px)}
 #inicio .intro{margin:0} #inicio .abanico{-webkit-mask:linear-gradient(#000 57%,transparent 72%);mask:linear-gradient(#000 57%,transparent 72%)} #inicio .firma{--l:min(3.2vw,14px)}
-#inicio{--baja:96} #inicio .pt,#inicio .tabs{will-change:transform}}
+#inicio{--baja:104} #inicio .pt,#inicio .tabs{will-change:transform}}
 @media (min-width:701px) and (max-width:960px) and (orientation:portrait) and (min-height:501px){#inicio{--baja:146} #inicio .firma{--l:21px} #inicio .rasgos{top:calc(var(--cab) + 14px)}}
-@media (max-width:700px) and (max-height:610px) and (orientation:portrait){#inicio{--baja:78} #inicio .firma{--l:10.5px} #inicio .flexi:not(.casa){margin-bottom:6px}}
+@media (max-width:700px) and (max-height:610px) and (orientation:portrait){#inicio{--baja:83} #inicio .firma{--l:10.5px} #inicio .flexi:not(.casa){margin-bottom:6px}}
 @media (max-height:500px){.m-app{flex:7}}
 @media (max-width:960px) and (orientation:portrait) and (min-height:501px){#inicio .abanico{-webkit-mask:linear-gradient(#000 60%,transparent 74%);mask:linear-gradient(#000 60%,transparent 74%)}}
-@media (max-width:700px) and (min-height:700px) and (orientation:portrait){#inicio{--baja:112}}
+@media (max-width:700px) and (min-height:700px) and (orientation:portrait){#inicio{--baja:122}}
 @media (max-width:345px){#inicio .tiendas{gap:6px} #inicio .tiendas small{margin-right:2px!important;font-size:11.5px!important} #inicio .tiendas a{padding:0 12px;font-size:13px}}
 /* de pie, todo el texto va centrado bajo el teléfono */
 @media (max-width:960px) and (orientation:portrait){#inicio .flexi,#inicio .flexi>span:last-child,#inicio .intro{text-align:center} #inicio .tiendas{justify-content:center} #inicio .tiendas small{text-align:right} #inicio .rasgos{left:16px;right:16px}}
@@ -1201,3 +1201,8 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){#inicio .intro p{font-size:min(2.7vw,23px)!important} #inicio .tiendas{gap:6px 8px;margin-top:10px} #inicio .tiendas a{height:36px;font-size:14px}}
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){#inicio .casa .intro p{font-size:min(2.25vw,20px)!important;white-space:nowrap}}
 @media (max-width:700px) and (max-height:610px) and (orientation:portrait){#inicio .casa .intro p{font-size:min(5.3vw,20px)!important;line-height:1.14} #inicio .abanico{-webkit-mask:linear-gradient(#000 56%,transparent 69%)!important;mask:linear-gradient(#000 56%,transparent 69%)!important}}
+/* barra oscura siempre: en la portada va dentro del hero, debajo del logo que sube */
+#inicio::before{content:"";position:absolute;inset:0 0 auto;z-index:3;height:calc(var(--cab) + var(--vela,14px));pointer-events:none;background:linear-gradient(var(--noche) calc(var(--cab) + 2px),rgba(5,7,11,.72) calc(var(--cab) + var(--vela,14px)*.4),rgba(5,7,11,0))}
+#inicio .casa{z-index:4!important} .cab::before{transition:none}
+@media (max-width:960px) and (orientation:portrait){#inicio .casa h1{position:relative;top:8px}}
+#inicio .casa .por{will-change:opacity}

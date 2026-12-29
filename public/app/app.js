@@ -103,7 +103,7 @@ const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetH
     if (vuela !== !llego) { vuela = !llego; document.documentElement.classList.toggle('vuela', vuela); }
     const cae = baja ? `translate3d(0,${(baja * (1 - l)).toFixed(1)}px,0)` : ''; pon(tel, 'transform', cae); pon(capsula, 'transform', cae); // el teléfono sube a ocupar el lugar del logo
     if (!llego) { gran.style.transform = `translate3d(${(viaje.x * l).toFixed(2)}px,${(viaje.y * l).toFixed(2)}px,0) scale(${(1 + (viaje.e - 1) * suave(q / .62)).toFixed(4)})`; }
-    pon(por, 'opacity', suave(1 - q * 3).toFixed(3));
+    pon(por, 'opacity', suave(1 - q * 3).toFixed(3)); pon(por, 'visibility', q < .333 ? 'visible' : 'hidden');
     if (n !== act) { act = n; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); textos.forEach((x, i) => x.classList.toggle('on', i === n)); tel.setAttribute('aria-label', tabs[n].getAttribute('aria-label')); }
   };
   const elegir = n => scrollTo({ top: Math.min(N - 1, Math.max(0, n)) * finHero() / (N - 1), behavior: CALMA ? 'instant' : 'smooth' });
@@ -605,7 +605,7 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ---------- la barra de arriba no tapa la portada: su fondo aparece al bajar ---------- */
-{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < finHero() + 20); ver(); addEventListener('scroll', ver, { passive: true }); }
+{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < finHero() - 4); ver(); addEventListener('scroll', ver, { passive: true }); }
 
 /* ---------- equipo médico: cambia de persona al tocar un área; si nadie toca, avanza solo ---------- */
 (() => {
