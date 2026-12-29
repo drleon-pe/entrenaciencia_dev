@@ -238,6 +238,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     pintar();
     if (s !== meta || sc !== crudo) requestAnimationFrame(cuadro); else { corriendo = false; antes = 0; }
   }
+  const banda = pista.querySelector('.banda'); let bandaVe = false; if (banda) addEventListener('resize', () => { bandaVe = false; });
   function pintar() {
     escenas.forEach(({ el, a, b }) => {
       const e = a <= 0 ? suave(-.1, .04, s) : suave(a - .03, a + .2, s), f = b >= FIN ? 0 : suave(b - .2, b + .01, s);
@@ -245,6 +246,10 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       pon(el, 'opacity', +v.toFixed(3)); pon(el, 'visibility', v < .02 ? 'hidden' : 'visible');
       pon(el, 'transform', `translate3d(0,${(((1 - e) - f) * (movil ? 16 : 40)).toFixed(1)}px,0)`);
     });
+    if (banda) { // va con la última escena; su rótulo empieza donde termina el teléfono
+      const u = escenas.at(-1).el.style, ve = +u.opacity > .02; pon(banda, 'opacity', u.opacity); pon(banda, 'visibility', u.visibility);
+      if (!ve) bandaVe = false; else if (!bandaVe) { const x = rig.getBoundingClientRect().right; if (x > 0) { banda.style.setProperty('--x', x.toFixed(0) + 'px'); bandaVe = true; } }
+    }
     let n = 0; pantallas.forEach((im, i) => { if (s >= +im.dataset.s) n = i; });
     if (n !== act) {
       act = n;
@@ -310,7 +315,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     pon(barraRiel, 'opacity', +suave(-.1, .04, s).toFixed(3));
   }
   // las escenas se ocultan al pasar: el texto completo queda aparte para lectores de pantalla y buscadores
-  const texto = document.createElement('div'); texto.className = 'oculto'; texto.innerHTML = escenas.map(e => e.el.innerHTML).join(''); texto.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  const texto = document.createElement('div'); texto.className = 'oculto'; texto.innerHTML = escenas.map(e => e.el.innerHTML).join(''); texto.querySelectorAll('.cinta').forEach(e => e.remove()); texto.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
   escenario.setAttribute('aria-hidden', 'true'); pista.prepend(texto);
   // cada recorrido despierta cuando se acerca y se apaga al quedar lejos: así Safari no carga con todas las pantallas a la vez
   const traer = () => [...pantallas, ...$('.rollo img')].forEach(im => { cargar(im); });
@@ -345,10 +350,21 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   addEventListener('scroll', ver, { passive: true }); ver();
 })();
 
-/* ---------- oferta: la tarjeta entra al llegar ---------- */
+/* ---------- miembro fundador: la tarjeta gira al llegar y sigue al puntero; la luz recorre el metal ---------- */
 (() => {
-  if (!OFERTA.precio) return;
-  if (!CALMA) { const pase = document.querySelector('.pasev'); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); pase.classList.add('entra'); } }, { threshold: .25 }).observe(pase); }
+  const sec = document.getElementById('reserva'), t = sec.querySelector('.tarjeta'); if (CALMA) return;
+  let ve = false, id = 0, gx = 0, gy = 0, px = 0, py = 0;
+  const paso = () => {
+    const r = sec.getBoundingClientRect(), u = Math.max(-1, Math.min(1, r.top / innerHeight)); // 1: entra; 0: encuadrada; -1: se va
+    const my = -13 + u * 46 + px * 13, mx = 9 - u * 10 - py * 9;
+    gy += (my - gy) * .09; gx += (mx - gx) * .09;
+    t.style.setProperty('--gx', gx.toFixed(2) + 'deg'); t.style.setProperty('--gy', gy.toFixed(2) + 'deg'); t.style.setProperty('--l', (50 - gy * 2.6).toFixed(1) + '%');
+    id = ve && (Math.abs(my - gy) > .02 || Math.abs(mx - gx) > .02) ? requestAnimationFrame(paso) : 0;
+  };
+  const anda = () => { if (ve && !id) id = requestAnimationFrame(paso); };
+  new IntersectionObserver(v => { ve = v.at(-1).isIntersecting; if (ve && !gy) { gy = 33; gx = -1; } anda(); }, { rootMargin: '10%' }).observe(sec);
+  addEventListener('scroll', anda, { passive: true });
+  if (matchMedia('(hover:hover)').matches) sec.addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; anda(); });
 })();
 
 /* ---------- un día con la app: línea de tiempo con horas; avanza sola, y se toca una hora o se desliza ---------- */
@@ -445,7 +461,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   const libre = () => { const s = f.getBoundingClientRect(); return !cosas.some(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left && r.left < s.right; }); };
   const ver = quieta => {
     const lee = resto.getBoundingClientRect().top < innerHeight * .5, o = oferta.getBoundingClientRect(), y = innerHeight - 24;
-    f.classList.toggle('sobre', barra.classList.contains('ver')); f.classList.toggle('claro', o.top < y && o.bottom > y);
+    f.classList.toggle('sobre', barra.classList.contains('ver')); 
     f.classList.toggle('fuera', fondo.getBoundingClientRect().top < innerHeight - 70 || (lee && (quieta !== true || !libre())));
   };
   let fin; addEventListener('scroll', () => { ver(); clearTimeout(fin); fin = setTimeout(ver, 180, true); }, { passive: true }); addEventListener('resize', () => ver(true)); ver(true);
@@ -548,7 +564,17 @@ if ('IntersectionObserver' in window) {
   b.addEventListener('click', () => m.hidden ? abrir() : cerrar());
   // salta directo a la sección, sin recorrer todo lo que hay en medio
   L.forEach(a => a.addEventListener('click', e => { e.preventDefault(); cerrar(); history.replaceState(null, '', a.hash); llegar(a.hash.slice(1)); }));
-  document.querySelector('.a-inicio').addEventListener('click', e => { e.preventDefault(); cerrar(); history.replaceState(null, '', '#inicio'); scrollTo({ top: 0, behavior: 'instant' }); });
+  // en Safari de iPhone el freno de secciones y la inercia del dedo pueden devolver la página: se sueltan y se insiste hasta quedar arriba
+  const logo = document.querySelector('.a-inicio'); let tope = 0;
+  const subir = () => {
+    cerrar(); history.replaceState(null, '', '#inicio'); const raiz = document.documentElement, hasta = performance.now() + 450, yo = ++tope;
+    raiz.classList.add('al-inicio');
+    const fija = () => { if (yo !== tope) return; if (scrollY) scrollTo({ top: 0, behavior: 'instant' }); if (performance.now() < hasta) requestAnimationFrame(fija); else raiz.classList.remove('al-inicio'); };
+    fija();
+  };
+  logo.addEventListener('click', e => { e.preventDefault(); subir(); });
+  // si la persona vuelve a deslizar, manda su dedo
+  ['touchstart', 'wheel'].forEach(t => addEventListener(t, e => { if (!logo.contains(e.target)) { tope++; document.documentElement.classList.remove('al-inicio'); } }, { passive: true, capture: true }));
   document.addEventListener('pointerdown', e => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) cerrar(); });
   document.addEventListener('keydown', e => {
     if (m.hidden) return;
@@ -560,7 +586,7 @@ if ('IntersectionObserver' in window) {
 
 /* ---------- revistas: la banda corre cuadro a cuadro; en Safari la animación de CSS se quedaba quieta ---------- */
 (() => {
-  const c = document.querySelector('.cinta'); if (!c) return;
+  const c = document.querySelector('.banda .cinta'); if (!c) return;
   const PASO = CALMA ? .03 : .05; // con «reducir movimiento» corre más despacio, pero corre
   const [a, b] = c.children; let x = 0, antes = 0, viva = false;
   const corre = t => {

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/hoy.webp?v=2" imagesrcset="/app/img/hoy-m.webp?v=2 560w, /app/img/hoy.webp?v=2 786w" imagesizes="(max-width:960px) 250px, 290px">
-<link rel="stylesheet" href="/app/app.css?v=273">
+<link rel="stylesheet" href="/app/app.css?v=274">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -35,8 +35,9 @@
 <a class="saltar" href="#reserva">Ir a la oferta</a>
 
 <header class="cab">
-  <a class="franja" href="#reserva"><span class="fr-t"><b>Oferta: US$ 20 por un año</b><span>(75% descuento)</span></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
+  <a class="franja" href="#reserva"><span class="fr-t"><span class="eti">75% off</span><b>US$ 20 por un año</b></span><span class="fr-c"><span class="fr-e">Termina en</span><span class="cuenta" aria-hidden="true"><span class="cuenta-u"><b data-t="d">--</b>d</span><span class="cuenta-u"><b data-t="h">--</b>h</span><span class="cuenta-u"><b data-t="m">--</b>m</span><span class="cuenta-u"><b data-t="s">--</b>s</span></span><span class="oculto">el 31 de enero</span></span></a>
   <div class="marca"><div class="kl"><a class="a-inicio" href="#inicio" aria-label="Kinesis, ir al inicio"><b aria-hidden="true">k</b><i aria-hidden="true">inesis</i><img decoding="async" src="/app/img/estela.svg" alt=""></a><button type="button" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Ver las secciones"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></g></svg></button></div></div>
+  <a class="ac" href="#reserva"><span class="eti">75% off</span><b>US$ 20 por un año</b></a>
   <a class="btn btn-s" href="#reserva">Comprar</a>
   <nav class="menu" id="menu" aria-label="Secciones de la página" hidden><div class="m-app"><a href="#entrenamiento"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><span>Entrenar</span></a><a href="#nutricion"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></a><a href="#coach"><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><span>Coach</span></a><a href="#progreso"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><span>Progreso</span></a><a href="#suplementos" aria-label="Suplementos"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg><span>Suplem.</span></a><a href="#aprende"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 3h15A2.500 2.500 0 0 1 22 5.500v10a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 15.500v-10A2.500 2.500 0 0 1 4.500 3ZM10 7.200v6.600l5.600-3.300ZM7 20h10a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2Z"/></svg><span>Aprende</span></a></div><div class="m-mas"><a href="#reserva"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4.500h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM4.600 9v2.600h14.800V9zM5.500 14.600v1.800h5v-1.800z"/></svg><span>Precio fundador</span></a></div></nav>
 </header>
@@ -62,17 +63,17 @@
   <div class="abanico">
     <div class="pt al" style="--d:0;--a:0"><img decoding="async" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy, con cada ejercicio" width="786" height="1704"></div>
     <div class="pt" style="--d:1;--a:1"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/nutricion-kcal.webp?v=2"><img decoding="async" src="/app/img/portada-nutricion.webp" srcset="/app/img/portada-nutricion-m.webp 560w, /app/img/portada-nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Calorías, macros y agua del día" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/portada-coach.webp"><img decoding="async" src="/app/img/portada-coach.webp" srcset="/app/img/portada-coach-m.webp 560w, /app/img/portada-coach.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
+    <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/portada-coach-2.webp"><img decoding="async" src="/app/img/portada-coach-2.webp" srcset="/app/img/portada-coach-2-m.webp 560w, /app/img/portada-coach-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:-2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/hero-aprende.webp" alt="Video del Dr. Gonzalo León" width="786" height="1704"></div>
   </div>
 </section>
 
 <!-- ============ RECORRIDO: un teléfono por grupo de funciones; cada parada es una pantalla ============ -->
-<section class="demo-pista" id="entrenamiento" data-fin="3" data-paradas="-.35,.3,.9,1.5,2.1,2.7" style="--fin:3.35" aria-label="Entrenamiento">
+<section class="demo-pista" id="entrenamiento" data-fin="2.4" data-paradas="-.35,.3,.9,1.5,2.1" style="--fin:2.75" aria-label="Entrenamiento">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></div>
-    <div class="riel" aria-hidden="true"><b><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></b><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="riel" aria-hidden="true"><b><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></b><i></i><i></i><i></i><i></i></div>
 
     <div class="textos">
       <div class="escena" data-v="0,.6">
@@ -86,16 +87,11 @@
         <img decoding="async" class="fija" loading="lazy" src="/app/img/ejercicio.webp" srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Peso muerto rumano con 72.5 kg y objetivo de 5 a 6 repeticiones" width="786" height="1704">
       </div>
       <div class="escena" data-v="1.2,1.8">
-        <h2>¿Dolor o molestia?</h2>
-        <p class="leida">Marcas dónde te duele y <strong>ajustamos tu entrenamiento</strong>: bajamos la carga y cambiamos el ejercicio.</p>
-        <img decoding="async" class="fija" loading="lazy" src="/app/img/molestia-lumbar.webp" srcset="/app/img/molestia-lumbar-m.webp 560w, /app/img/molestia-lumbar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Marcas en la figura del cuerpo la zona que te duele" width="786" height="1704">
-      </div>
-      <div class="escena" data-v="1.8,2.4">
         <h2>¿Máquina ocupada?</h2>
         <p class="leida">Te mostramos <strong>alternativas para el mismo músculo</strong>, sin perder tiempo esperando.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/maquina.webp" srcset="/app/img/maquina-m.webp 560w, /app/img/maquina.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Alternativas a las dominadas: dominadas pronas o jalón al pecho en polea" width="786" height="1704">
       </div>
-      <div class="escena" data-v="2.4,3">
+      <div class="escena" data-v="1.8,2.4">
         <h2>Descanso automático</h2>
         <p class="leida">Marcas la serie y tu descanso empieza solo, <strong>con el tiempo que recomienda la evidencia científica</strong>.</p>
         <img decoding="async" class="fija" loading="lazy" src="/app/img/descanso.webp" srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Descanso de 2 minutos entre la serie 1 y la serie 2" width="786" height="1704">
@@ -111,20 +107,17 @@
       <div class="pz p-delt" data-tilt="4,-34,0,16" data-z="1" data-v="0.05,0.57" data-de="60,20"><img width="330" height="400" loading="lazy" decoding="async" src="/app/img/deltoide.svg?v=3" alt=""></div>
       <div class="pz p-disco" data-v=".65,1.17" data-de="90,-20" data-z="1.2" data-giro="200"><div class="disco"><b>25</b><b>KG</b></div></div>
       <div class="pz p-disco2" data-v=".67,1.17" data-de="110,20" data-z="2.2" data-giro="-160"><div class="disco"><b>1.25</b><b>KG</b></div></div>
-      <div class="pz p-lupa" data-tilt="10,-28,-4,10" data-z="1.3" data-v="1.27,1.77" data-de="50,40"><span><img width="460" height="460" loading="lazy" decoding="async" src="/app/img/lumbar-cerca.webp" alt=""></span></div>
-      <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v="1.85,2.37" data-de="40,24"><p>La máquina está ocupada</p></div>
+      <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v="1.25,1.77" data-de="40,24"><p>La máquina está ocupada</p></div>
       <div class="tel"><div class="pant">
         <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/entrenar.webp" data-srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="0.6" data-sube="1" data-src="/app/img/ejercicio.webp" data-srcset="/app/img/ejercicio-m.webp 560w, /app/img/ejercicio.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="1.2" data-sube="0" data-src="/app/img/molestia-lumbar.webp" data-srcset="/app/img/molestia-lumbar-m.webp 560w, /app/img/molestia-lumbar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="1.8" data-sube="0" data-src="/app/img/maquina.webp" data-srcset="/app/img/maquina-m.webp 560w, /app/img/maquina.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
-        <img decoding="async" class="luego" data-s="2.4" data-sube="0" data-src="/app/img/descanso.webp" data-srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="1.2" data-sube="0" data-src="/app/img/maquina.webp" data-srcset="/app/img/maquina-m.webp 560w, /app/img/maquina.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="1.8" data-sube="0" data-src="/app/img/descanso.webp" data-srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
       <div class="caja" data-v="0.05,0.57" data-r="6.2,49.1,34,5,12"><div><em>Según tu equipo, tu nivel, tus músculos prioritarios y tu tiempo</em></div></div>
       <div class="caja" data-v=".67,1.17" data-r="6.25,79.25,32.7,7.25,17"><div><em>La progresión automática te dice cuánto cargar en cada serie</em></div></div>
-      <div class="caja" data-v="1.27,1.77" data-sin-marco data-r="40.7,38.3,17,9.2"><div><em>Bajamos la carga y cambiamos el ejercicio</em></div></div>
-      <div class="caja" data-v="1.85,2.37" data-r="3.2,25,93.6,7.2,20"><div><em>Te mostramos alternativas para el mismo músculo</em></div></div>
-      <div class="caja" data-v="2.45,2.97" data-r="33.6,43,15.3,3.3,99;51.3,43,15.1,3.3,99"><div><em>Con el tiempo que recomienda la evidencia científica</em></div></div>
+      <div class="caja" data-v="1.25,1.77" data-r="3.2,25,93.6,7.2,20"><div><em>Te mostramos alternativas para el mismo músculo</em></div></div>
+      <div class="caja" data-v="1.85,2.37" data-r="33.6,43,15.3,3.3,99;51.3,43,15.1,3.3,99"><div><em>Con el tiempo que recomienda la evidencia científica</em></div></div>
     </div></div>
   </div>
 </section>
@@ -215,7 +208,7 @@
       <div class="pz p-menu" data-tilt="16,-38,2,-12" data-z="1.5" data-v="1.52,2.06" data-de="60,40"><b>Menú</b><ul><li class="ok"><span>Carne asada con arroz<svg viewBox="0 0 200 45" fill="none"><path d="M178 8C130-1 20 0 8 21C0 40 70 44 110 43C165 42 197 34 194 21C191 8 140 3 96 4" stroke="#0A7FA6" stroke-width="2.6" stroke-linecap="round" pathLength="100"/></svg></span></li><li>Costillas con papas fritas</li><li>Lasaña de la casa</li></ul></div>
       <div class="pz p-dicho" data-tilt="6,-22,0,-6" data-z="1.2" data-v="2.15,99" data-de="40,24"><p>Me tomé unos tragos, ¿qué hago?</p></div>
       <div class="tel"><div class="pant">
-        <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/portada-coach.webp" data-srcset="/app/img/portada-coach-m.webp 560w, /app/img/portada-coach.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
+        <img decoding="async" class="luego" data-s="0" data-sube="0" data-src="/app/img/portada-coach-2.webp" data-srcset="/app/img/portada-coach-2-m.webp 560w, /app/img/portada-coach-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="0.02" data-sube="0" data-src="/app/img/acortar.webp" data-srcset="/app/img/acortar-m.webp 560w, /app/img/acortar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="0.62" data-sube="0" data-src="/app/img/viaje-3.webp" data-srcset="/app/img/viaje-3-m.webp 560w, /app/img/viaje-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="1.24" data-sube="0" data-src="/app/img/restaurante-base.webp" data-srcset="/app/img/restaurante-base-m.webp 560w, /app/img/restaurante-base.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
@@ -335,10 +328,12 @@
         <img decoding="async" class="fija" loading="lazy" src="/app/img/video-a.webp?v=3" alt="" width="786" height="1704">
       </div>
       <div class="escena" data-v="2.1,2.62">
-  <div class="aval"><div class="av-n"><svg class="iz" viewBox="0 0 30 68" aria-hidden="true"><ellipse cx="21" cy="58" rx="3" ry="6.4" transform="rotate(-68 21 58)"/><ellipse cx="13" cy="51" rx="3" ry="6.4" transform="rotate(-48 13 51)"/><ellipse cx="8" cy="41" rx="3" ry="6.4" transform="rotate(-24 8 41)"/><ellipse cx="7" cy="30" rx="3" ry="6.4" transform="rotate(-4 7 30)"/><ellipse cx="10" cy="19" rx="3" ry="6.4" transform="rotate(16 10 19)"/><ellipse cx="17" cy="10" rx="3" ry="6.4" transform="rotate(40 17 10)"/></svg><p><b>500<u>+</u></b><span>estudios revisados</span></p><svg class="de" viewBox="0 0 30 68" aria-hidden="true"><ellipse cx="21" cy="58" rx="3" ry="6.4" transform="rotate(-68 21 58)"/><ellipse cx="13" cy="51" rx="3" ry="6.4" transform="rotate(-48 13 51)"/><ellipse cx="8" cy="41" rx="3" ry="6.4" transform="rotate(-24 8 41)"/><ellipse cx="7" cy="30" rx="3" ry="6.4" transform="rotate(-4 7 30)"/><ellipse cx="10" cy="19" rx="3" ry="6.4" transform="rotate(16 10 19)"/><ellipse cx="17" cy="10" rx="3" ry="6.4" transform="rotate(40 17 10)"/></svg></div><div class="av-r"><p>La mayoría, publicados en</p><div class="cinta"><div><img src="/app/img/rev-1.webp" alt="The American Journal of Clinical Nutrition" width="1372" height="156" style="--h:22px" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="Applied Physiology, Nutrition, and Metabolism" width="478" height="156" style="--h:38px" decoding="async"><img src="/app/img/rev-0.webp" alt="American College of Sports Medicine" width="524" height="156" style="--h:36px" decoding="async"><img src="/app/img/rev-4.webp" alt="National Strength and Conditioning Association" width="548" height="156" style="--h:36px" decoding="async"></div><div aria-hidden="true"><img src="/app/img/rev-1.webp" alt="" width="1372" height="156" style="--h:22px" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="" width="478" height="156" style="--h:38px" decoding="async"><img src="/app/img/rev-0.webp" alt="" width="524" height="156" style="--h:36px" decoding="async"><img src="/app/img/rev-4.webp" alt="" width="548" height="156" style="--h:36px" decoding="async"></div></div></div></div>
+  <div class="aval"><div class="av-n"><svg class="iz" viewBox="0 0 30 68" aria-hidden="true"><ellipse cx="21" cy="58" rx="3" ry="6.4" transform="rotate(-68 21 58)"/><ellipse cx="13" cy="51" rx="3" ry="6.4" transform="rotate(-48 13 51)"/><ellipse cx="8" cy="41" rx="3" ry="6.4" transform="rotate(-24 8 41)"/><ellipse cx="7" cy="30" rx="3" ry="6.4" transform="rotate(-4 7 30)"/><ellipse cx="10" cy="19" rx="3" ry="6.4" transform="rotate(16 10 19)"/><ellipse cx="17" cy="10" rx="3" ry="6.4" transform="rotate(40 17 10)"/></svg><p><b>500<u>+</u></b><span>estudios revisados</span></p><svg class="de" viewBox="0 0 30 68" aria-hidden="true"><ellipse cx="21" cy="58" rx="3" ry="6.4" transform="rotate(-68 21 58)"/><ellipse cx="13" cy="51" rx="3" ry="6.4" transform="rotate(-48 13 51)"/><ellipse cx="8" cy="41" rx="3" ry="6.4" transform="rotate(-24 8 41)"/><ellipse cx="7" cy="30" rx="3" ry="6.4" transform="rotate(-4 7 30)"/><ellipse cx="10" cy="19" rx="3" ry="6.4" transform="rotate(16 10 19)"/><ellipse cx="17" cy="10" rx="3" ry="6.4" transform="rotate(40 17 10)"/></svg></div><p class="oculto">La mayoría, publicados en revistas como The American Journal of Clinical Nutrition y The American Journal of Sports Medicine.</p></div>
       </div>
     </div>
 
+    <!-- revistas: cruzan la pantalla de lado a lado por detrás del teléfono -->
+    <div class="banda" aria-hidden="true"><p>La mayoría, publicados en</p><div class="cinta"><div><img src="/app/img/rev-1.webp" alt="The American Journal of Clinical Nutrition" width="1372" height="156" style="--h:22px" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="Applied Physiology, Nutrition, and Metabolism" width="478" height="156" style="--h:38px" decoding="async"><img src="/app/img/rev-0.webp" alt="American College of Sports Medicine" width="524" height="156" style="--h:36px" decoding="async"><img src="/app/img/rev-4.webp" alt="National Strength and Conditioning Association" width="548" height="156" style="--h:36px" decoding="async"></div><div aria-hidden="true"><img src="/app/img/rev-1.webp" alt="" width="1372" height="156" style="--h:22px" decoding="async"><span><small>The American Journal of</small>Sports Medicine</span><img src="/app/img/rev-3.webp" alt="" width="478" height="156" style="--h:38px" decoding="async"><img src="/app/img/rev-0.webp" alt="" width="524" height="156" style="--h:36px" decoding="async"><img src="/app/img/rev-4.webp" alt="" width="548" height="156" style="--h:36px" decoding="async"></div></div></div>
     <div class="campo" aria-hidden="true"><div class="rig">
       <div class="halo"></div>
       <div class="tel"><div class="pant">
@@ -420,36 +415,24 @@
 </section>
 
 <!-- ============ OFERTA: el pase de acceso ============ -->
-<section class="oferta clara una" id="reserva" aria-labelledby="t-of">
-  <div class="of">
-    <div class="of-c">
+<section class="oferta socio" id="reserva" aria-labelledby="t-of">
+  <div class="so">
+    <div class="so-obj" aria-hidden="true"><div class="tarjeta"><i class="luz"></i><img src="/app/img/k-oro.svg" alt=""><p><b>Fundador</b><span>Desde 2027</span></p></div></div>
+    <div class="so-t">
       <h2 id="t-of">Sé miembro fundador</h2>
-      <p class="of-l"><strong>Úsala un año</strong> y ayúdanos a desarrollarla.</p>
-    </div>
-    <div class="pasev"><p class="pv-n"><b>Fundador</b><span>Membresía de un año</span></p><img src="/app/img/k-oro.svg" alt=""><p class="precio"><span data-ph="precio">US$ 20</span><small class="lue"><b>El precio sube</b> el 1 de febrero</small></p></div>
-    <div class="of-p">
+      <p class="so-l">Entra primero y ayúdanos a desarrollar la app.</p>
+      <p class="so-p"><b data-ph="precio">US$ 20</b><span>Tu primer año, 75% off<br>Hasta el 31 de enero</span></p>
       <a class="btn" id="comprar" role="link" aria-disabled="true"><span>Comprar por US$&nbsp;20</span></a>
-      <p class="nota"><b>75% off</b> hasta el 31 de enero</p>
-      <p class="mini" id="aviso" role="status"></p>
-    </div>
-      <dl class="datos">
-        <div><dt>Lanzamiento</dt><dd><span data-ph="fecha">1 de febrero de 2027</span></dd></div>
-        <div><dt>Renovación</dt><dd>Segundo año al <strong>50% del precio anual</strong></dd></div>
-        <div class="garantia"><dt>Garantía</dt><dd data-ph="garantia">14 días de uso o te devolvemos el 100%</dd></div>
+      <p id="aviso" role="status"></p>
+      <dl class="so-d">
+        <div><dt>Lanzamiento</dt><dd>1 feb 2027</dd></div>
+        <div><dt>Segundo año</dt><dd>50% menos</dd></div>
+        <div class="garantia"><dt>Garantía</dt><dd>14 días de uso</dd></div>
       </dl>
-    <div class="of-i">
-      <h3 class="of-h">Tu membresía incluye</h3>
-  <ul class="incluye">
-        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><p><b>Entrenamiento</b></p></li>
-        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><p><b>Nutrición</b></p></li>
-        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.600 3.600 0 0 0-5.100-5.100z"/></svg><p><b>Suplementos</b></p></li>
-        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg><p><b>Progreso</b></p></li>
-        <li><svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><p><b>Coach</b></p></li>
-        <li><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2l8.500 3.200v6.300c0 5.200-3.700 9-8.500 10.500-4.800-1.500-8.500-5.300-8.500-10.500V5.200zM10.700 7v3.700H7v2.600h3.700V17h2.600v-3.700H17v-2.600h-3.700V7z"/></svg><p><b>Equipo médico</b></p></li>
-      </ul>
+      <p class="so-i">Incluye entrenamiento, nutrición, suplementos, progreso, coach y equipo médico.</p>
+      <p class="acepta">Al comprar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
     </div>
   </div>
-  <p class="acepta">Al comprar aceptas los <a href="/app/legal.html#preventa">términos de la preventa</a>. Lee también el <a href="/app/legal.html#salud">aviso de salud</a>.</p>
 </section>
 
 <!-- ============ CIERRE ============ -->
@@ -499,6 +482,6 @@
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Comprar</a></div>
-<script src="/app/app.js?v=273" defer></script>
+<script src="/app/app.js?v=274" defer></script>
 </body>
 </html>
