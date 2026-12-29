@@ -14,7 +14,7 @@ const OFERTA = {
   precio: 'US$ 20',      // primer año de miembro fundador; el segundo se renueva con 50% de descuento
   cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
   fecha: '1 de febrero de 2027',
-  garantia: 'Úsala 14 días. Si no es para ti, te devolvemos el 100%.', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
+  garantia: '14 días de uso o te devolvemos el 100%', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
   checkout: ''        // enlace de pago de Hotmart
 };
 
