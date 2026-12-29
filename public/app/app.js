@@ -389,21 +389,19 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   addEventListener('scroll', ver, { passive: true }); ver();
 })();
 
-/* ---------- miembro fundador: la tarjeta gira al llegar y sigue al puntero; la luz recorre el metal ---------- */
+/* ---------- miembro fundador: la luz recorre el titanio al llegar y sigue al puntero ---------- */
 (() => {
-  const sec = document.getElementById('reserva'), t = sec.querySelector('.tarjeta'); if (CALMA) return;
-  let ve = false, id = 0, gx = 0, gy = 0, px = 0, py = 0;
+  const sec = document.getElementById('reserva'), t = sec.querySelector('.so-t'); if (CALMA) return;
+  let ve = false, id = 0, l = 130, px = 0;
   const paso = () => {
-    const r = sec.getBoundingClientRect(), u = Math.max(-1, Math.min(1, r.top / innerHeight)); // 1: entra; 0: encuadrada; -1: se va
-    const my = -13 + u * 46 + px * 13, mx = 9 - u * 10 - py * 9;
-    gy += (my - gy) * .09; gx += (mx - gx) * .09;
-    t.style.setProperty('--gx', gx.toFixed(2) + 'deg'); t.style.setProperty('--gy', gy.toFixed(2) + 'deg'); t.style.setProperty('--l', (50 - gy * 2.6).toFixed(1) + '%');
-    id = ve && (Math.abs(my - gy) > .02 || Math.abs(mx - gx) > .02) ? requestAnimationFrame(paso) : 0;
+    const u = Math.max(-1, Math.min(1, sec.getBoundingClientRect().top / innerHeight)), m = 44 + u * 80 + px * 16; // 1: entra; 0: encuadrada; -1: se va
+    l += (m - l) * .08; t.style.setProperty('--l', l.toFixed(1) + '%');
+    id = ve && Math.abs(m - l) > .1 ? requestAnimationFrame(paso) : 0;
   };
   const anda = () => { if (ve && !id) id = requestAnimationFrame(paso); };
-  new IntersectionObserver(v => { ve = v.at(-1).isIntersecting; if (ve && !gy) { gy = 33; gx = -1; } anda(); }, { rootMargin: '10%' }).observe(sec);
+  new IntersectionObserver(v => { ve = v.at(-1).isIntersecting; anda(); }, { rootMargin: '10%' }).observe(sec);
   addEventListener('scroll', anda, { passive: true });
-  if (matchMedia('(hover:hover)').matches) sec.addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; anda(); });
+  if (matchMedia('(hover:hover)').matches) sec.addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; anda(); });
 })();
 
 /* ---------- un día con la app: línea de tiempo con horas; avanza sola, y se toca una hora o se desliza ---------- */

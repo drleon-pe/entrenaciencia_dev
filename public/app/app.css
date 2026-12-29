@@ -932,7 +932,7 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
   .demo .escenario{--pie:calc(230px - min(var(--dif,0px),84px)*.3)}
   .demo .rig{--w:min(54vw,calc((var(--libre) - 26px)/2.1072));top:calc(var(--cab) + 18px);translate:-50% calc(min(var(--dif,0px),84px)*.18);transition:none}
   .demo :is(.textos,.riel){translate:0 calc(min(var(--dif,0px),84px)*.36);transition:none}
-  :root{--ve:calc(100svh + var(--dif,0px) - var(--m))}
+  :root{--ve:calc(100svh + min(var(--dif,0px),84px) - var(--m))}
   .resto .dia{border-bottom:calc(var(--dif,0px)*.1) solid transparent}
   .oferta .of,html:not(.est-blanco) .resto .faq{border-bottom:calc(var(--dif,0px)*.35) solid transparent}
   .medicos{min-height:calc(100svh + var(--dif,0px) + var(--hoja,28px));border-top:calc(var(--dif,0px)*.35) solid transparent}
@@ -1276,7 +1276,7 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 .pista-hero .iman{scroll-snap-align:none}
 /* Un día con kinesis, de pie: el título va bajo la barra, el texto cierra abajo y Lucía ocupa lo que queda entre los dos */
 @media (max-width:960px) and (orientation:portrait){
-  .resto .dia{--rl:min(61vw,100svh - 402px,440px);display:flex;flex-direction:column;align-content:normal;box-sizing:border-box;padding-top:calc(var(--cab) - var(--m) + clamp(20px,3.6svh,40px));padding-bottom:calc(var(--hoja) + var(--dif,0px) + clamp(26px,5svh,60px))}
+  .resto .dia{--rl:min(61vw,100svh - 402px,440px);display:flex;flex-direction:column;align-content:normal;box-sizing:border-box;padding-top:calc(var(--cab) - var(--m) + clamp(20px,3.6svh,40px));padding-bottom:calc(var(--hoja) + min(var(--dif,0px),84px) + clamp(26px,5svh,60px))}
   .resto .dia .reloj{width:var(--rl);margin:auto 0 auto max(0px,calc(50% - var(--rl)*.625))} .dia .dia-x{margin-top:0} .dia .dia-t,.dia .dia-x{align-self:stretch} .resto .dia .reloj{align-self:flex-start}
 }
 /* textos al costado: la letra de los títulos, en negrita, con más aire desde la rayita */
@@ -1299,7 +1299,7 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:700px) and (orientation:portrait){.sigue{bottom:calc(13px + env(safe-area-inset-bottom))}}
 @media (max-width:700px) and (orientation:portrait) and (min-height:611px){#inicio .rasgos{translate:0 -11px!important} #inicio .casa h1{translate:0 11px!important}}
 /* con las barras de Safari a la vista, la reserva y el 500+ entran completos */
-@media (max-width:960px) and (orientation:portrait){#reserva.socio{padding-bottom:calc(var(--hoja,28px) + var(--dif,0px))!important}}
+@media (max-width:960px) and (orientation:portrait){#reserva.socio{padding-bottom:calc(var(--hoja,28px) + min(var(--dif,0px),84px))!important}}
 @media (max-width:700px) and (orientation:portrait){.demo .av-n{gap:13px;padding-top:2px} .av-n svg{width:28px;height:63px} .demo .av-n b{font-size:44px} .demo .av-n span{margin-top:4px;font-size:14.5px}}
 @media (min-width:701px) and (max-width:960px) and (orientation:portrait){.demo .p-menu{top:47%}}
 @media (max-width:700px) and (orientation:portrait){.demo .escena h2.largo{font-size:min(5.7vw,25px);line-height:1.08}}
@@ -1315,3 +1315,30 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 .demo .banda .av-n span{display:block;margin-top:5px;font-size:clamp(11px,3vw,21px);line-height:1.2}
 }
 .banda .av-n u{text-decoration:none;color:var(--cian)} @media (max-width:340px){.demo .banda .av-n span{font-size:10.5px;white-space:nowrap} .demo .banda .av-n{gap:0;margin-right:6px}}
+
+/* ---------- miembro fundador: la tarjeta de titanio es la oferta ---------- */
+#reserva.socio{background:radial-gradient(90% 60% at 50% 45%,rgba(66,120,165,.3),transparent 72%),#04070B!important}
+#reserva .so{display:block}
+#reserva .so-t{--l:44%;position:relative;box-sizing:border-box;margin:0 auto;border-radius:30px;color:#0A1118;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .3 0 0 0 0 .36 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Crect width='600' height='800' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E") center/100% 100%,linear-gradient(128deg,#C2CCD6,#E6ECF1 calc(var(--l) - 16%),#fff var(--l),#D5DEE6 calc(var(--l) + 15%),#AEBAC6 calc(var(--l) + 52%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 0 #fff,inset 0 -3px 2px rgba(40,56,74,.35),0 2px 0 #7C8997,0 4px 0 #55616E,0 60px 90px -34px #000,0 0 110px -10px rgba(120,195,245,.5)}
+#reserva .so-k{position:absolute;height:auto;margin:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+#reserva .so h2{color:#0A1118;white-space:normal;line-height:1.04;max-width:9.2em;text-wrap:balance} #reserva .so-l{color:#26323D}
+#reserva .so-p b{color:#0A1118;font-weight:400;text-shadow:0 1px 0 #fff} #reserva .so-p span{color:#26323D}
+#reserva .so .btn{max-width:none;background:linear-gradient(180deg,#1D2834,#06090D 60%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -14px rgba(6,9,13,.75)!important}
+#reserva :is(.so-d,.so-i,.acepta){max-width:none} #reserva .so-d dt{color:#33404D} #reserva .so-d dd{color:#0A1118} #reserva .so-i{color:#26323D;border-color:rgba(10,17,24,.2)} #reserva .acepta{color:#33404D} #reserva .acepta a{color:#0A1118} #reserva #aviso{color:#26323D}
+@media (max-width:960px){#reserva .so-t{padding:clamp(18px,3.6svh,40px) clamp(18px,5.4vw,46px) clamp(16px,3svh,34px)} #reserva .so-k{right:clamp(16px,5vw,46px);top:clamp(16px,3.2svh,38px);width:clamp(42px,13.2vw,100px)} #reserva .so h2{font-size:clamp(21px,6.5vw,46px)} #reserva .so-l{margin-top:clamp(7px,1.6svh,16px)}}
+@media (max-width:700px) and (orientation:portrait){#reserva.socio{padding-inline:14px!important} #reserva .so-l{font-size:min(3.4vw,15px)} #reserva .so-p{gap:10px} #reserva .so-p b{font-size:min(11.4vw,54px)} #reserva .so-p span{font-size:min(2.9vw,13.5px)} #reserva .so-d dt{font-size:min(2.95vw,13px)} #reserva .so-d dd{font-size:min(3.3vw,14px)}}
+@media (min-width:961px){#reserva.socio{padding-bottom:calc(var(--hoja,28px) + 58px)!important}}
+@media (min-width:961px),(max-width:960px) and (max-height:500px) and (orientation:landscape){
+#reserva .so-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto 1fr auto auto auto auto auto;column-gap:clamp(28px,5vw,74px);width:min(1060px,100%);min-height:min(600px,100svh - 212px);padding:clamp(26px,5.4svh,54px) clamp(30px,4.2vw,60px) clamp(24px,4.8svh,48px)}
+#reserva .so-t>*{grid-column:2} #reserva .so h2{grid-column:1;grid-row:1;font-size:clamp(34px,3.5vw,52px)} #reserva .so-l{grid-column:1;grid-row:2;font-size:clamp(15.5px,1.3vw,18.5px)}
+#reserva .so-p{grid-row:4;gap:14px;margin:0 0 clamp(12px,2.2svh,20px)} #reserva .so-p b{font-size:clamp(48px,4.7vw,70px)} #reserva .so-p span{font-size:clamp(12px,1vw,14.5px)}
+#reserva .so .btn{grid-row:5} #reserva #aviso{grid-row:6} #reserva .so-d{grid-row:7;margin-top:clamp(12px,2.6svh,24px)} #reserva .so-d dt{font-size:13px} #reserva .so-d dd{font-size:15px} #reserva .acepta{grid-row:8;margin-top:clamp(9px,2svh,18px)}
+#reserva .so-i{grid-column:1;grid-row:4/9;align-self:end;max-width:22em;margin:0;padding:0;border:0;font-size:clamp(14px,1.15vw,16.5px)}
+#reserva .so-k{top:clamp(24px,5svh,52px);right:clamp(28px,4vw,58px);width:clamp(74px,min(9vw,17svh),132px)}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){#reserva .so-t{min-height:0;border-radius:24px;padding:18px 24px 16px} #reserva .so h2{font-size:25px} #reserva .so-l{font-size:13px} #reserva .so-k{width:52px;top:16px;right:22px} #reserva .so-p{margin:58px 0 9px} #reserva .so-p b{font-size:42px} #reserva .so-p span{font-size:12px} #reserva .so-d{margin-top:10px} #reserva .so-d dt{font-size:11.5px} #reserva .so-d dd{font-size:13px} #reserva .so-i{font-size:12.5px} #reserva .acepta{margin-top:7px;font-size:11px}}
+@media (min-width:1520px){#reserva .so-t{width:min(1240px,100%);min-height:min(700px,100svh - 212px)}}
+@media (min-width:701px) and (max-width:960px) and (min-height:501px){#reserva.socio{padding-inline:calc(50vw - 340px)!important} #reserva .so-p b{font-size:78px} #reserva .so-p span{font-size:17px}}
+@media (max-width:700px) and (orientation:portrait){#reserva .so-p span{white-space:nowrap} #reserva .so-i{font-size:min(3.2vw,14px)}}
+@media (max-width:340px){#reserva .so-t{padding-inline:15px} #reserva .so-p{gap:7px} #reserva .so-p b{font-size:35px} #reserva .so-p span{font-size:9.6px}}
+@media (max-width:700px) and (max-height:600px) and (orientation:portrait){#reserva .so-t{padding-block:14px 12px;translate:0 -8px} #reserva .so .btn{min-height:44px}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){#reserva .so-p{margin-top:30px}}
