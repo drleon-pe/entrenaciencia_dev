@@ -75,6 +75,7 @@ function llegar(id) {
     act = (n + N) % N;
     tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); t.classList.toggle('al', !d); });
     tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === act));
+    tabs[0].parentNode.style.setProperty('--k', act);
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
   };
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
@@ -97,9 +98,6 @@ function llegar(id) {
   ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel', 'scroll', 'keydown'].forEach(e => addEventListener(e, activo, { passive: true }));
   document.addEventListener('visibilitychange', activo);
   contar10();
-  // lo que le puedes decir al coach va cambiando mientras su pestaña está al frente
-  const frase = document.querySelector('.v-chat s'), DICE = ['Acortar entrenamiento', 'Máquina ocupada', 'Tengo una molestia', 'Activar modo viaje']; let q = 0;
-  setInterval(() => { if (document.hidden || act !== 2 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
@@ -580,7 +578,7 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ---------- la barra de arriba no tapa la portada: su fondo aparece al bajar ---------- */
-{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < innerHeight * .12); ver(); addEventListener('scroll', ver, { passive: true }); }
+{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < 20); ver(); addEventListener('scroll', ver, { passive: true }); }
 
 /* ---------- equipo médico: cambia de persona al tocar un área; si nadie toca, avanza solo ---------- */
 (() => {
