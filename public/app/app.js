@@ -67,7 +67,7 @@ function llegar(id) {
     rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
   };
   // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
-  const DESTINO = ['hoy', 'entrenamiento', 'nutricion', 'coach', 'suplementos'];
+  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'aprende'];
   const elegir = n => { ir(n); contar10(); };
   const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
   tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
@@ -88,7 +88,7 @@ function llegar(id) {
   contar10();
   // lo que le puedes decir al coach va cambiando mientras su pestaña está al frente
   const frase = document.querySelector('.v-chat s'), DICE = ['Acortar entrenamiento', 'Máquina ocupada', 'Tengo una molestia', 'Activar modo viaje']; let q = 0;
-  setInterval(() => { if (document.hidden || act !== 3 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
+  setInterval(() => { if (document.hidden || act !== 2 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
