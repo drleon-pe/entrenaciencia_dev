@@ -43,8 +43,19 @@ function contar(el, ms = 700) {
 /* en el iPhone la ventana crece al encogerse la barra de Safari; la escena mide lo mismo siempre */
 let ALTO = () => innerHeight; // alto de la ventana con las barras del navegador a la vista
 { const v = document.createElement('i'), l = document.createElement('i'), R = document.documentElement.style; v.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100svh'; l.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh'; document.body.append(v, l);
-  const mide = () => { const s = v.offsetHeight, m = innerWidth < 961 && innerHeight > 500 ? 1 : 0; R.setProperty('--dif', m * Math.max(0, l.offsetHeight - s) + 'px'); R.setProperty('--mas', m * Math.min(160, Math.max(0, innerHeight - s)) + 'px'); };
-  ALTO = () => v.offsetHeight; mide(); addEventListener('resize', mide); visualViewport?.addEventListener('resize', mide); }
+  // Safari mueve su barra justo entre el hero y Entrenamiento: el ajuste se aplica una sola vez, al quedar quieta la página, y solo en las piezas que lo usan
+  const piezas = document.querySelectorAll('.demo-pista .rig,.demo-pista .textos,.demo-pista .riel'); let dif, mas, espera, dedo = false;
+  const mide = () => {
+    const s = v.offsetHeight, m = innerWidth < 961 && innerHeight > 500 ? 1 : 0, d = m * Math.max(0, l.offsetHeight - s), e = m * Math.min(160, Math.max(0, Math.round(innerHeight - s)));
+    if (d !== dif) R.setProperty('--dif', (dif = d) + 'px');
+    if (e !== mas) { mas = e; piezas.forEach(p => p.style.setProperty('--mas', e + 'px')); }
+  };
+  const luego = () => { clearTimeout(espera); espera = setTimeout(() => { if (dedo) return luego(); espera = 0; mide(); }, 160); };
+  addEventListener('touchstart', () => { dedo = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { dedo = e.touches.length > 0; }, { passive: true }));
+  addEventListener('scroll', () => { if (espera) luego(); }, { passive: true });
+  ALTO = () => v.offsetHeight; mide(); let anchoA = innerWidth;
+  const cambia = () => { if (innerWidth !== anchoA) { anchoA = innerWidth; mide(); } else luego(); };
+  addEventListener('resize', cambia); visualViewport?.addEventListener('resize', cambia); }
 const recorrido = p => p.offsetHeight - p.querySelector('.escenario').offsetHeight;
 const lugar = (p, x) => p.offsetTop + (x + +p.dataset.intro) / (+p.dataset.fin + +p.dataset.intro) * recorrido(p);
 
@@ -173,8 +184,6 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       const cabe = y => y >= 0 && y + o.h <= H && vecinos.every(q => y + o.h + aire <= q.t || y >= q.t + q.h + aire);
       const t = [lim(o.y, 0, H - o.h), 0, H - o.h, ...vecinos.flatMap(q => [q.t - o.h - aire, q.t + q.h + aire])].filter(cabe).sort((m, n) => Math.abs(m - o.y) - Math.abs(n - o.y))[0];
       if (t === undefined) {
-        const sobra = o.pz && vecinos.find(q => !q.pz && q.k.foco.hidden);
-        if (sobra) { sobra.k.fuera = true; puestos.splice(puestos.indexOf(sobra), 1); return ubicar(o); }
         o.k.fuera = true; return;
       }
       o.t = t; puestos.push(o); o.k.el.style.top = (o.pz ? t : t + o.h / 2).toFixed(1) + 'px';
@@ -463,7 +472,11 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 /* ---------- lo que se repite sin fin se detiene fuera de pantalla: menos batería y menos calor en el teléfono ---------- */
 if ('IntersectionObserver' in window) {
   const ojo = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle('quieto', !e.isIntersecting)), { rootMargin: '120px' });
-  document.querySelectorAll('.portada .flexi, .abanico, .marcas').forEach(e => ojo.observe(e));
+  document.querySelectorAll('.marcas').forEach(e => ojo.observe(e));
+  // el hero se queda quieto apenas empieza el scroll: así todo el esfuerzo va al cambio de sección
+  const hero = document.querySelectorAll('.portada .flexi, .abanico'); let q = null;
+  const calla = () => { const n = scrollY > 8; if (n !== q) { q = n; hero.forEach(e => e.classList.toggle('quieto', n)); } };
+  addEventListener('scroll', calla, { passive: true }); calla();
 }
 /* ---------- frenos: cada gesto avanza una pantalla y se detiene encuadrada, de la portada al pie.
    Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
