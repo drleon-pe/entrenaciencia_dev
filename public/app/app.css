@@ -1222,3 +1222,9 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:345px){#inicio .casa .tiendas{gap:7px} #inicio .casa .tiendas a{padding:0 10px 0 8px;gap:7px;font-size:16px}}
 @media (max-width:700px) and (min-height:700px) and (orientation:portrait){#inicio .abanico{-webkit-mask:linear-gradient(#000 60%,transparent 73%)!important;mask:linear-gradient(#000 60%,transparent 73%)!important}}
 @media (max-width:700px) and (min-height:790px) and (orientation:portrait){#inicio .pt{--p:60vw;left:20vw} #inicio .abanico{-webkit-mask:linear-gradient(#000 64%,transparent 77%)!important;mask:linear-gradient(#000 64%,transparent 77%)!important}}
+#inicio .casa .intro p span{color:var(--cian)}
+/* casita: el título y las insignias, un poco más arriba */
+#inicio .casa .intro{position:relative;top:-12px}
+@media (max-width:700px) and (max-height:610px) and (orientation:portrait){#inicio .casa .intro{top:-8px}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){#inicio .casa .intro{top:-4px}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){#inicio .casa .intro{top:-6px}}
