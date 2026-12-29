@@ -67,37 +67,30 @@ function llegar(id) {
   return true;
 }
 
-/* ---------- portada: la barra de la app trae cada teléfono al frente ---------- */
+/* ---------- portada: el scroll pasa las cinco partes de la app, una por gesto; la pantalla, el texto y la cápsula siguen al dedo ---------- */
+const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetHeight - HERO.firstElementChild.offsetHeight; // hasta aquí la portada queda quieta
 (() => {
-  const caja = document.querySelector('.abanico'), tels = [...caja.querySelectorAll('.pt')], tabs = [...document.querySelectorAll('.tabs button')], rasgos = [...document.querySelectorAll('.flexi')], N = tels.length;
-  let act = 0, reloj, x0 = null;
-  const ir = n => {
-    act = (n + N) % N;
-    tels.forEach((t, i) => { const d = (i - act + N + 2) % N - 2; t.style.setProperty('--d', d); t.style.setProperty('--a', Math.abs(d)); t.classList.toggle('al', !d); });
-    tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === act));
-    tabs[0].parentNode.style.setProperty('--k', act);
-    rasgos.forEach((t, i) => t.classList.toggle('on', i === act));
+  const tel = HERO.querySelector('.pt'), pant = [...HERO.querySelectorAll('.hs>div')], tabs = [...HERO.querySelectorAll('.tabs button')], textos = [...HERO.querySelectorAll('.flexi')], capsula = HERO.querySelector('.tabs'), N = pant.length;
+  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'aprende'], lim = x => Math.min(1, Math.max(0, x)), suave = x => { x = lim(x); return x * x * (3 - 2 * x); };
+  // un freno por parte: es el mismo que usa el resto de la página
+  for (let i = 0; i < N; i++) { const el = document.createElement('i'); el.className = 'iman'; el.style.top = `calc(var(--tramo)*${i})`; HERO.append(el); }
+  let act = -1, id = 0, x0 = null;
+  const pinta = () => {
+    id = 0; const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t), q = CALMA ? n : t;
+    pant.forEach((p, i) => {
+      const d = q - i, e = suave((d + 1 - .12) / .76), s = suave((d - .12) / .76); // e: entra; s: sale
+      p.style.visibility = e <= 0 || s >= 1 ? 'hidden' : 'visible'; p.style.transform = `translate3d(${((1 - e) * 101 - s * 32).toFixed(2)}%,0,0)`; p.style.opacity = (1 - s * .7).toFixed(3);
+    });
+    textos.forEach((x, i) => { const d = q - i, v = suave(1 - (Math.abs(d) - .06) * 2.5); x.style.opacity = v.toFixed(3); x.style.visibility = v < .01 ? 'hidden' : 'visible'; x.style.transform = `translate3d(0,${(-d * 46).toFixed(1)}px,0)`; });
+    capsula.style.setProperty('--k', q.toFixed(3));
+    if (n !== act) { act = n; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); textos.forEach((x, i) => x.classList.toggle('on', i === n)); tel.setAttribute('aria-label', tabs[n].getAttribute('aria-label')); }
   };
-  // la barra trae cada pantalla al frente; tocar una pantalla te lleva a su sección
-  const DESTINO = ['entrenamiento', 'nutricion', 'coach', 'suplementos', 'aprende'];
-  const elegir = n => { ir(n); contar10(); };
-  const tocar = i => { elegir(i); location.hash = DESTINO[i]; llegar(DESTINO[i]); };
-  tabs.forEach((t, i) => t.addEventListener('click', () => elegir(i)));
-  tels.forEach((t, i) => {
-    t.tabIndex = 0; t.setAttribute('role', 'link'); t.setAttribute('aria-label', 'Ver ' + tabs[i].textContent.trim());
-    t.addEventListener('click', () => tocar(i)); t.addEventListener('keydown', e => { if (e.key === 'Enter') tocar(i); });
-  });
-  caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  caja.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
-  // tras 10 segundos sin actividad pasa a la siguiente parte; tocar, deslizar, escribir o mover el cursor reinicia la cuenta
-  const contar10 = () => { clearTimeout(reloj); reloj = setTimeout(() => {
-    if (!document.hidden && scrollY < innerHeight * .6) ir(act + 1);
-    contar10();
-  }, 10000); };
-  let ultima = 0; const activo = () => { const t = performance.now(); if (t - ultima > 200) { ultima = t; contar10(); } };
-  ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel', 'scroll', 'keydown'].forEach(e => addEventListener(e, activo, { passive: true }));
-  document.addEventListener('visibilitychange', activo);
-  contar10();
+  const elegir = n => scrollTo({ top: Math.min(N - 1, Math.max(0, n)) * finHero() / (N - 1), behavior: CALMA ? 'instant' : 'smooth' });
+  tabs.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
+  tel.addEventListener('click', () => llegar(DESTINO[act])); tel.addEventListener('keydown', e => { if (e.key === 'Enter') llegar(DESTINO[act]); });
+  tel.addEventListener('touchstart', e => { x0 = e.touches[0]; }, { passive: true });
+  tel.addEventListener('touchend', e => { const f = e.changedTouches[0], d = f.clientX - x0.clientX; if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(f.clientY - x0.clientY) * 1.5) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('scroll', () => { if (!id) id = requestAnimationFrame(pinta); }, { passive: true }); addEventListener('resize', pinta); pinta();
 })();
 
 /* ---------- restaurante: al tocar un plato se llenan los círculos y baja lo que te queda ---------- */
@@ -448,7 +441,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.fin,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
-    return [...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
+    return [...[1, 2, 3, 4].map(i => finHero() / 4 * i), ...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
       ...bloques.map(b => arriba(b) - (parseFloat(getComputedStyle(b).scrollMarginTop) || 0))].sort((a, b) => a - b);
   };
   f.addEventListener('click', e => {
@@ -472,7 +465,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
 (() => {
   const kl = document.querySelector('.cab .kl'); if (!kl) return;
   const punto = kl.querySelector('img'), mide = () => kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
-  const meta = () => Math.min(1, Math.max(0, (scrollY / innerHeight - .04) / .5));
+  const meta = () => Math.min(1, Math.max(0, ((scrollY - finHero()) / innerHeight - .04) / .5));
   let p = meta(), antes = 0, va = 0;
   const pinta = () => kl.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(4));
   const paso = t => {
@@ -489,7 +482,7 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.marcas').forEach(e => ojo.observe(e));
   // el hero se queda quieto apenas empieza el scroll: así todo el esfuerzo va al cambio de sección
   const hero = document.querySelectorAll('.portada .flexi, .abanico'); let q = null;
-  const calla = () => { const n = scrollY > 8; if (n !== q) { q = n; hero.forEach(e => e.classList.toggle('quieto', n)); } };
+  const calla = () => { const n = scrollY > finHero() + 8; if (n !== q) { q = n; hero.forEach(e => e.classList.toggle('quieto', n)); } };
   addEventListener('scroll', calla, { passive: true }); calla();
 }
 /* ---------- frenos: cada gesto avanza una pantalla y se detiene encuadrada, de la portada al pie.
@@ -563,11 +556,11 @@ if ('IntersectionObserver' in window) {
   };
   b.addEventListener('click', () => m.hidden ? abrir() : cerrar());
   // salta directo a la sección, sin recorrer todo lo que hay en medio
-  L.forEach(a => a.addEventListener('click', e => { e.preventDefault(); cerrar(); history.replaceState(null, '', a.hash); llegar(a.hash.slice(1)); }));
+  L.forEach(a => a.addEventListener('click', e => { e.preventDefault(); cerrar(); llegar(a.hash.slice(1)); }));
   // en Safari de iPhone el freno de secciones y la inercia del dedo pueden devolver la página: se sueltan y se insiste hasta quedar arriba
   const logo = document.querySelector('.a-inicio'); let tope = 0;
   const subir = () => {
-    cerrar(); history.replaceState(null, '', '#inicio'); const raiz = document.documentElement, hasta = performance.now() + 450, yo = ++tope;
+    cerrar(); history.replaceState(null, '', location.pathname + location.search); const raiz = document.documentElement, hasta = performance.now() + 450, yo = ++tope;
     raiz.classList.add('al-inicio');
     const fija = () => { if (yo !== tope) return; if (scrollY) scrollTo({ top: 0, behavior: 'instant' }); if (performance.now() < hasta) requestAnimationFrame(fija); else raiz.classList.remove('al-inicio'); };
     fija();
@@ -604,7 +597,7 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ---------- la barra de arriba no tapa la portada: su fondo aparece al bajar ---------- */
-{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < 20); ver(); addEventListener('scroll', ver, { passive: true }); }
+{ const cab = document.querySelector('.cab'), ver = () => cab.classList.toggle('arriba', scrollY < finHero() + 20); ver(); addEventListener('scroll', ver, { passive: true }); }
 
 /* ---------- equipo médico: cambia de persona al tocar un área; si nadie toca, avanza solo ---------- */
 (() => {

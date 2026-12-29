@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/hoy.webp?v=2" imagesrcset="/app/img/hoy-m.webp?v=2 560w, /app/img/hoy.webp?v=2 786w" imagesizes="(max-width:960px) 250px, 290px">
-<link rel="stylesheet" href="/app/app.css?v=274">
+<link rel="stylesheet" href="/app/app.css?v=275">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -44,6 +44,7 @@
 
 <main>
 <!-- ============ PORTADA: presenta la app entera; la barra es la misma de la app ============ -->
+<div class="pista-hero">
 <section class="portada" id="inicio">
   <h1><span class="firma"><span class="gran" aria-label="Kinesis"><i>kinesis</i><b class="es"><img decoding="async" src="/app/img/estela.svg" alt=""></b></span> <span class="por"><u class="x">×</u><img decoding="async" src="/app/img/isotipo.webp" alt="" width="52" height="52"><span>Entrena <em>con Ciencia</em></span></span></span></h1>
   <div class="tabs" role="group" aria-label="Partes de la app">
@@ -60,14 +61,15 @@
     <p class="flexi"><span><b>Que No se te Pase Ninguna Dosis</b> <small>La app te avisa cuando toca</small></span></p>
     <p class="flexi"><span><b>Entiende el Porqué de tu Plan</b> <small>Acompañamiento a lo largo de tu programa</small></span></p>
   </div>
-  <div class="abanico">
-    <div class="pt al" style="--d:0;--a:0"><img decoding="async" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy, con cada ejercicio" width="786" height="1704"></div>
-    <div class="pt" style="--d:1;--a:1"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/nutricion-kcal.webp?v=2"><img decoding="async" src="/app/img/portada-nutricion.webp" srcset="/app/img/portada-nutricion-m.webp 560w, /app/img/portada-nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Calorías, macros y agua del día" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/portada-coach-2.webp"><img decoding="async" src="/app/img/portada-coach-2.webp" srcset="/app/img/portada-coach-2-m.webp 560w, /app/img/portada-coach-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:-2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/hero-aprende.webp" alt="Video del Dr. Gonzalo León" width="786" height="1704"></div>
-  </div>
+  <div class="abanico"><div class="pt al" tabindex="0" role="link" aria-label="Ver Entrenamiento"><div class="hs">
+    <div><img decoding="async" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy, con cada ejercicio" width="786" height="1704"></div>
+    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/nutricion-kcal.webp?v=2"><img decoding="async" src="/app/img/portada-nutricion.webp" srcset="/app/img/portada-nutricion-m.webp 560w, /app/img/portada-nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Calorías, macros y agua del día" width="786" height="1704"></picture></div>
+    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/portada-coach-2.webp"><img decoding="async" src="/app/img/portada-coach-2.webp" srcset="/app/img/portada-coach-2-m.webp 560w, /app/img/portada-coach-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
+    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
+    <div><img decoding="async" src="/app/img/hero-aprende.webp" alt="Video del Dr. Gonzalo León" width="786" height="1704"></div>
+  </div></div></div>
 </section>
+</div>
 
 <!-- ============ RECORRIDO: un teléfono por grupo de funciones; cada parada es una pantalla ============ -->
 <section class="demo-pista" id="entrenamiento" data-fin="2.4" data-paradas="-.35,.3,.9,1.5,2.1" style="--fin:2.75" aria-label="Entrenamiento">
@@ -417,7 +419,7 @@
 <!-- ============ OFERTA: el pase de acceso ============ -->
 <section class="oferta socio" id="reserva" aria-labelledby="t-of">
   <div class="so">
-    <div class="so-obj" aria-hidden="true"><div class="tarjeta"><i class="luz"></i><img src="/app/img/k-oro.svg" alt=""><p><b>Fundador</b><span>Desde 2027</span></p></div></div>
+    <div class="so-obj" aria-hidden="true"><div class="tarjeta"><i class="luz"></i><img src="/app/img/k-noche.svg" alt=""><p><b>Fundador</b><span>Desde 2027</span></p></div></div>
     <div class="so-t">
       <h2 id="t-of">Sé miembro fundador</h2>
       <p class="so-l">Entra primero y ayúdanos a desarrollar la app.</p>
@@ -482,6 +484,6 @@
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Comprar</a></div>
-<script src="/app/app.js?v=274" defer></script>
+<script src="/app/app.js?v=275" defer></script>
 </body>
 </html>
