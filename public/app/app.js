@@ -87,7 +87,7 @@ function llegar(id) {
   document.addEventListener('visibilitychange', activo);
   contar10();
   // lo que le puedes decir al coach va cambiando mientras su pestaña está al frente
-  const frase = document.querySelector('.v-chat s'), DICE = ['Me voy de viaje', 'Me duele el hombro', '¿Qué pido en un restaurante?', 'Me tomé unos tragos, ¿qué hago?']; let q = 0;
+  const frase = document.querySelector('.v-chat s'), DICE = ['Acortar entrenamiento', 'Máquina ocupada', 'Tengo una molestia', 'Activar modo viaje']; let q = 0;
   setInterval(() => { if (document.hidden || act !== 3 || scrollY > innerHeight * .6) return; q = (q + 1) % DICE.length; frase.textContent = DICE[q]; if (!CALMA) { frase.style.animation = 'none'; frase.offsetWidth; frase.style.animation = ''; } }, 2600);
 })();
 
