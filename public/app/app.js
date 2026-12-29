@@ -74,19 +74,20 @@ const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetH
   const DESTINO = ['', 'entrenamiento', 'nutricion', 'coach', 'suplementos', 'aprende'], lim = x => Math.min(1, Math.max(0, x)), suave = x => { x = lim(x); return x * x * (3 - 2 * x); }, pon = (e, k, v) => { if (e[k] !== v) { e[k] = v; if (k[0] === '-') e.style.setProperty(k, v); else e.style[k] = v; } };
   // un freno por parte: es el mismo que usa el resto de la página
   for (let i = 0; i < N; i++) { const el = document.createElement('i'); el.className = 'iman'; el.style.top = `calc(var(--tramo)*${i})`; HERO.append(el); }
-  let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0;
-  const gran = HERO.querySelector('.gran'), por = HERO.querySelector('.por'), intro = HERO.querySelector('.intro'), kl = document.querySelector('.cab .kl'), viaje = { x: 0, y: 0, e: 1 };
-  // mide de dónde sale el logo y a dónde llega
+  let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0, sale = 0, alto = 40;
+  const gran = HERO.querySelector('.gran'), intro = HERO.querySelector('.intro'), kl = document.querySelector('.cab .kl');
+  // el logo y el teléfono no se mueven: mide dónde va el texto de cada pestaña y cuándo el logo pasa bajo la barra
   const mide = () => {
-    const punto = kl.querySelector('img'); kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
-    kl.style.setProperty('--p', 1); kl['--p'] = ''; gran.style.transform = 'none';
-    const a = gran.querySelector('i').getBoundingClientRect(), b = gran.querySelector('img').getBoundingClientRect(), c = kl.querySelector('.a-inicio b').getBoundingClientRect(), d = punto.getBoundingClientRect(), g = gran.getBoundingClientRect(), arriba = HERO.firstElementChild.getBoundingClientRect().top;
+    const punto = kl.querySelector('img'), caja = intro.closest('.rasgos'), p = intro.querySelector('p'); kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
+    intro.style.transform = 'none'; intro.transform = '';
+    const r = caja.getBoundingClientRect(), g = gran.getBoundingClientRect(), arriba = HERO.firstElementChild.getBoundingClientRect().top;
+    caja.style.setProperty('--ti', (p.getBoundingClientRect().top - r.top).toFixed(1) + 'px'); caja.style.setProperty('--ft', getComputedStyle(p).fontSize);
     baja = parseFloat(getComputedStyle(HERO.firstElementChild).getPropertyValue('--baja')) || 0;
-    viaje.e = (d.right - c.left) / (b.right - a.left); viaje.x = c.left - g.left - (a.left - g.left) * viaje.e; viaje.y = d.bottom - (g.top - arriba) - (b.bottom - g.top) * viaje.e;
-    vuela = null; pinta();
+    sale = Math.max(0, g.top - arriba - document.querySelector('.cab').offsetHeight); alto = g.height;
+    pinta();
   };
   const pinta = () => {
-    id = 0; if (scrollY <= 0) fresco = false; else if (!fresco) { fresco = true; mide(); return; } // se mide justo al empezar a bajar: el logo siempre cae en su sitio
+    id = 0; if (scrollY <= 0) fresco = false; else if (!fresco) { fresco = true; mide(); return; } // se mide de nuevo justo al empezar a bajar
     const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t), q = CALMA ? n : t;
     pant.forEach((p, i) => {
       const d = q - i, e = suave((d + 1 - .1) / .8), s = suave((d - .1) / .8), ve = e > 0 && s < 1; // e: entra; s: sale
@@ -95,15 +96,11 @@ const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetH
     });
     textos.forEach((x, i) => {
       const d = q - i, v = suave(1 - (Math.abs(d) - .05) * 2.15), el = i ? x : intro;
-      pon(el, 'opacity', v.toFixed(3)); pon(el, 'visibility', v < .01 ? 'hidden' : 'visible'); if (v >= .01) pon(el, 'transform', `translate3d(0,${(-d * 34).toFixed(1)}px,0)`);
+      pon(el, 'opacity', v.toFixed(3)); pon(el, 'visibility', v < .01 ? 'hidden' : 'visible'); if (v >= .01) pon(el, 'transform', `translate3d(0,${(-d * 14).toFixed(1)}px,0)`);
     });
     pon(capsula, '--k', q.toFixed(3));
-    // el logo viaja de la presentación a la barra de arriba; al llegar toma su lugar el de la barra
-    const l = suave(q / .86), llego = l >= 1; pon(kl, '--p', suave(q / .5).toFixed(4)); // el menú se corre antes de que llegue el logo
-    if (vuela !== !llego) { vuela = !llego; document.documentElement.classList.toggle('vuela', vuela); }
-    const cae = baja ? `translate3d(0,${(baja * (1 - l)).toFixed(1)}px,0)` : ''; pon(tel, 'transform', cae); pon(capsula, 'transform', cae); // el teléfono sube a ocupar el lugar del logo
-    if (!llego) { gran.style.transform = `translate3d(${(viaje.x * l).toFixed(2)}px,${(viaje.y * l).toFixed(2)}px,0) scale(${(1 + (viaje.e - 1) * suave(q / .62)).toFixed(4)})`; }
-    pon(por, 'opacity', suave(1 - q * 3).toFixed(3)); pon(por, 'visibility', q < .333 ? 'visible' : 'hidden');
+    const cae = baja ? `translate3d(0,${baja}px,0)` : ''; pon(tel, 'transform', cae); pon(capsula, 'transform', cae);
+    pon(kl, '--p', suave((scrollY - finHero() - sale) / alto).toFixed(4)); // el logo de la barra se escribe cuando el grande ya pasó por debajo
     if (n !== act) { act = n; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); textos.forEach((x, i) => x.classList.toggle('on', i === n)); tel.setAttribute('aria-label', tabs[n].getAttribute('aria-label')); }
   };
   const elegir = n => scrollTo({ top: Math.min(N - 1, Math.max(0, n)) * finHero() / (N - 1), behavior: CALMA ? 'instant' : 'smooth' });
