@@ -75,10 +75,10 @@ const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetH
   // un freno por parte: es el mismo que usa el resto de la página
   for (let i = 0; i < N; i++) { const el = document.createElement('i'); el.className = 'iman'; el.style.top = `calc(var(--tramo)*${i})`; HERO.append(el); }
   let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0, sale = 0, alto = 40;
-  const gran = HERO.querySelector('.gran'), intro = HERO.querySelector('.intro'), kl = document.querySelector('.cab .kl');
+  const gran = HERO.querySelector('.gran'), intro = HERO.querySelector('.intro p'), kl = document.querySelector('.cab .kl');
   // el logo y el teléfono no se mueven: mide dónde va el texto de cada pestaña y cuándo el logo pasa bajo la barra
   const mide = () => {
-    const punto = kl.querySelector('img'), caja = intro.closest('.rasgos'), p = intro.querySelector('p'); kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
+    const punto = kl.querySelector('img'), caja = intro.closest('.rasgos'), p = intro; kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
     intro.style.transform = 'none'; intro.transform = '';
     const r = caja.getBoundingClientRect(), g = gran.getBoundingClientRect(), arriba = HERO.firstElementChild.getBoundingClientRect().top;
     caja.style.setProperty('--ti', (p.getBoundingClientRect().top - r.top).toFixed(1) + 'px'); caja.style.setProperty('--ft', getComputedStyle(p).fontSize);

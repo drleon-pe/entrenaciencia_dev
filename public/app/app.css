@@ -1232,3 +1232,14 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 #inicio .flexi:not(.casa){position:absolute!important;inset:var(--ti,60%) 0 auto!important;margin:0!important;display:block;text-align:center!important} #inicio .flexi:not(.casa)>span{display:block!important;text-align:center!important;max-width:none!important}
 #inicio .flexi:not(.casa) b{display:block;font:700 var(--ft,24px)/1.18 var(--tit)!important;letter-spacing:-.045em!important;text-wrap:balance} #inicio .flexi:not(.casa) small{display:block;margin:clamp(9px,1.5svh,18px) auto 0!important;text-align:center!important;max-width:none!important;text-wrap:balance}
 #inicio .flexi:not(.casa) b{max-width:15.5em;margin-inline:auto}
+/* las insignias de tiendas quedan fijas en toda la portada: título, frase e insignias */
+#inicio .casa a{pointer-events:auto!important} #inicio .casa .tiendas{--fr1:clamp(13px,3.6vw,16px);margin-top:calc(var(--fr1)*1.4 + clamp(24px,4.2svh,34px))!important}
+@media (max-width:960px){#inicio .flexi:not(.casa) small{font-size:clamp(11.2px,3.55vw,16px)!important;line-height:1.4!important;white-space:nowrap;margin-top:clamp(8px,1.3svh,12px)!important}}
+@media (max-width:700px) and (max-height:610px) and (orientation:portrait){#inicio .casa .tiendas{margin-top:40px!important}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){#inicio .flexi:not(.casa) small{font-size:20px!important;margin-top:14px!important} #inicio .casa .tiendas{margin-top:66px!important}}
+@media (min-width:961px){#inicio .casa .tiendas{margin-top:calc(clamp(16px,1.35vw,24px)*1.45 + clamp(34px,5.6svh,58px))!important} #inicio .flexi:not(.casa) small{font-size:clamp(16px,1.35vw,24px)!important;line-height:1.45!important}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){#inicio .flexi:not(.casa) small{font-size:13.5px!important;margin-top:7px!important} #inicio .casa .tiendas{margin-top:38px!important}}
+@media (max-width:700px) and (min-height:611px) and (orientation:portrait){#inicio .casa .intro{top:0} #inicio .abanico{-webkit-mask:linear-gradient(#000 50%,transparent 63%)!important;mask:linear-gradient(#000 50%,transparent 63%)!important}}
+@media (max-width:700px) and (min-height:700px) and (orientation:portrait){#inicio .abanico{-webkit-mask:linear-gradient(#000 55%,transparent 67%)!important;mask:linear-gradient(#000 55%,transparent 67%)!important}}
+@media (max-width:700px) and (min-height:790px) and (orientation:portrait){#inicio .abanico{-webkit-mask:linear-gradient(#000 60%,transparent 72%)!important;mask:linear-gradient(#000 60%,transparent 72%)!important}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){#inicio .casa .intro{top:10px} #inicio .abanico{-webkit-mask:linear-gradient(#000 55%,transparent 68%)!important;mask:linear-gradient(#000 55%,transparent 68%)!important}}
