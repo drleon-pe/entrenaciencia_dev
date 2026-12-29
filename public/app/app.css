@@ -1023,3 +1023,14 @@ html.calma .fotos img,html.calma .quien>div{transition:none;scale:1;translate:no
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){.demo .escena p.leida{position:static;width:auto;height:auto;margin:.4em 0 0;overflow:visible;clip-path:none;white-space:normal}}
 /* celular bajo: la lupa cede lugar para que la nota de la zona siga a la vista */
 @media (max-width:960px) and (max-height:720px) and (orientation:portrait){.demo .p-lupa{width:calc(var(--col)*.62)}}
+/* hero: cada pestaña dice qué resuelve y, debajo, cómo */
+.portada .flexi small{display:block;margin-top:.15em;font:400 16px/1.4 Poppins,sans-serif;letter-spacing:0;color:#B9CBDD} .portada .flexi b{text-wrap:balance}
+@media (min-width:961px){.portada .flexi b{font-size:clamp(17px,1.5vw,22px);line-height:1.3}}
+@media (max-width:960px){.portada .flexi small{font-size:clamp(13.5px,3.6vw,18px)} .portada .flexi:has(small)>span:last-child b{font-size:clamp(15.5px,4.3vw,23px);line-height:1.25;font-weight:600}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){.portada .flexi:has(small)>span:last-child b{font-size:16px} .portada .flexi small{font-size:13.5px}}
+/* nota al costado de la pantalla: una sola frase, blanca, como texto principal */
+.demo .caja em{margin-top:0;color:#fff;font-weight:500;font-size:1.2em;line-height:1.36;text-wrap:pretty}
+@media (min-width:961px){.demo .caja em{font-size:clamp(16px,1.3vw,22px)} .demo .caja>div{max-width:min(21vw,17em)}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){.demo .p-lupa{width:calc(var(--col)*.7)}}
+@media (min-width:961px){.demo .caja>div{max-width:min(22vw,18em)} .demo .p-prom{top:55%} .demo .p-lupa{top:55%}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){.demo .pz.p-antes{width:calc(var(--col)*.72)}}

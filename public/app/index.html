@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Unbounded:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/app/img/hoy.webp?v=2" imagesrcset="/app/img/hoy-m.webp?v=2 560w, /app/img/hoy.webp?v=2 786w" imagesizes="(max-width:960px) 250px, 290px">
-<link rel="stylesheet" href="/app/app.css?v=268">
+<link rel="stylesheet" href="/app/app.css?v=269">
 <script>document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -44,7 +44,7 @@
 <main>
 <!-- ============ PORTADA: presenta la app entera; la barra es la misma de la app ============ -->
 <section class="portada" id="inicio">
-  <h1><span class="firma"><span class="gran" aria-label="Kinesis"><i>kinesis</i><b class="es"><img decoding="async" src="/app/img/estela.svg" alt=""></b></span> <span class="por"><u class="x">×</u><img decoding="async" src="/app/img/isotipo.webp" alt="" width="52" height="52"><span>Entrena <em>con Ciencia</em></span></span></span> <span class="chico">Todo tu fitness en una aplicación basada en ciencia</span></h1>
+  <h1><span class="firma"><span class="gran" aria-label="Kinesis"><i>kinesis</i><b class="es"><img decoding="async" src="/app/img/estela.svg" alt=""></b></span> <span class="por"><u class="x">×</u><img decoding="async" src="/app/img/isotipo.webp" alt="" width="52" height="52"><span>Entrena <em>con Ciencia</em></span></span></span></h1>
   <div class="tabs" role="group" aria-label="Partes de la app">
     <button type="button" aria-pressed="true" aria-label="Ver Entrenamiento"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg><span>Entrenar</span></button>
     <button type="button" aria-pressed="false" aria-label="Ver Nutrición"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg><span>Nutrición</span></button>
@@ -53,18 +53,18 @@
     <button type="button" aria-pressed="false" aria-label="Ver Aprende"><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 3h15A2.500 2.500 0 0 1 22 5.500v10a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 15.500v-10A2.500 2.500 0 0 1 4.500 3ZM10 7.200v6.600l5.600-3.300ZM7 20h10a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2Z"/></svg><span>Aprende</span></button>
   </div>
   <div class="rasgos">
-    <p class="flexi on"><span class="v-apps" aria-hidden="true"><img decoding="async" src="/app/img/logo-salud.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-health-connect.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-garmin.svg" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-oura.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-strava.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-whoop.webp" alt="" width="40" height="40"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Programas personalizados</b> Con progresión automática y los datos de tu reloj.</span></p>
-    <p class="flexi"><span class="v-voz" aria-hidden="true"><u><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><img decoding="async" src="/app/img/plato.webp" alt="" width="40" height="40"></span><span><b>Cuenta tus calorías en segundos</b> Dictas o escribes lo que comiste, y le tomas una foto.</span></p>
-    <p class="flexi"><span class="v-chat" aria-hidden="true"><svg class="chispa" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><q><s>Acortar entrenamiento</s></q><u><svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="#04121A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></u></span><span><b>Flexibilidad constante en tu programa</b> Le cuentas qué pasa y tu plan se adapta.</span></p>
+    <p class="flexi on"><span class="v-apps" aria-hidden="true"><img decoding="async" src="/app/img/logo-salud.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-health-connect.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-garmin.svg" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-oura.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-strava.webp" alt="" width="40" height="40"><img decoding="async" src="/app/img/logo-whoop.webp" alt="" width="40" height="40"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Nunca más adivines qué hacer en el gimnasio</b> <small>Programas personalizados</small></span></p>
+    <p class="flexi"><span class="v-voz" aria-hidden="true"><u><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></u><i></i><i></i><i></i><i></i><i></i><i></i><i></i><img decoding="async" src="/app/img/plato.webp" alt="" width="40" height="40"></span><span><b>Asegúrate de seguir tu dieta</b> <small>Cuenta tus calorías en segundos</small></span></p>
+    <p class="flexi"><span class="v-chat" aria-hidden="true"><svg class="chispa" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg><q><s>Acortar entrenamiento</s></q><u><svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="#04121A" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></u></span><span><b>Que tu vida cotidiana no te desvíe del plan</b> <small>Ajusta tu programa con nuestro coach</small></span></p>
     <p class="flexi"><span class="v-ios" aria-hidden="true"><img src="/app/img/icono-kinesis.svg" alt="" width="36" height="36"><span><strong>Recordatorio</strong>5 g de creatina en el almuerzo</span><time>ahora</time><em><i>Ya la tomé</i><i>Repetir en 30 min</i></em></span><span><b>Que no se te pase ninguna dosis</b> La app te avisa cuando toca.</span></p>
-    <p class="flexi"><span class="v-equipo" aria-hidden="true"><i style="background-image:url(/app/img/retrato-g.webp)"></i><i style="background-image:url(/app/img/retrato-r.webp)"></i><i style="background-image:url(/app/img/retrato-a.webp)"></i></span><span><b>Entiende el porqué de tu plan</b> Tu equipo médico te lo explica y te ayuda a cambiar tus hábitos.</span></p>
+    <p class="flexi"><span class="v-equipo" aria-hidden="true"><i style="background-image:url(/app/img/retrato-g.webp)"></i><i style="background-image:url(/app/img/retrato-r.webp)"></i><i style="background-image:url(/app/img/retrato-a.webp)"></i></span><span><b>Acompañamiento a lo largo de tu programa</b> <small>Entiende el porqué de tu plan</small></span></p>
   </div>
   <div class="abanico">
     <div class="pt" style="--d:0;--a:0"><img decoding="async" src="/app/img/entrenar.webp" srcset="/app/img/entrenar-m.webp 560w, /app/img/entrenar.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tu semana y la sesión de hoy, con cada ejercicio" width="786" height="1704"></div>
     <div class="pt" style="--d:1;--a:1"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/nutricion-kcal.webp?v=2"><img decoding="async" src="/app/img/portada-nutricion.webp" srcset="/app/img/portada-nutricion-m.webp 560w, /app/img/portada-nutricion.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Calorías, macros y agua del día" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/portada-coach.webp"><img decoding="async" src="/app/img/portada-coach.webp" srcset="/app/img/portada-coach-m.webp 560w, /app/img/portada-coach.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
     <div class="pt" style="--d:-2;--a:2"><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/app/img/hero-suplementos.webp?v=2"><img decoding="async" src="/app/img/suplementos.webp" srcset="/app/img/suplementos-m.webp 560w, /app/img/suplementos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
-    <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/video-r.webp?v=3" alt="Video de la Lic. Rafaela Silva" width="786" height="1704"></div>
+    <div class="pt" style="--d:-1;--a:1"><img decoding="async" src="/app/img/hero-aprende.webp" alt="Video del Dr. Gonzalo León" width="786" height="1704"></div>
   </div>
 </section>
 
@@ -124,12 +124,12 @@
         <img decoding="async" class="luego" data-s="2.1" data-sube="0" data-src="/app/img/maquina.webp" data-srcset="/app/img/maquina-m.webp 560w, /app/img/maquina.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="2.7" data-sube="0" data-src="/app/img/descanso.webp" data-srcset="/app/img/descanso-m.webp 560w, /app/img/descanso.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,0.57" data-r="6.2,49.1,34,5,12"><div><b>Dosis mínima efectiva</b><em>Según tu equipo, tu nivel, tus músculos prioritarios y tu tiempo</em></div></div>
-      <div class="caja" data-v=".67,1.17" data-r="6.25,79.25,32.7,7.25,17"><div><b>72.5 kg en total</b><em>La progresión automática te dice cuánto cargar en cada serie</em></div></div>
-      <div class="caja" data-v="1.27,1.62" data-sin-marco data-r="40.7,38.3,17,9.2"><div><b>Marcas la zona</b><em>Bajamos la carga y cambiamos el ejercicio</em></div></div>
-      <div class="caja" data-v="1.7,2.07" data-sin-marco data-r="32.8,68.2,5.4,2.49,99"><div><b>La cruz marca el cambio</b><em>Ahora vas en máquina y con 25 kg</em></div></div>
-      <div class="caja" data-v="2.15,2.67" data-r="3.2,25,93.6,7.2,20"><div><b>Tu plan sigue igual</b><em>Te mostramos alternativas para el mismo músculo</em></div></div>
-      <div class="caja" data-v="2.75,3.27" data-r="33.6,43,15.3,3.3,99;51.3,43,15.1,3.3,99"><div><b>Empieza solo</b><em>Con el tiempo que recomienda la evidencia científica</em></div></div>
+      <div class="caja" data-v="0.05,0.57" data-r="6.2,49.1,34,5,12"><div><em>Según tu equipo, tu nivel, tus músculos prioritarios y tu tiempo</em></div></div>
+      <div class="caja" data-v=".67,1.17" data-r="6.25,79.25,32.7,7.25,17"><div><em>La progresión automática te dice cuánto cargar en cada serie</em></div></div>
+      <div class="caja" data-v="1.27,1.62" data-sin-marco data-r="40.7,38.3,17,9.2"><div><em>Bajamos la carga y cambiamos el ejercicio</em></div></div>
+      <div class="caja" data-v="1.7,2.07" data-sin-marco data-r="32.8,68.2,5.4,2.49,99"><div><em>Ahora vas en máquina y con 25 kg</em></div></div>
+      <div class="caja" data-v="2.15,2.67" data-r="3.2,25,93.6,7.2,20"><div><em>Te mostramos alternativas para el mismo músculo</em></div></div>
+      <div class="caja" data-v="2.75,3.27" data-r="33.6,43,15.3,3.3,99;51.3,43,15.1,3.3,99"><div><em>Con el tiempo que recomienda la evidencia científica</em></div></div>
     </div></div>
   </div>
 </section>
@@ -177,10 +177,10 @@
         <img decoding="async" class="luego" data-s="2.05" data-sube="0" data-src="/app/img/comida.webp?v=7" data-srcset="/app/img/comida-m.webp?v=7 560w, /app/img/comida.webp?v=7 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="2.55" data-sube="1" data-src="/app/img/ajuste.webp?v=2" data-srcset="/app/img/ajuste-m.webp?v=2 560w, /app/img/ajuste.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,0.55" data-r="3.5,73.7,92.8,10.2,20"><div><b>Tu punto de partida</b><em>Cuántas calorías comer para llegar a tu objetivo</em></div></div>
-      <div class="caja" data-v=".66,1.02" data-r="5,31,80,15,14"><div><b>Habla como siempre</b><em>Dinos qué comiste y tómale una foto</em></div></div>
-      <div class="caja" data-v="2.1,2.52" data-r="19,28.2,37.5,8.2,14"><div><b>610 kcal en este plato</b><em>Las calorías y los macros se calculan solos</em></div></div>
-      <div class="caja" data-v="2.62,3.17" data-r="8,35.6,84,9.6,14"><div><b>De 2,100 a 2,020 kcal</b><em>Revisamos tu peso cada semana. Tú decides si aceptas el cambio</em></div></div>
+      <div class="caja" data-v="0.05,0.55" data-r="3.5,73.7,92.8,10.2,20"><div><em>Cuántas calorías comer para llegar a tu objetivo</em></div></div>
+      <div class="caja" data-v=".66,1.02" data-r="5,31,80,15,14"><div><em>Dinos qué comiste y tómale una foto</em></div></div>
+      <div class="caja" data-v="2.1,2.52" data-r="19,28.2,37.5,8.2,14"><div><em>Las calorías y los macros se calculan solos</em></div></div>
+      <div class="caja" data-v="2.62,3.17" data-r="8,35.6,84,9.6,14"><div><em>Revisamos tu peso cada semana. Tú decides si aceptas el cambio</em></div></div>
     </div></div>
   </div>
 </section>
@@ -228,10 +228,10 @@
         <i class="toque fila" data-t="1.56" style="left:50%;top:50.7%;width:93.9%;height:9.5%"></i>
         <img decoding="async" class="luego" data-s="2.1" data-sube="0" data-src="/app/img/exceso-3.webp" data-srcset="/app/img/exceso-3-m.webp 560w, /app/img/exceso-3.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,.58" data-r="35.4,27.3,29.2,7.2,16"><div><b>Solo cambia lo de hoy</b><em>Acortamos la sesión a los minutos que tienes</em></div></div>
-      <div class="caja" data-v=".67,1.2" data-r="4.8,50.6,90.5,6.4,16"><div><b>Un plan para esos días</b><em>Con el equipo que vas a tener</em></div></div>
-      <div class="caja" data-v="1.52,2.06" data-r="45,27.3,38,6.9"><div><b>Compara antes de pedir</b><em>Te recomendamos qué pedir y ves cuántas calorías te quedan</em></div></div>
-      <div class="caja" data-v="2.15,2.69" data-r="4.7,71.55,90.7,4.4,14"><div><b>Tu proteína no baja</b><em>Ajustamos tu semana si tomaste alcohol o comiste de más</em></div></div>
+      <div class="caja" data-v="0.05,.58" data-r="35.4,27.3,29.2,7.2,16"><div><em>Acortamos la sesión a los minutos que tienes</em></div></div>
+      <div class="caja" data-v=".67,1.2" data-r="4.8,50.6,90.5,6.4,16"><div><em>Con el equipo que vas a tener</em></div></div>
+      <div class="caja" data-v="1.52,2.06" data-r="45,27.3,38,6.9"><div><em>Te recomendamos qué pedir y ves cuántas calorías te quedan</em></div></div>
+      <div class="caja" data-v="2.15,2.69" data-r="4.7,71.55,90.7,4.4,14"><div><em>Ajustamos tu semana si tomaste alcohol o comiste de más</em></div></div>
     </div></div>
   </div>
 </section>
@@ -264,7 +264,7 @@
         <img decoding="async" class="luego" data-s="0.02" data-sube="0" data-src="/app/img/actividad.webp" data-srcset="/app/img/actividad-m.webp 560w, /app/img/actividad.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="0.62" data-sube="0" data-src="/app/img/ranking-musculos.webp" data-srcset="/app/img/ranking-musculos-m.webp 560w, /app/img/ranking-musculos.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v=".68,1.21" data-r="28.5,24.55,68.8,4.3,10"><div><b>61% del camino al Nivel&nbsp;4</b><em>Medimos tu fuerza y tu desempeño en cada ejercicio</em></div></div>
+      <div class="caja" data-v=".68,1.21" data-r="28.5,24.55,68.8,4.3,10"><div><em>Medimos tu fuerza y tu desempeño en cada ejercicio</em></div></div>
     </div></div>
   </div>
 </section>
@@ -306,9 +306,9 @@
         <img decoding="async" class="luego" data-s="0.62" data-sube="1" data-src="/app/img/zonas.webp?v=2" data-srcset="/app/img/zonas-m.webp?v=2 560w, /app/img/zonas.webp?v=2 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <img decoding="async" class="luego" data-s="1.24" data-sube="0" data-src="/app/img/suplemento.webp" data-srcset="/app/img/suplemento-m.webp 560w, /app/img/suplemento.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="">
       </div></div>
-      <div class="caja" data-v="0.05,.58" data-r="51.1,80.3,41.1,5.65,19"><div><b>Te avisamos cuando toca</b><em>Si no puedes, lo pospones 30 minutos</em></div></div>
-      <div class="caja" data-v=".7,1.21" data-sin-marco data-r="7,38,86,22"><div><b>Siempre con receta</b><em>La app no receta ni cambia la dosis</em></div></div>
-      <div class="caja" data-v="1.3,1.83" data-r="5.5,40.2,89,14.6,16"><div><b>29 de 31 días</b><em>Ves tu historial y los días que se te pasaron</em></div></div>
+      <div class="caja" data-v="0.05,.58" data-r="51.1,80.3,41.1,5.65,19"><div><em>Si no puedes, lo pospones 30 minutos</em></div></div>
+      <div class="caja" data-v=".7,1.21" data-sin-marco data-r="7,38,86,22"><div><em>La app no receta ni cambia la dosis</em></div></div>
+      <div class="caja" data-v="1.3,1.83" data-r="5.5,40.2,89,14.6,16"><div><em>Ves tu historial y los días que se te pasaron</em></div></div>
     </div></div>
   </div>
 </section>
@@ -354,10 +354,10 @@
         <img decoding="async" class="luego" data-s="1.6" data-sube="0" data-src="/app/img/video-a.webp?v=3" data-srcset="/app/img/video-a-m.webp?v=3 560w, /app/img/video-a.webp?v=3 786w" sizes="(max-width:960px) 181px, 786px" alt="">
         <i class="toque" data-t=".56" style="left:35%;top:18.5%;width:19%;height:8.8%"></i>
       </div></div>
-      <div class="caja" data-v="0.05,.56" data-r="3.2,13.2,60.5,13.4,16"><div><b>Toca su foto</b><em>Se abre el video que te toca hoy</em></div></div>
-      <div class="caja" data-v=".7,1.08" data-sin-marco data-r="3.6,73.2,92.8,6,16"><div><b>Intensidad y RIR</b><em>Qué tan cerca del límite llevar cada serie</em></div></div>
-      <div class="caja" data-v="1.18,1.56" data-sin-marco data-r="3.6,72.5,92.8,6.5,16"><div><b>Calorías y macronutrientes</b><em>De dónde salen tus números y para qué sirve cada uno</em></div></div>
-      <div class="caja" data-v="1.66,2.06" data-sin-marco data-r="3.6,79,92.8,6.5,16"><div><b>Volver después de un tropiezo</b><em>Cómo retomar tu plan sin culpa</em></div></div>
+      <div class="caja" data-v="0.05,.56" data-r="3.2,13.2,60.5,13.4,16"><div><em>Se abre el video que te toca hoy</em></div></div>
+      <div class="caja" data-v=".7,1.08" data-sin-marco data-r="3.6,73.2,92.8,6,16"><div><em>Qué tan cerca del límite llevar cada serie</em></div></div>
+      <div class="caja" data-v="1.18,1.56" data-sin-marco data-r="3.6,72.5,92.8,6.5,16"><div><em>De dónde salen tus números y para qué sirve cada uno</em></div></div>
+      <div class="caja" data-v="1.66,2.06" data-sin-marco data-r="3.6,79,92.8,6.5,16"><div><em>Cómo retomar tu plan sin culpa</em></div></div>
     </div></div>
   </div>
 </section>
@@ -508,6 +508,6 @@
 
 <a class="sigue" id="sigue" href="#entrenamiento" aria-label="Seguir bajando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 <div class="barra" id="barra"><span class="bp"><b><i data-ph="precio">US$ 20</i></b><em>Tu primer año, un solo pago</em></span><a class="btn btn-s" href="#reserva">Reserva ya</a></div>
-<script src="/app/app.js?v=268" defer></script>
+<script src="/app/app.js?v=269" defer></script>
 </body>
 </html>
