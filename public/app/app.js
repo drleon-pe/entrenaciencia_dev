@@ -221,7 +221,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       o.t = t; puestos.push(o); o.k.el.style.top = (o.pz ? t : t + o.h / 2).toFixed(1) + 'px';
       if (!o.pz) o.k.el.classList.toggle('suelta', Math.abs(t - o.y) > o.h * .5);
     };
-    lista.forEach(ubicar);
+    const dice = o => o.pz && o.k.el.classList.contains('p-dicho') ? 0 : 1; // lo que dice la persona va primero; la respuesta, debajo
+    lista.sort((m, n) => dice(m) - dice(n)).forEach(ubicar);
   };
   let antes = 0; // texto, pantalla y notas se mueven con el mismo reloj: el del scroll
   const escenario = pista.querySelector('.escenario'), textos = pista.querySelector('.textos'); let zPortada = 1, bajaPortada = 0;
@@ -244,7 +245,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     alto = recorrido(pista); paso = escenario.offsetHeight; // no depende de la barra de Safari
     ancho = rig.offsetWidth; cima = pista.offsetTop; izq = rig.offsetLeft; acomodar();
     if (pie && nombre) { // portada: el teléfono entero cabe entre el nombre y la flecha
-      const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = ALTO() - 60;
+      const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = ALTO() - 86; // deja aire para la flecha
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
     imanes.forEach(({ el, x }) => { el.style.top = Math.round(x === null ? 0 : lugar(pista, x) - cima) + 'px'; });
@@ -259,7 +260,10 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     crudo = lim(y / alto) * (FIN + INTRO) - INTRO; meta = crudo;
     entra = lim(1 + y / paso); sale = lim((y - alto) / paso);
     const luz = Math.min(suave(.28, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.06, .56, sale));
-    pon(escenario, 'opacity', +luz.toFixed(3)); pon(escenario, 'visibility', luz < .01 ? 'hidden' : 'visible');
+    // la última escena sube y se apaga con el mismo scroll que trae la tarjeta: un solo movimiento, sin tramo muerto
+    const tras = ultima ? Math.max(0, scrollY - lugar(pista, todas.at(-1)) - 4) : 0, baja = 1 - .75 * lim(tras / (paso * 1.1));
+    if (ultima) pon(escenario, 'transform', tras ? `translate3d(0,${(-tras * .4).toFixed(1)}px,0)` : 'none');
+    pon(escenario, 'opacity', +(luz * baja).toFixed(3)); pon(escenario, 'visibility', luz < .01 ? 'hidden' : 'visible');
     if (s !== null && (entra === 0 || sale === 1) && meta === s) return; // lejos de la vista: nada que pintar
     if (!corriendo) { corriendo = true; requestAnimationFrame(cuadro); }
   };
@@ -612,7 +616,7 @@ if ('IntersectionObserver' in window) {
   const cerrar = foco => { if (m.hidden) return; m.hidden = true; b.setAttribute('aria-expanded', 'false'); if (foco) b.focus(); };
   const abrir = () => {
     // la sección en pantalla; en el resto de la página no se marca ninguna
-    const y = innerHeight * .5, hoy = L.find(a => { const r = blanco(a).getBoundingClientRect(); return r.top < y && r.bottom > y; });
+    const y = innerHeight * .5, hoy = L.filter(a => { const r = blanco(a).getBoundingClientRect(); return r.top < y && r.bottom > y; }).pop();
     L.forEach(a => a === hoy ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     m.hidden = false; b.setAttribute('aria-expanded', 'true');
     m.scrollLeft = hoy ? hoy.offsetLeft - (m.clientWidth - hoy.offsetWidth) / 2 : 0;

@@ -929,9 +929,9 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
 .oferta .of .btn span{font-size:clamp(14px,4.1vw,17px)!important} .oferta .of .of-p{padding-top:6px}
 /* celular: cuando el navegador esconde su barra se abre espacio (--mas); se reparte arriba, al medio y abajo */
 @media (max-width:960px) and (orientation:portrait){
-  .demo .escenario{--pie:calc(230px - var(--dif,0px)*.3)}
-  .demo .rig{--w:min(54vw,calc((var(--libre) - 26px)/2.1072));top:calc(var(--cab) + 18px);translate:-50% calc(var(--dif,0px)*.18);transition:none}
-  .demo :is(.textos,.riel){translate:0 calc(var(--dif,0px)*.36);transition:none}
+  .demo .escenario{--pie:calc(230px - min(var(--dif,0px),84px)*.3)}
+  .demo .rig{--w:min(54vw,calc((var(--libre) - 26px)/2.1072));top:calc(var(--cab) + 18px);translate:-50% calc(min(var(--dif,0px),84px)*.18);transition:none}
+  .demo :is(.textos,.riel){translate:0 calc(min(var(--dif,0px),84px)*.36);transition:none}
   :root{--ve:calc(100svh + var(--dif,0px) - var(--m))}
   .resto .dia{border-bottom:calc(var(--dif,0px)*.1) solid transparent}
   .oferta .of,html:not(.est-blanco) .resto .faq{border-bottom:calc(var(--dif,0px)*.35) solid transparent}
@@ -1040,7 +1040,7 @@ html.calma .fotos img,html.calma .quien>div{transition:none;scale:1;translate:no
 .portada .flexi small{text-wrap:balance}
 /* celular de pie: el teléfono mide lo mismo en todas las secciones y casi lo mismo en todos los celulares; lo que sobra de alto se reparte arriba y abajo */
 @media (max-width:700px) and (orientation:portrait){
-  .demo .demo-pista .escenario{--pie:calc(222px - var(--dif,0px)*.3)}
+  .demo .demo-pista .escenario{--pie:calc(222px - min(var(--dif,0px),84px)*.3)}
   .demo .rig{--w:min(45vw,calc((var(--libre) - 26px)/2.1072));top:calc(var(--cab) + 18px + max(0px,(var(--libre) - 26px - var(--w)*2.1072)/2))}
 }
 @media (max-width:700px) and (max-height:600px) and (orientation:portrait){.demo .demo-pista .escenario{--pie:188px} .demo .escena h2{font-size:21px} .demo .escena p{font-size:13px;line-height:1.36;margin-top:3px}}
@@ -1298,3 +1298,20 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (min-width:1900px) and (min-height:900px){.demo .rig{--w:min(460px,calc((100svh - var(--cab) - 86px)/2.13))}}
 @media (max-width:700px) and (orientation:portrait){.sigue{bottom:calc(13px + env(safe-area-inset-bottom))}}
 @media (max-width:700px) and (orientation:portrait) and (min-height:611px){#inicio .rasgos{translate:0 -11px!important} #inicio .casa h1{translate:0 11px!important}}
+/* con las barras de Safari a la vista, la reserva y el 500+ entran completos */
+@media (max-width:960px) and (orientation:portrait){#reserva.socio{padding-bottom:calc(var(--hoja,28px) + var(--dif,0px))!important}}
+@media (max-width:700px) and (orientation:portrait){.demo .av-n{gap:13px;padding-top:2px} .av-n svg{width:28px;height:63px} .demo .av-n b{font-size:44px} .demo .av-n span{margin-top:4px;font-size:14.5px}}
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait){.demo .p-menu{top:47%}}
+@media (max-width:700px) and (orientation:portrait){.demo .escena h2.largo{font-size:min(5.7vw,25px);line-height:1.08}}
+/* de pie, el 500+ va a la derecha del teléfono, arriba de las revistas */
+.banda .av-n{display:none}
+@media (max-width:960px) and (orientation:portrait){
+.demo .aval .av-n{display:none}
+.demo .banda{top:calc(var(--cab) + (100svh - var(--cab) - var(--pie))*.5);translate:0 -50%}
+.demo .banda .av-n{display:flex;justify-content:center;gap:min(1.6vw,14px);margin:0 14px clamp(22px,4.6svh,52px) calc(var(--x,50vw) + 14px);padding:0}
+.demo .banda .av-n svg{flex:none;width:min(5.4vw,42px);height:min(12.2vw,95px)}
+.demo .banda .av-n p{padding:0;margin:0;text-align:center;white-space:normal}
+.demo .banda .av-n b{font-size:min(8.2vw,66px)}
+.demo .banda .av-n span{display:block;margin-top:5px;font-size:clamp(11px,3vw,21px);line-height:1.2}
+}
+.banda .av-n u{text-decoration:none;color:var(--cian)} @media (max-width:340px){.demo .banda .av-n span{font-size:10.5px;white-space:nowrap} .demo .banda .av-n{gap:0;margin-right:6px}}
