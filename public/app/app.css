@@ -380,7 +380,7 @@ details p{padding:0 60px 22px 0;color:var(--txt2)}
   .demo .demo-pista{height:calc(100svh*(1 + (var(--fin) + .45)*1.35))}
   .demo .nombre,.demo #entrenamiento .nombre,.demo #suplementos .nombre{left:0;right:0;width:auto;top:calc(var(--cab) + 9svh);text-align:center;font-size:min(11.4vw,72px)}
   .demo #entrenamiento .nombre{font-size:min(8.6vw,66px)} .demo #suplementos .nombre{font-size:min(10vw,70px)}
-  .nombre .ju{display:inline-block;transition:opacity .5s,translate .8s cubic-bezier(.16,1,.3,1)} .nombre:not(.ya) .ju{translate:0 30px;opacity:0}
+  .nombre .ju{display:inline-block}
   .halo{inset:6% -30%;background:radial-gradient(closest-side,rgba(var(--luz,35,211,255),.2),transparent)}
   /* teléfono completo a un lado y, en la columna que queda, las notas y piezas del escritorio */
   .demo .rig{--w:min(54vw,calc((var(--libre) - 14px)/2.1072));--col:calc(100vw - var(--w) - 46px);left:calc(16px + var(--w)/2);top:calc(var(--cab) + 8px);translate:-50% 0}
@@ -930,8 +930,8 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
 /* celular: cuando el navegador esconde su barra se abre espacio (--mas); se reparte arriba, al medio y abajo */
 @media (max-width:960px) and (orientation:portrait){
   .demo .escenario{--pie:calc(230px - var(--dif,0px)*.3)}
-  .demo .rig{--w:min(54vw,calc((var(--libre) - 26px)/2.1072));top:calc(var(--cab) + 18px);translate:-50% calc(var(--mas,0px)*.18);transition:translate .7s cubic-bezier(.22,.8,.2,1)}
-  .demo :is(.textos,.riel){translate:0 calc(var(--mas,0px)*.36);transition:translate .7s cubic-bezier(.22,.8,.2,1)}
+  .demo .rig{--w:min(54vw,calc((var(--libre) - 26px)/2.1072));top:calc(var(--cab) + 18px);translate:-50% calc(var(--dif,0px)*.18);transition:none}
+  .demo :is(.textos,.riel){translate:0 calc(var(--dif,0px)*.36);transition:none}
   :root{--ve:calc(100svh + var(--dif,0px) - var(--m))}
   .resto .dia{border-bottom:calc(var(--dif,0px)*.1) solid transparent}
   .oferta .of,html:not(.est-blanco) .resto .faq{border-bottom:calc(var(--dif,0px)*.35) solid transparent}
@@ -1286,3 +1286,15 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:345px){.so-p span{font-size:11.5px;white-space:normal} .horas button{font-size:10px!important;letter-spacing:-.06em!important;padding-inline:0}}
 .dia li p{text-wrap:pretty}
 @media (max-width:960px) and (orientation:portrait){.resto .dia h2{justify-content:center}}
+
+/* la portada queda fija un tramo más y se funde en su sitio con Entrenamiento */
+.pista-hero{height:calc(200svh + var(--tramo)*5);margin-bottom:-100svh;background:none;pointer-events:none} .pista-hero #inicio{pointer-events:auto}
+.demo .caja,.demo .foco{transition:none}
+.demo .caja{transform:translate(calc((1 - var(--v))*14px),-50%)!important} .demo .espejo .caja{transform:translate(calc((var(--v) - 1)*14px),-50%)!important}
+/* la flecha respira: lejos del borde inferior, y el teléfono cede un poco para dejarle su lugar */
+.sigue{bottom:calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:961px){.sigue{bottom:20px} .demo .rig{--w:min(330px,calc((100svh - var(--cab) - 86px)/2.13));top:calc(50% + var(--cab)/2 - 18px)} #inicio{--p:min(29vw,calc((100svh - var(--cab) - 100px)/2.1072),440px);padding-bottom:74px}}
+@media (min-width:961px) and (max-width:1519px){.demo .rig{--w:min(330px,25.5vw,calc((100svh - var(--cab) - 86px)/2.13))}}
+@media (min-width:1900px) and (min-height:900px){.demo .rig{--w:min(460px,calc((100svh - var(--cab) - 86px)/2.13))}}
+@media (max-width:700px) and (orientation:portrait){.sigue{bottom:calc(13px + env(safe-area-inset-bottom))}}
+@media (max-width:700px) and (orientation:portrait) and (min-height:611px){#inicio .rasgos{translate:0 -11px!important} #inicio .casa h1{translate:0 11px!important}}
