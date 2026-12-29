@@ -1342,3 +1342,7 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:340px){#reserva .so-t{padding-inline:15px} #reserva .so-p{gap:7px} #reserva .so-p b{font-size:35px} #reserva .so-p span{font-size:9.6px}}
 @media (max-width:700px) and (max-height:600px) and (orientation:portrait){#reserva .so-t{padding-block:14px 12px;translate:0 -8px} #reserva .so .btn{min-height:44px}}
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){#reserva .so-p{margin-top:30px}}
+/* menos vacío entre la tarjeta de fundador y el cierre */
+@media (max-width:960px) and (min-height:501px) and (orientation:portrait){#reserva.socio{min-height:calc(100svh - var(--m));padding-top:clamp(14px,4.4svh,40px)!important;padding-bottom:clamp(44px,8svh,64px)!important}
+#reserva .so-t{padding-block:clamp(16px,3.9svh,44px) clamp(14px,3.5svh,38px)} #reserva .so-p{margin-block:clamp(10px,2.9svh,28px) clamp(10px,2.5svh,24px)} #reserva .so-d{margin-top:clamp(11px,2.9svh,28px)}}
+@media (max-width:960px) and (orientation:portrait){html:not(.est-blanco) .pie .fin{padding-top:30px}}
