@@ -86,11 +86,12 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
     pinta();
   };
   // la página se queda donde la dejan; la pantalla pasa completa de una pestaña a otra, nunca a medias
-  let va = null, antes = 0, dentro = true;
+  let va = null, vv = 0, antes = 0, dentro = true;
   const sigue = n => {
     const ya = performance.now(), dt = Math.min(48, ya - antes); antes = ya;
     if (va === null || CALMA) return va = n;
-    va += (n - va) * (1 - Math.exp(-dt / 95)); if (Math.abs(n - va) < .004) va = n;
+    for (let q = dt; q > 0; q -= 4) { const h = Math.min(q, 4) / 1000; vv += (81 * (n - va) - 18 * vv) * h; va += vv * h; } // arranca y frena suave
+    if (Math.abs(n - va) < .004 && Math.abs(vv) < .05) { va = n; vv = 0; }
     if (va !== n && !id) id = requestAnimationFrame(pinta);
     return va;
   };
@@ -273,7 +274,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     const dt = Math.min(100, t - (antes || t - 16)); antes = t;
     if (s === null) { s = meta; sc = crudo; }
     // sigue al scroll con velocidad pareja: aunque el gesto sea brusco, cada cambio se ve completo
-    const seguir = (v, f) => { const d = f - v, tope = Math.max(1.35, Math.abs(d) * 2.8) * dt / 1000; return Math.abs(d) < .0006 ? f : v + lim(d * (1 - Math.exp(-dt / 90)), -tope, tope); };
+    const seguir = (v, f) => { const d = f - v, tope = Math.max(.95, Math.abs(d) * 2.4) * dt / 1000; return Math.abs(d) < .0006 ? f : v + lim(d * (1 - Math.exp(-dt / 125)), -tope, tope); };
     sc = seguir(sc, crudo); s = seguir(s, meta);
     pintar();
     if (s !== meta || sc !== crudo) requestAnimationFrame(cuadro); else { corriendo = false; antes = 0; }
@@ -550,7 +551,7 @@ if ('IntersectionObserver' in window) {
   const rodar = t => {
     if (destino === null) return;
     let dt = Math.min(.05, (t - reloj) / 1000 || .016); reloj = t;
-    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); vel += (92 * (destino - pos) - 19.2 * vel) * h; pos += vel * h; }
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); vel += (54 * (destino - pos) - 14.7 * vel) * h; pos += vel * h; }
     if (Math.abs(destino - pos) < .5 && Math.abs(vel) < 12) { scrollTo({ top: destino, behavior: 'instant' }); destino = null; return; }
     scrollTo({ top: pos, behavior: 'instant' }); requestAnimationFrame(rodar);
   };
@@ -582,9 +583,9 @@ if ('IntersectionObserver' in window) {
   let calma; addEventListener('scroll', () => { clearTimeout(calma); calma = setTimeout(() => { if (dedo || destino !== null || scrollY <= 0 || scrollY > finHero() + 1) return; const y = PORTADA.act * finHero() / PORTADA.ult; if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' }); }, 220); }, { passive: true });
   let hasta = 0, ultimo = 0, suma = 0, dir = 0, hecho = false, hist = [], crece = 0;
   const paso = d => {
-    if (destino === null && scrollY <= finHero() + 1) { if (d > 0 || PORTADA.act) { hasta = performance.now() + 520; avanza(d); } return; }
+    if (destino === null && scrollY <= finHero() + 1) { if (d > 0 || PORTADA.act) { hasta = performance.now() + 760; avanza(d); } return; }
     const y = destino ?? scrollY, P = puntos(), n = d > 0 ? P.find(p => p > y + 4) : P.filter(p => p < y - 4).pop();
-    if (n === undefined) return; hasta = performance.now() + 520; ir(n);
+    if (n === undefined) return; hasta = performance.now() + 760; ir(n);
   };
   // de miembro fundador hacia abajo se lee con scroll normal
   const libre = d => { const y = destino ?? scrollY, o = of.getBoundingClientRect().top + scrollY - cabeza(); return d > 0 ? y >= o : y > o + 4; };
@@ -690,19 +691,6 @@ if ('IntersectionObserver' in window) {
   const fin = document.querySelector('.pie .fin'), P = [fin.querySelector('.fin-t'), fin.querySelector('.fin-tel')], pie = matchMedia('(max-width:960px) and (min-height:501px) and (orientation:portrait)');
   let id = 0, antes = '';
   const pinta = () => { id = 0; const u = pie.matches ? Math.max(0, Math.min(1, ((innerHeight - fin.getBoundingClientRect().top) / innerHeight - .2) / .2)) : 1, o = (u * u * (3 - 2 * u)).toFixed(3); if (o !== antes) { antes = o; P.forEach(e => { e.style.opacity = o; e.style.pointerEvents = o < .3 ? 'none' : ''; }); } };
-  const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
-  addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
-})();
-
-/* ---------- avance: un tramo por sección, se llena con el scroll; solo se ve dentro de las secciones ---------- */
-(() => {
-  const T = [...document.querySelectorAll('.avance i')], S = [...document.querySelectorAll('.demo-pista')], fin = document.getElementById('reserva'); const caja = document.querySelector('.avance'), antes = []; let id = 0, esta = false;
-  const pinta = () => {
-    id = 0; const y = scrollY + 1, fuera = [];
-    S.forEach((s, i) => { const a = s.offsetTop, b = i < S.length - 1 ? S[i + 1].offsetTop : fin.getBoundingClientRect().top + scrollY - innerHeight * .2; fuera.push(Math.max(0, Math.min(1, (y - a) / (b - a))).toFixed(3)); });
-    const d = y > S[0].offsetTop - innerHeight * .25 && fin.getBoundingClientRect().top > innerHeight * .45; if (d !== esta) { esta = d; caja.classList.toggle('dentro', d); }
-    fuera.forEach((v, i) => { if (v !== antes[i]) { antes[i] = v; T[i].style.setProperty('--p', v); } });
-  };
   const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
 })();
