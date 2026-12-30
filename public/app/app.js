@@ -290,7 +290,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     if (trio) { // los tres especialistas toman el lugar del teléfono; entran uno tras otro con el scroll
       // uno sale del todo antes de que entre el otro: nunca se ven encimados
       const u = escenas[1], f = 1 - suave(u.b - .26, u.b - .1, s), t = lim((s - u.a - .02) / .26), va = 1 - suave(u.a - .12, u.a + .01, s), ve = suave(u.b - .1, u.b + .04, s); pon(campo, 'opacity', +Math.max(va, ve).toFixed(3)); pon(trio, 'visibility', t > 0 && f > .01 ? 'visible' : 'hidden');
-      trioT.forEach((e, i) => { const o = [.2, 0, .34][i], v = suave(o, o + .6, t); pon(e, 'opacity', +(v * f).toFixed(3)); pon(e, 'transform', `translate3d(0,${((1 - v) * 34 - (1 - f) * 20).toFixed(1)}px,0)`); });
+      trioT.forEach((e, i) => { const o = [.14, 0, .28][i], v = suave(o, o + .66, t); pon(e, 'opacity', +(v * f).toFixed(3)); pon(e, 'transform', `translate3d(0,${((1 - v) * 34 - (1 - f) * 20).toFixed(1)}px,0)`); });
     }
     if (banda) { // va con la última escena; su rótulo empieza donde termina el teléfono
       const u = escenas.at(-1).el.style, ve = +u.opacity > .02; pon(banda, 'opacity', u.opacity); pon(banda, 'visibility', u.visibility);
