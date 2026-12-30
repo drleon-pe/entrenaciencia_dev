@@ -1,25 +1,37 @@
 import type { NextConfig } from "next";
 
+// Cabeceras de seguridad para todo el sitio.
+const seguridad = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: '/:path*', headers: seguridad }];
+  },
+
   // Keep heavy browser packages out of the webpack bundle — loaded at runtime
   // by the Node.js API routes that need them.
   serverExternalPackages: ['playwright', 'puppeteer-core', '@sparticuz/chromium'],
 
-  // Landing del curso (sitio estático en public/neurociencia/, copiado con scripts/sync-vsl.sh).
-  // /neurociencia sirve su index.html, que manda a la versión de celular o escritorio.
   async rewrites() {
     return [
-      { source: '/neurociencia', destination: '/neurociencia/index.html' },
-      // Landing de la app Kinesis (sitio estático en public/kinesis/).
+      // Kinesis es la página principal (sitio estático en public/kinesis/). La portada anterior está en la rama respaldo-pagina-principal.
+      { source: '/', destination: '/kinesis/index.html' },
       { source: '/kinesis', destination: '/kinesis/index.html' },
     ];
   },
-  // La dirección anterior /vsl sigue funcionando: redirige a /neurociencia (anuncios y links ya compartidos).
+  // Suspendidas el 30 dic 2026: por ahora solo está Kinesis. Son redirecciones temporales para poder reabrirlas.
+  // Los archivos siguen en el repo y en la rama respaldo-pagina-principal. Quedan abiertas las políticas del curso y las guías PDF.
   async redirects() {
     return [
-      { source: '/vsl', destination: '/neurociencia', permanent: true },
-      { source: '/vsl/:path*', destination: '/neurociencia/:path*', permanent: true },
-    ];
+      '/vsl', '/vsl/:path*', '/neurociencia', '/calculadora',
+      '/neurociencia/:p(index|landing|landing-movil|landing-escritorio|prueba-formato|pago|pago-movil|pago-escritorio|gracias).html',
+    ].map((source) => ({ source, destination: '/', permanent: false }));
   },
 };
 

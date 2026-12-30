@@ -332,9 +332,7 @@ export default function CalculatorWizard() {
 
                 submittedRef.current = true;
                 fireConversionEvent('CompleteRegistration', 'CompleteRegistration', 'calculator_complete', {
-                  content_name: 'Calculadora',
-                  goal: form.goal,
-                  calories: result.calories,
+                  content_name: 'Calculadora', // el objetivo y las calorías son datos de salud: no van a los píxeles
                 });
                 setSubmitted(true);
               } catch {
@@ -705,7 +703,7 @@ function IntroStep({ onNext }: { onNext: () => void }) {
 
       <p className="text-sm mb-8" style={{ color: '#ffffff' }}>
         ¿Quieres entender la ciencia detrás de la pérdida de peso?{' '}
-        <Link href="/#recursos" className="font-bold underline" style={{ color: '#23D3FF' }}>
+        <Link href="/guiaperderpeso" prefetch={false} className="font-bold underline" style={{ color: '#23D3FF' }}>
           Descarga nuestra guía aquí
         </Link>
         .

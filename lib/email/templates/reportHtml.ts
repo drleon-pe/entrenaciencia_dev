@@ -8,6 +8,7 @@ import {
   WEEKLY_GOAL_PCT,
   LOSS_GOALS,
 } from '@/lib/calorieCalculator';
+import { escaparHtml } from '@/lib/entrada';
 import type { ReportProps } from './sections';
 
 /* ── Fonts (loaded once at module init, embedded as base64) ──────────── */
@@ -133,6 +134,7 @@ export function buildReportHtml({ name, inputs, result }: ReportProps): string {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'">
 <title>Reporte Personalizado — Entrena con Ciencia</title>
 <style>
   @font-face { font-family: 'Poppins'; font-weight: 200; font-display: block; src: url('data:font/ttf;base64,${F.xl}') format('truetype'); }
@@ -283,7 +285,7 @@ export function buildReportHtml({ name, inputs, result }: ReportProps): string {
   <div class="card"></div>
 
   <!-- Greeting -->
-  <div class="t f-h12" style="left:197.52px;top:272.21px;">Hola, ${name}.</div>
+  <div class="t f-h12" style="left:197.52px;top:272.21px;">Hola, ${escaparHtml(name)}.</div>
 
   <!-- Goal pill -->
   <div class="goal-pill"></div>

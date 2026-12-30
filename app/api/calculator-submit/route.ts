@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { sendCalculatorReport } from '@/lib/email/send';
+import { CALCULADORA_ACTIVA, correo, leerJson, reporteSeguro, texto } from '@/lib/entrada';
 
 export const runtime = 'nodejs';
 
@@ -12,33 +13,36 @@ function calorieBracket(cal: number): string {
 }
 
 export async function POST(req: Request) {
-  const payload = await req.json().catch(() => null);
+  if (!CALCULADORA_ACTIVA) return NextResponse.json({ ok: false, error: 'suspendida' }, { status: 410 });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const payload = (await leerJson(req)) as Record<string, any> | null;
+  const name = texto(payload?.name, 80);
+  const email = correo(payload?.email);
 
-  if (
-    !payload ||
-    typeof payload.email !== 'string' ||
-    typeof payload.name !== 'string' ||
-    !payload.email.trim() ||
-    !payload.name.trim()
-  ) {
+  if (!payload || !name || !email) {
     return NextResponse.json({ ok: false, error: 'invalid_payload' }, { status: 400 });
   }
 
-  const { inputs, result, obstacle, name, email, flags, warnings } = payload;
+  const { flags } = payload;
+  // Si los datos no son válidos se guarda el contacto, pero no se calcula ni se envía nada.
+  const reporte = reporteSeguro(payload.inputs);
+  const inputs = reporte?.inputs, result = reporte?.result;
+  const obstacle = texto(payload.obstacle, 200);
+  const warnings = Array.isArray(payload.warnings) ? payload.warnings.map((w) => texto(w, 40)).filter(Boolean).slice(0, 12) : null;
 
   const tracking = {
-    anonymous_id:             payload.anonymous_id ?? null,
-    session_id:               payload.session_id ?? null,
-    utm_source:               payload.utm_source ?? null,
-    utm_medium:               payload.utm_medium ?? null,
-    utm_campaign:             payload.utm_campaign ?? null,
-    utm_content:              payload.utm_content ?? null,
-    utm_term:                 payload.utm_term ?? null,
-    first_touch_utm_source:   payload.first_touch_utm_source ?? null,
-    first_touch_utm_medium:   payload.first_touch_utm_medium ?? null,
-    first_touch_utm_campaign: payload.first_touch_utm_campaign ?? null,
-    first_touch_utm_content:  payload.first_touch_utm_content ?? null,
-    first_touch_utm_term:     payload.first_touch_utm_term ?? null,
+    anonymous_id:             texto(payload.anonymous_id, 200),
+    session_id:               texto(payload.session_id, 200),
+    utm_source:               texto(payload.utm_source, 200),
+    utm_medium:               texto(payload.utm_medium, 200),
+    utm_campaign:             texto(payload.utm_campaign, 200),
+    utm_content:              texto(payload.utm_content, 200),
+    utm_term:                 texto(payload.utm_term, 200),
+    first_touch_utm_source:   texto(payload.first_touch_utm_source, 200),
+    first_touch_utm_medium:   texto(payload.first_touch_utm_medium, 200),
+    first_touch_utm_campaign: texto(payload.first_touch_utm_campaign, 200),
+    first_touch_utm_content:  texto(payload.first_touch_utm_content, 200),
+    first_touch_utm_term:     texto(payload.first_touch_utm_term, 200),
   };
 
   const [submissionResult, leadResult] = await Promise.all([
@@ -61,14 +65,14 @@ export async function POST(req: Request) {
       carbs_g:                  result?.carbs ?? null,
       fat_g:                    result?.fat ?? null,
       obstacle:                 obstacle ?? null,
-      warnings:                 Array.isArray(warnings) ? warnings : null,
-      flag_medical:             flags?.medical ?? false,
-      flag_medications:         flags?.medications ?? false,
-      flag_weight_change:       flags?.weightChange ?? false,
-      flag_eating_control:      flags?.eatingControl ?? false,
-      flag_pregnancy_lactation: flags?.pregnancyLactation ?? false,
-      flag_restrictive_diet:    flags?.restrictiveDiet ?? false,
-      disclaimer_accepted:      flags?.disclaimerAccepted ?? false,
+      warnings:                 warnings,
+      flag_medical:             flags?.medical === true,
+      flag_medications:         flags?.medications === true,
+      flag_weight_change:       flags?.weightChange === true,
+      flag_eating_control:      flags?.eatingControl === true,
+      flag_pregnancy_lactation: flags?.pregnancyLactation === true,
+      flag_restrictive_diet:    flags?.restrictiveDiet === true,
+      disclaimer_accepted:      flags?.disclaimerAccepted === true,
       ...tracking,
     }),
 

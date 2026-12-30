@@ -1,7 +1,9 @@
+import { CALCULADORA_ACTIVA } from '@/lib/entrada';
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
 export async function POST(req: Request) {
+  if (!CALCULADORA_ACTIVA) return NextResponse.json({ ok: false, error: 'suspendida' }, { status: 410 });
   const payload = await req.json().catch(() => null);
   if (!payload?.wizard_session_id) {
     return NextResponse.json({ ok: false, error: 'missing_wizard_session_id' }, { status: 400 });

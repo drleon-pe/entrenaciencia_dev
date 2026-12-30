@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
+import { correo, leerJson, texto } from '@/lib/entrada';
 
 // Listas donde cada correo puede inscribirse una sola vez.
 const UNA_VEZ = new Set(['Lista de espera ECC', 'Lista de espera Kinesis']);
@@ -30,12 +31,28 @@ function paisDeConexion(req: NextRequest): { pais: string; pais_codigo: string }
   return { pais, pais_codigo: codigo };
 }
 
-export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const { name, email, whatsapp, source, survey } = body;
+// Solo pasan los datos conocidos de cada formulario, con largo máximo.
+function limpiarSurvey(v: unknown): Record<string, unknown> | null {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const s = v as Record<string, unknown>, o: Record<string, unknown> = {};
+  for (const k of ['producto', 'pais', 'pais_codigo', 'pagina', 'fecha']) { const t = texto(s[k], 120); if (t) o[k] = t; }
+  if (s.consentimiento === true) o.consentimiento = true;
+  return Object.keys(o).length ? o : null;
+}
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+export async function POST(req: NextRequest) {
+  const body = await leerJson(req);
+  const email = correo(body?.email);
+  if (!body || !email) {
     return NextResponse.json({ error: 'Email inválido' }, { status: 400 });
+  }
+  const name = texto(body.name, 80), whatsapp = texto(body.whatsapp, 30), source = texto(body.source, 80);
+  const esKinesis = source === 'Lista de espera Kinesis', esLista = !!source && UNA_VEZ.has(source);
+  const survey = limpiarSurvey(body.survey);
+  // Trampa para bots: el campo "empresa" no se ve; una persona nunca lo llena.
+  if (texto(body.empresa, 200)) return NextResponse.json({ ok: true, downloadUrl: null });
+  if (esLista && survey?.consentimiento !== true) {
+    return NextResponse.json({ error: 'falta_consentimiento' }, { status: 400 });
   }
 
   // La clave anónima no puede leer leads; la verificación usa la de servicio (solo en el servidor).
@@ -57,31 +74,31 @@ export async function POST(req: NextRequest) {
   }
 
   const { error } = await supabase.from('leads').insert({
-    name:                     name ?? null,
+    name:                     name,
     email,
-    whatsapp:                 whatsapp ?? null,
-    whatsapp_country_code:    extractCountryCode(whatsapp ?? null),
-    source:                   source ?? null,
+    whatsapp:                 whatsapp,
+    whatsapp_country_code:    extractCountryCode(whatsapp),
+    source:                   source,
     // Si el formulario no preguntó el país, se completa con el de la conexión.
-    survey:                   source === 'Lista de espera Kinesis' ? { ...survey, ...paisDeConexion(req) } : (survey ?? null),
-    anonymous_id:             body.anonymous_id ?? null,
-    session_id:               body.session_id ?? null,
-    utm_source:               body.utm_source ?? null,
-    utm_medium:               body.utm_medium ?? null,
-    utm_campaign:             body.utm_campaign ?? null,
-    utm_content:              body.utm_content ?? null,
-    utm_term:                 body.utm_term ?? null,
-    first_touch_utm_source:   body.first_touch_utm_source ?? null,
-    first_touch_utm_medium:   body.first_touch_utm_medium ?? null,
-    first_touch_utm_campaign: body.first_touch_utm_campaign ?? null,
-    first_touch_utm_content:  body.first_touch_utm_content ?? null,
-    first_touch_utm_term:     body.first_touch_utm_term ?? null,
+    survey:                   esKinesis ? { ...survey, ...paisDeConexion(req) } : survey,
+    anonymous_id:             texto(body.anonymous_id, 200),
+    session_id:               texto(body.session_id, 200),
+    utm_source:               texto(body.utm_source, 200),
+    utm_medium:               texto(body.utm_medium, 200),
+    utm_campaign:             texto(body.utm_campaign, 200),
+    utm_content:              texto(body.utm_content, 200),
+    utm_term:                 texto(body.utm_term, 200),
+    first_touch_utm_source:   texto(body.first_touch_utm_source, 200),
+    first_touch_utm_medium:   texto(body.first_touch_utm_medium, 200),
+    first_touch_utm_campaign: texto(body.first_touch_utm_campaign, 200),
+    first_touch_utm_content:  texto(body.first_touch_utm_content, 200),
+    first_touch_utm_term:     texto(body.first_touch_utm_term, 200),
   });
 
   if (error) {
     console.error('Supabase insert error:', error.message);
-    // En la lista de Kinesis no hay nada que descargar: si no se guardó, la persona tiene que saberlo.
-    if (source === 'Lista de espera Kinesis') {
+    // En las listas de espera no hay nada que descargar: si no se guardó, la persona tiene que saberlo.
+    if (esLista) {
       return NextResponse.json({ error: 'no_guardado' }, { status: 500 });
     }
     // Don't block the user — return the download URL even if lead capture fails.

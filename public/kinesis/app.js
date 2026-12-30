@@ -79,7 +79,7 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
   // un freno por parte: es el mismo que usa el resto de la página
   for (let i = 0; i < N; i++) { const el = document.createElement('i'); el.className = 'iman'; el.style.top = `calc(var(--tramo)*${i})`; HERO.append(el); }
   let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0, alza = 0;
-  const escena = HERO.firstElementChild, intro = HERO.querySelector('.intro p'), rasgos = HERO.querySelector('.rasgos'), kl = document.querySelector('.cab .kl');
+  const escena = HERO.firstElementChild, intro = HERO.querySelector('.intro h1'), rasgos = HERO.querySelector('.rasgos'), kl = document.querySelector('.cab .kl');
   // el logo y el teléfono no se mueven: mide dónde va el texto de cada pestaña y cuándo el logo pasa bajo la barra
   const mide = () => {
     const punto = kl.querySelector('img'), caja = intro.closest('.rasgos'), p = intro; kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
@@ -131,7 +131,7 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
     const cae = baja ? `translate3d(0,${baja}px,0)` : '';
     pon(tel, 'transform', viaja ? 'perspective(1400px) ' + PUENTE.css(k, D.x, D.y - baja, D.w) : (giro ? 'perspective(1200px) ' : '') + cae + (giro ? ` rotateY(${giro.toFixed(2)}deg)` : ''));
     // el texto sube y la cápsula se aparta mientras el teléfono viaja; Entrenamiento ya está debajo, nunca queda negro
-    const va = viaja ? suave(k / .6) : 0; pon(capsula, 'transform', baja + alza || va ? `translate3d(${(-va * 46).toFixed(1)}px,${baja + alza}px,0)` : ''); const lee = viaja ? 1 - suave(k / .24) : 1; pon(rasgos, 'opacity', lee.toFixed(3)); pon(capsula, 'opacity', lee === 1 ? '' : lee.toFixed(3)); pon(rasgos, 'transform', va ? `translate3d(0,${(-va * 64).toFixed(1)}px,0)` : '');
+    const ida = viaja ? suave(k / .6) : 0; pon(capsula, 'transform', baja + alza || ida ? `translate3d(${(-ida * 46).toFixed(1)}px,${baja + alza}px,0)` : ''); const lee = viaja ? 1 - suave(k / .24) : 1; pon(rasgos, 'opacity', lee.toFixed(3)); pon(capsula, 'opacity', lee === 1 ? '' : lee.toFixed(3)); pon(rasgos, 'transform', ida ? `translate3d(0,${(-ida * 64).toFixed(1)}px,0)` : '');
     const luz = 1 - suave((k - .16) / .38);
     pon(escena, 'opacity', luz.toFixed(3)); pon(escena, 'visibility', luz < .01 ? 'hidden' : 'visible');
     pon(kl, '--p', suave((k - .22) / .4).toFixed(4)); // el logo de la barra se escribe mientras el grande se va
@@ -497,7 +497,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 /* ---------- lista de espera: nombre y correo; el país lo pone el servidor según la conexión. Se guarda en Supabase (tabla leads) por /api/subscribe, igual que la del curso ---------- */
 (() => {
   const D = document.getElementById('lista'), form = D.querySelector('form'), fin = D.querySelector('.li-fin'), err = D.querySelector('.li-e'), b = form.querySelector('.btn'), dice = b.querySelector('span');
-  const abre = () => { if (D.open) return; form.hidden = false; fin.hidden = true; err.hidden = true; D.showModal(); document.documentElement.classList.add('con-lista'); };
+  const abre = () => { if (D.open) return; form.hidden = false; fin.hidden = true; err.hidden = true; D.showModal(); document.documentElement.classList.add('con-lista'); window.kinesisEvento?.('lista_abre'); };
   document.querySelectorAll('[data-lista]').forEach(x => x.addEventListener('click', abre));
   D.addEventListener('close', () => document.documentElement.classList.remove('con-lista'));
   D.addEventListener('click', e => { if (e.target === D || e.target.closest('.li-x,.li-cierra')) D.close(); });
@@ -512,7 +512,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     if (falta.length) { avisa('Falta ' + falta.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.'); form.querySelector('[aria-invalid=true]').focus(); return; }
     b.disabled = true; dice.textContent = 'Enviando…';
     const q = new URLSearchParams(location.search), u = guardado('_utm', sessionStorage), p = guardado('_utm_first'), datos = {
-      name: nombre, email: correo, source: 'Lista de espera Kinesis', survey: { producto: 'kinesis', consentimiento: true, pagina: location.pathname, fecha: new Date().toISOString() },
+      name: nombre, email: correo, empresa: f.empresa.value, source: 'Lista de espera Kinesis', survey: { producto: 'kinesis', consentimiento: true, pagina: location.pathname, fecha: new Date().toISOString() },
       anonymous_id: id('_aid'), session_id: id('_sid')
     };
     for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) { datos[k] = q.get(k) || u[k] || null; datos['first_touch_' + k] = p[k] || datos[k]; }
@@ -524,6 +524,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       else {
         // el servidor cuenta los registros: dice si alcanzó uno de los 100 cupos; si no pudo contar, no se promete nada
         const { cupo } = r.json ? await r.json().catch(() => ({})) : { cupo: !/[?&]lleno/.test(location.search) };
+        window.kinesisEvento?.('lista_espera', cupo === true ? 'cupo' : cupo === false ? 'espera' : 'sin confirmar');
         const [t, a, z] = document.documentElement.classList.contains('cerrada') ? ['Estás en lista de espera', 'Te escribiremos a', 'cuando salga la app.'] : cupo === true ? ['Tu cupo está reservado', 'El 1 de febrero te escribiremos a', 'para que empieces tu mes gratis y entres al grupo de WhatsApp.']
           : cupo === false ? ['Estás en lista de espera', 'Los 100 cupos ya se llenaron. Te escribiremos a', 'si se libera uno y cuando salga la app.']
           : ['Ya estás en la lista', 'Te escribiremos a', 'para confirmarte si alcanzaste uno de los 100 cupos.'];
@@ -593,7 +594,7 @@ if ('IntersectionObserver' in window) {
   const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia'), of = document.querySelector('.oferta'), rec = document.getElementById('entrenamiento');
   const cabeza = () => (parseFloat(getComputedStyle(of).scrollMarginTop) || 0) + 2;
   const ver = () => raiz.classList.toggle('imantada', scrollY >= rec.offsetTop - 2 && (destino === null || (!porDedo && destino >= rec.offsetTop - 2)) && (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
-  let destino = null, pos = 0, vel = 0, reloj = 0, porDedo = false, iba = null;
+  let destino = null, meta = null, pos = 0, vel = 0, reloj = 0, porDedo = false, iba = null;
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
   // de pie: si caben, las condiciones van bajo el botón; en pantallas bajas cierran la segunda pantalla
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
@@ -608,7 +609,7 @@ if ('IntersectionObserver' in window) {
     return P.map(p => Math.round(Math.min(p, total - innerHeight))).sort((a, b) => a - b);
   };
   // el avance es un resorte: arranca y frena suave, y si llega otro gesto sigue desde donde va
-  const parar = () => { iba = destino; destino = null; };
+  const parar = () => { iba = destino; destino = null; meta = null; };
   const rodar = t => {
     if (destino === null) return;
     let dt = Math.min(.05, (t - reloj) / 1000 || .016); reloj = t;
@@ -616,7 +617,7 @@ if ('IntersectionObserver' in window) {
     if (Math.abs(destino - pos) < .5 && Math.abs(vel) < 12) { scrollTo({ top: destino, behavior: 'instant' }); destino = null; porDedo = false; ver(); return; }
     scrollTo({ top: pos, behavior: 'instant' }); requestAnimationFrame(rodar);
   };
-  const ir = y => { if (CALMA) { scrollTo(0, y); return; } const quieto = destino === null; destino = y; ver(); if (quieto) { pos = scrollY; vel = 0; reloj = performance.now(); requestAnimationFrame(rodar); } };
+  const ir = (y, v0 = 0) => { meta = null; if (CALMA) { scrollTo(0, y); return; } const quieto = destino === null; destino = y; ver(); if (quieto) { pos = scrollY; vel = v0; reloj = performance.now(); requestAnimationFrame(rodar); } };
   ['touchstart', 'mousedown', 'click'].forEach(e => addEventListener(e, parar, { passive: true, capture: true }));
   // portada: un gesto, una pestaña; después de Aprende sigue Entrenamiento
   // si la página todavía se acomoda, el gesto cuenta desde donde iba a quedar: ninguno se pierde
@@ -650,12 +651,18 @@ if ('IntersectionObserver' in window) {
     if (dedo || destino !== null) return; const y = scrollY, T = techo(); if (y <= finHero() + 1 || y >= T - 1) return;
     const n = iba ?? [finHero(), ...puntos()].reduce((a, p) => Math.abs(p - y) < Math.abs(a - y) ? p : a); iba = null; if (Math.abs(n - y) > 1) { porDedo = true; ir(n); }
   };
-  ['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => { const h = dedo?.hecho; dedo = null; if (!h) encuadra(); }, { passive: true }));
-  // la inercia que sube desde la zona libre se detiene en miembro fundador en vez de pasar de largo
-  let antes = scrollY, para; addEventListener('scroll', () => {
-    const y = scrollY, T = techo(), sube = antes > T + 4 && y <= T + 4 && antes - y < innerHeight; antes = y;
-    if (sube && !dedo && destino === null && matchMedia('(any-pointer:coarse)').matches) { porDedo = true; ir(T); return; }
-    clearTimeout(para); if (matchMedia('(any-pointer:coarse)').matches) para = setTimeout(encuadra, 200);
+  // al subir desde las preguntas la página frena antes de llegar a la caja: toma la velocidad que trae y se detiene sin pasarse ni retroceder
+  let antes = scrollY, cuando = performance.now(), rapidez = 0, para; const tactil = matchMedia('(any-pointer:coarse)');
+  ['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => {
+    const h = dedo?.hecho, afuera = dedo?.mio === false; dedo = null; const y = scrollY, T = techo();
+    if (afuera && destino === null && y < T - 1 && y > finHero() + 1) { porDedo = true; iba = null; ir(y < T - 40 ? puntos().filter(p => p < T - 4).pop() : T, Math.min(0, rapidez)); return; }
+    if (!h) encuadra();
+  }, { passive: true }));
+  addEventListener('scroll', () => {
+    const y = scrollY, ya = performance.now(), dt = ya - cuando; if (dt > 0) { const v = (y - antes) / dt * 1000; rapidez = dt > 120 ? 0 : rapidez * .4 + v * .6; } antes = y; cuando = ya;
+    if (!tactil.matches) return;
+    if (!dedo && destino === null && meta === null && rapidez < -60) { const T = techo(), falta = y - T; if (falta > -innerHeight * .5 && falta <= -rapidez / 7.35 + 2 && falta > -60) { porDedo = true; ir(T, falta > 0 ? Math.max(rapidez, -falta * 7.35) : 0); return; } }
+    clearTimeout(para); para = setTimeout(encuadra, 200);
   }, { passive: true });
   let calma; addEventListener('scroll', () => { clearTimeout(calma); calma = setTimeout(() => { if (dedo || destino !== null || scrollY <= 0 || scrollY > finHero() + 1) return; const y = PORTADA.act * finHero() / PORTADA.ult; if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' }); }, 220); }, { passive: true });
   let hasta = 0, ultimo = 0, suma = 0, dir = 0, hecho = false, hist = [], crece = 0, piso = 1e9;
@@ -664,20 +671,34 @@ if ('IntersectionObserver' in window) {
     const y = destino ?? scrollY, P = puntos(), n = d > 0 ? P.find(p => p > y + 4) : P.filter(p => p < y - 4).pop();
     if (n === undefined) return; hasta = performance.now() + 640; ir(n);
   };
-  // de miembro fundador hacia abajo se lee con scroll normal
-  const libre = d => { const y = destino ?? scrollY, o = of.getBoundingClientRect().top + scrollY - cabeza(); return d > 0 ? y >= o : y > o + 4; };
+  // de miembro fundador hacia abajo se lee corrido. También lo mueve la página, para que al subir se detenga justo en la caja
+  const borde = () => Math.round(of.getBoundingClientRect().top + scrollY - cabeza() + 2);
+  const libre = d => { const y = destino ?? meta ?? scrollY, o = borde(); return d > 0 ? y >= o - 2 : y > o + 4; };
+  let lugarL = 0, relojL = 0, modo = null;
+  const correr = t => {
+    if (meta === null) return; const dt = Math.min(.05, (t - relojL) / 1000 || .016); relojL = t; lugarL += (meta - lugarL) * (1 - Math.exp(-dt * 20));
+    if (Math.abs(meta - lugarL) < .5) { scrollTo({ top: meta, behavior: 'instant' }); meta = null; return; }
+    scrollTo({ top: lugarL, behavior: 'instant' }); requestAnimationFrame(correr);
+  };
+  const leer = delta => {
+    const o = borde(), y = destino ?? meta ?? scrollY, n = Math.max(o, Math.min(document.documentElement.scrollHeight - innerHeight, y + delta));
+    destino = null; ver(); if (CALMA) { scrollTo({ top: n, behavior: 'instant' }); return; }
+    const quieto = meta === null; meta = n; if (quieto) { lugarL = scrollY; relojL = performance.now(); requestAnimationFrame(correr); }
+  };
   addEventListener('wheel', e => {
-    if (e.ctrlKey || document.getElementById('lista').open) return; if (!e.deltaY && !e.deltaX) { if (!libre(1)) e.preventDefault(); return; } // Safari decide con el primer aviso del gesto, aunque venga en cero
+    if (e.ctrlKey || document.getElementById('lista').open || e.target.closest?.('#menu')) return; if (!e.deltaY && !e.deltaX) { e.preventDefault(); return; } // Safari decide con el primer aviso del gesto, aunque venga en cero
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const t = e.timeStamp || performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), d = Math.sign(e.deltaY), pausa = t - ultimo, nuevo = pausa > 420 || (pausa > 160 && v >= 50 && v === hist.at(-1)) || (d !== dir && v > 4); ultimo = t; // un tirón de la computadora no parte la inercia en dos gestos; la rueda de un mouse sí cuenta cada giro
-    if (nuevo) { hecho = false; suma = crece = 0; hist = []; dir = d; piso = 1e9; }
-    const media = hist.reduce((a, b) => a + b, 0) / (hist.length || 1), igual = v >= 50 && hist.length > 2 && hist.slice(-3).every(x => x === v); hist.push(v); if (hist.length > 6) hist.shift();
-    if (libre(e.deltaY)) { parar(); hecho = true; return; }
     e.preventDefault();
+    const t = e.timeStamp || performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), d = Math.sign(e.deltaY), pausa = t - ultimo, nuevo = pausa > 420 || (pausa > 160 && v >= 50 && v === hist.at(-1)) || (d !== dir && v > 4); ultimo = t; // un tirón de la computadora no parte la inercia en dos gestos; la rueda de un mouse sí cuenta cada giro
+    if (d !== dir && !nuevo) return;
+    if (nuevo) { hecho = false; suma = crece = 0; hist = []; dir = d; piso = 1e9; modo = null; }
+    const media = hist.reduce((a, b) => a + b, 0) / (hist.length || 1), igual = v >= 50 && hist.length > 2 && hist.slice(-3).every(x => x === v); hist.push(v); if (hist.length > 6) hist.shift();
+    modo ??= libre(d) ? 'lee' : 'paso';
+    if (modo === 'lee') { if (libre(d)) { leer(d * v); return; } if (!hecho) { hecho = true; hasta = t + 200; } } // llegó a la caja: aquí se detiene
     if (hecho) { // la inercia del trackpad no cuenta como otro gesto: hace falta un impulso claro, o la rueda de un mouse que sigue girando
       const ritmo = v / Math.max(1, pausa / 17); piso = Math.min(piso, ritmo); crece = ritmo > Math.min(media * 2.2 + 18, piso * 2 + 12) ? crece + 1 : 0; // por tiempo: varios avisos juntos no parecen un impulso
       if (t < hasta || !(crece > 2 || igual)) return;
-      hecho = false; suma = crece = 0; piso = 1e9;
+      hecho = false; suma = crece = 0; piso = 1e9; modo = libre(d) ? 'lee' : 'paso'; if (modo === 'lee') { leer(d * v); return; }
     }
     suma += v; if (suma > 24) { hecho = true; paso(d); }
   }, { passive: false });
