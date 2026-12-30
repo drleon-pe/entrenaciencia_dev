@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { correo, leerJson, texto } from '@/lib/entrada';
 import { sendKinesisConfirmar } from '@/lib/email/send';
-import { CIERRE_KINESIS, CUPOS_KINESIS, FUENTE_KINESIS, clienteServicio, confirmaPorCorreo, crearToken, muchosPedidos } from '@/lib/kinesis';
+import { CIERRE_KINESIS, CUPOS_KINESIS, FUENTE_KINESIS, clienteServicio, confirmaPorCorreo, enlacesKinesis, muchosPedidos } from '@/lib/kinesis';
 
 // Listas donde cada correo puede inscribirse una sola vez.
 const UNA_VEZ = new Set(['Lista de espera ECC', FUENTE_KINESIS]);
@@ -46,8 +46,7 @@ async function pedirConfirmacion(admin: NonNullable<ReturnType<typeof clienteSer
     return NextResponse.json({ error: 'espera' }, { status: 429 });
   }
   const r = await sendKinesisConfirmar({
-    to, name, cerrada: Date.now() >= CIERRE_KINESIS,
-    enlace: `https://www.entrenaciencia.com/kinesis/confirmar.html#${crearToken(id)}`,
+    to, name, cerrada: Date.now() >= CIERRE_KINESIS, ...enlacesKinesis(id),
   });
   if (r.sent) {
     // Si confirmó mientras tanto, no se pisa su confirmación.
@@ -89,7 +88,12 @@ export async function POST(req: NextRequest) {
       console.error('Supabase duplicate check error:', errBusca.message);
       if (esKinesis) return NextResponse.json({ error: 'no_guardado' }, { status: 500 });
     } else if (data && data.length) {
-      const previo = (data[0].survey ?? {}) as Record<string, unknown>;
+      const { baja, ...previo } = (data[0].survey ?? {}) as Record<string, unknown>;
+      // Se dio de baja y vuelve a inscribirse, con su permiso: se le puede escribir otra vez.
+      if (esKinesis && baja) {
+        const { error } = await admin.from('leads').update({ survey: previo }).eq('id', data[0].id);
+        if (error) return NextResponse.json({ error: 'no_guardado' }, { status: 500 });
+      }
       // En Kinesis, quien no confirmó puede pedir otra vez su enlace.
       if (esKinesis && confirmaPorCorreo() && !previo.confirmado) return pedirConfirmacion(admin, data[0].id, email, name, previo);
       return NextResponse.json({ error: 'ya_registrado' }, { status: 409 });

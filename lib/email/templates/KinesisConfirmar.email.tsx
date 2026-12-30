@@ -5,16 +5,18 @@ import { Body, Container, Head, Heading, Html, Img, Link, Preview, Section, Text
 // mezcla de estas dos capas devuelve el texto a su color. "u + .body" solo existe en Gmail; [data-ogs*], en Outlook.
 const Fijo = ({ children }: { children: React.ReactNode }) => <div className="fijo-a"><div className="fijo-b">{children}</div></div>;
 
-interface Props { nombre: string; enlace: string; cerrada: boolean }
+interface Props { nombre: string; enlace: string; baja: string; cerrada: boolean; recordatorio?: 1 | 2 }
 
 const LETRA = 'Unbounded, Helvetica, Arial, sans-serif';
 const NOCHE = '#05070B', CLARO = '#CED1D5', TENUE = '#A0A4AA';
 const RAIZ = 'https://www.entrenaciencia.com/kinesis/img';
 
 // Los beneficios (imagen y alt) deben coincidir con la caja de la web, los términos y lo que se cree en la app.
-export default function KinesisConfirmar({ nombre, enlace, cerrada }: Props) {
+export default function KinesisConfirmar({ nombre, enlace, baja, cerrada, recordatorio }: Props) {
   const frase = cerrada
     ? 'Falta un paso para entrar a la lista de espera. Te escribiremos cuando salga la app.'
+    : recordatorio === 2 ? 'Los cupos de fundador cierran el 15 de enero. Confirma tu correo antes de esa\u00a0fecha.'
+    : recordatorio ? 'Todavía no confirmas tu correo. Los 100 cupos se asignan por orden de\u00a0confirmación.'
     : 'Son 100 cupos y se asignan por orden de\u00a0confirmación.';
   const boton = cerrada ? 'Confirmar mi correo' : 'Confirmar mi cupo';
   return (
@@ -60,7 +62,7 @@ u + .body .fijo-b{background:#000;mix-blend-mode:difference}
           <Section className="caja" style={{ padding: '0 40px 40px', textAlign: 'center' }}>
             <Fijo><Text className="tenue" style={{ color: TENUE, fontSize: 12, lineHeight: '20px', textAlign: 'center', margin: 0 }}>
               ¿El botón no abre? <Link className="claro" href={enlace} style={{ color: CLARO, textDecoration: 'underline' }}>Usa este enlace</Link>.<br />
-              ¿No te inscribiste? Ignora este correo.<br />
+              ¿No te inscribiste o ya no quieres recibir correos? <Link className="claro" href={baja} style={{ color: CLARO, textDecoration: 'underline' }}>Date de baja</Link>.<br />
               Kinesis, de Entrena con Ciencia. Lima, Perú.
             </Text></Fijo>
           </Section>

@@ -42,3 +42,9 @@ Con la confirmación encendida:
 3. Un mismo correo puede pedir el enlace hasta 5 veces, con 2 minutos entre cada una.
 
 Necesita en Vercel `RESEND_API_KEY_KINESIS` y `SUPABASE_SERVICE_ROLE_KEY`, y el dominio verificado en Resend. Si se cambia la clave de servicio, los enlaces ya enviados dejan de funcionar.
+
+## Registros de Kinesis sin confirmar
+- Todo registro se guarda al enviar el formulario, aunque la persona nunca confirme. Estados: sin confirmar, con cupo, en espera y de baja (`estadoKinesis` en `lib/kinesis.ts`).
+- Se ven y se descargan en `/data/kinesis`, con la clave del panel.
+- Recordatorios: `app/api/kinesis-recordar`, una vez al día (`vercel.json`). El primero, un día después; el segundo, en los 3 días previos al cierre. Nunca más de dos. Se encienden con `KINESIS_RECORDAR=1` y necesitan `CRON_SECRET` en Vercel.
+- Baja: `baja.html` y `app/api/kinesis-baja`. **Todo correo futuro (lanzamiento incluido) debe excluir a quien tenga `survey.baja`.**

@@ -134,7 +134,11 @@ export async function sendResourceGuide(args: ResourceGuideArgs): Promise<SendRe
 }
 
 /** Correo con el enlace para confirmar la inscripción a Kinesis. */
-export async function sendKinesisConfirmar(args: { to: string; name: string | null; enlace: string; cerrada: boolean }): Promise<SendResult> {
+export async function sendKinesisConfirmar(args: {
+  to: string; name: string | null; enlace: string; baja: string; bajaDirecta: string; cerrada: boolean;
+  /** 1: un día después de inscribirse. 2: antes del cierre de los cupos. */
+  recordatorio?: 1 | 2;
+}): Promise<SendResult> {
   const apiKey = process.env.RESEND_API_KEY_KINESIS || process.env.RESEND_API_KEY; // la cuenta de Resend donde está verificado correo.entrenaciencia.com
   if (!apiKey) {
     console.error('[email] RESEND_API_KEY_KINESIS not set — Kinesis confirmation not sent');
@@ -142,14 +146,19 @@ export async function sendKinesisConfirmar(args: { to: string; name: string | nu
   }
   // El nombre lo escribe quien se inscribe: solo pasan letras, para que nadie use este correo para mandar enlaces o anuncios.
   const nombre = (args.name ?? '').split(/\s+/)[0].match(/^[\p{L}'’-]{2,20}$/u)?.[0] ?? '';
-  const correo = <KinesisConfirmar nombre={nombre} enlace={args.enlace} cerrada={args.cerrada} />;
+  const correo = <KinesisConfirmar nombre={nombre} enlace={args.enlace} baja={args.baja} cerrada={args.cerrada} recordatorio={args.recordatorio} />;
   try {
     const [html, text] = await Promise.all([render(correo), render(correo, { plainText: true })]);
     const { data, error } = await new Resend(apiKey).emails.send({
       from: process.env.EMAIL_FROM_KINESIS || 'Kinesis <kinesis@correo.entrenaciencia.com>',
       to: args.to,
       replyTo: 'contacto@entrenaciencia.com',
-      subject: args.cerrada ? 'Confirma tu correo para la lista de Kinesis' : 'Confirma tu cupo de Kinesis',
+      subject: args.cerrada ? 'Confirma tu correo para la lista de Kinesis'
+        : args.recordatorio === 2 ? 'Los cupos de Kinesis cierran el 15 de enero'
+        : args.recordatorio ? 'Tu cupo de Kinesis sigue sin confirmar'
+        : 'Confirma tu cupo de Kinesis',
+      // Gmail y Apple Mail muestran con esto su propio botón de baja.
+      headers: { 'List-Unsubscribe': `<${args.bajaDirecta}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
       html,
       text,
     });

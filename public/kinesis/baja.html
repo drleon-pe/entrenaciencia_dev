@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darte de baja | Kinesis</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070B">
+<link rel="icon" type="image/svg+xml" href="/kinesis/img/icono-kinesis.svg">
+<link rel="apple-touch-icon" href="/kinesis/img/icono-kinesis-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/kinesis/fuentes/unbounded-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/kinesis/app.css?v=310">
+<script>
+/* el código del enlace se guarda aparte y se borra de la dirección antes de que cargue la medición */
+window.codigo = location.hash.slice(1); if (codigo) history.replaceState(null, '', location.pathname + location.search);
+</script>
+</head>
+<body class="conf">
+<header class="cab"><a class="marca" href="/kinesis/" aria-label="Kinesis, ir al inicio"><img decoding="async" class="ka" src="/kinesis/img/k-estela.svg" alt="" width="39" height="44"></a></header>
+<main class="conf-c" aria-live="polite">
+  <img src="/kinesis/img/k-estela.svg" alt="" width="66" height="74">
+  <h1>¿Quieres darte de baja?</h1>
+  <p>Ya no te enviaremos correos de Kinesis. Si tienes un cupo de fundador, no recibirás el enlace para usarlo.</p>
+  <button type="button" class="btn"><span>Darme de baja</span></button>
+</main>
+<noscript><p class="conf-n">Activa JavaScript en tu navegador o escríbenos a contacto@entrenaciencia.com.</p></noscript>
+<script>
+(() => {
+  const $ = s => document.querySelector('.conf-c ' + s), b = $('.btn');
+  const pon = (t, p, boton, hacer) => { $('h1').textContent = t; $('p').textContent = p; b.hidden = !boton; b.disabled = false; if (boton) b.firstElementChild.textContent = boton; b.onclick = hacer; document.title = t + ' | Kinesis'; };
+  const inicio = () => { location.href = '/kinesis/'; };
+  const ver = r => r.ok ? pon('Listo, te dimos de baja', 'No recibirás más correos de Kinesis. Si cambias de opinión, puedes inscribirte otra vez.', 'Ir a Kinesis', inicio)
+    : r.error === 'enlace_invalido' ? pon('Este enlace no funciona', 'Puede estar incompleto. Ábrelo otra vez desde tu correo o escríbenos a contacto@entrenaciencia.com.', 'Ir a Kinesis', inicio)
+    : pon('No pudimos darte de baja', 'Revisa tu conexión e inténtalo otra vez.', 'Intentar de nuevo', enviar);
+  async function enviar() {
+    b.disabled = true;
+    // en la computadora de prueba no se envía nada: ?ver=ok|falla
+    const caso = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('ver');
+    if (caso) return ver(caso === 'ok' ? { ok: true } : {});
+    try { ver(await (await fetch('/api/kinesis-baja', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: codigo }) })).json()); } catch { ver({}); }
+  }
+  codigo || /[?&]ver=/.test(location.search) ? b.onclick = enviar : ver({ error: 'enlace_invalido' });
+})();
+</script>
+</body>
+</html>

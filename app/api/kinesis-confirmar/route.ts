@@ -24,7 +24,8 @@ export async function POST(req: NextRequest) {
 
   if (!survey.confirmado) {
     // Solo confirma si nadie lo hizo antes: abrir el enlace dos veces no cambia el orden.
-    const r = await admin.from('leads').update({ survey: { ...survey, confirmado: new Date().toISOString() } })
+    const { baja: _baja, ...resto } = survey; // confirmar deja sin efecto una baja anterior
+    const r = await admin.from('leads').update({ survey: { ...resto, confirmado: new Date().toISOString() } })
       .eq('id', id).is('survey->>confirmado', null);
     if (r.error) return falla('confirmar', r.error.message);
     ({ data, error } = await leer());

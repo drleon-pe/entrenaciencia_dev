@@ -17,20 +17,38 @@ export function clienteServicio() {
   return url && clave ? createClient(url, clave, { auth: { persistSession: false } }) : null;
 }
 
-// Enlace de confirmación: el id del registro con una firma que solo puede crear el servidor.
-const firma = (id: string) =>
-  createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').update(`kinesis-confirmar:${id}`).digest('base64url');
+// Enlaces del correo: el id del registro con una firma que solo puede crear el servidor. Cada uso tiene su firma:
+// el enlace de baja no sirve para confirmar, ni al revés.
+type Uso = 'confirmar' | 'baja';
+const firma = (id: string, uso: Uso) =>
+  createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').update(`kinesis-${uso}:${id}`).digest('base64url');
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
-export const crearToken = (id: string) => `${id}.${firma(id)}`;
+export const crearToken = (id: string, uso: Uso = 'confirmar') => `${id}.${firma(id, uso)}`;
 
 /** Devuelve el id si la firma es válida; si no, null. */
-export function leerToken(t: unknown): string | null {
+export function leerToken(t: unknown, uso: Uso = 'confirmar'): string | null {
   if (typeof t !== 'string' || t.length > 120 || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
-  const [id, f, sobra] = t.split('.');
+  const [id, f, sobra] = t.replace(/\.$/, '').split('.'); // al copiar el enlace puede venir el punto final de la frase
   if (!f || sobra !== undefined || !UUID.test(id)) return null;
-  const a = Buffer.from(f), b = Buffer.from(firma(id));
+  const a = Buffer.from(f), b = Buffer.from(firma(id, uso));
   return a.length === b.length && timingSafeEqual(a, b) ? id : null;
+}
+
+/** Direcciones que van en cada correo. */
+export const enlacesKinesis = (id: string) => ({
+  enlace: `https://www.entrenaciencia.com/kinesis/confirmar.html#${crearToken(id)}`,
+  baja: `https://www.entrenaciencia.com/kinesis/baja.html#${crearToken(id, 'baja')}`,
+  bajaDirecta: `https://www.entrenaciencia.com/api/kinesis-baja?t=${crearToken(id, 'baja')}`,
+});
+
+/** Estado de cada registro, para el panel y la descarga. */
+export const ESTADOS_KINESIS = { sin_confirmar: 'Sin confirmar', cupo: 'Con cupo', espera: 'En espera', baja: 'De baja' } as const;
+export type EstadoKinesis = keyof typeof ESTADOS_KINESIS;
+export function estadoKinesis(survey: Record<string, unknown> | null): EstadoKinesis {
+  if (survey?.baja) return 'baja';
+  if (!survey?.confirmado) return 'sin_confirmar';
+  return survey.cupo === true ? 'cupo' : 'espera';
 }
 
 /** Límite por conexión. La IP solo se usa en memoria y no se guarda; cada servidor lleva su propia cuenta. */

@@ -16,7 +16,12 @@ Kinesis mide con `medicion.js`. Solo funciona en entrenaciencia.com: ni en local
 | Toca un botón | `cta_click` | `cta_click` | no | no |
 | Abre el formulario | `lista_abre` | `lista_abre` | `AbreLista` | no |
 | Se inscribe (falta confirmar) | `lista_espera` | `generate_lead` | `Lead` | `SubmitForm` |
-| Confirma su correo | `lista_confirma` | `lista_confirma` | no | no |
+| Confirma su correo | `lista_confirma` | `lista_confirma` | `ConfirmaCorreo` | `ConfirmaCorreo` |
+
+**Anuncios para quien no confirmó:** público con `Lead` (Meta) o `SubmitForm` (TikTok) de Kinesis, excluyendo `ConfirmaCorreo`. No se suben correos: la política de privacidad lo prohíbe.
+
+| Otros | Base propia | GA4 | Meta | TikTok |
+|---|---|---|---|---|
 | Ve una sección, abre una pregunta, sale | `seccion_ver`, `faq_abrir`, `salida` | solo `faq_abrir` | no | no |
 
 ## Enlaces del bio

@@ -47,6 +47,7 @@
     pixel(() => {
       window.va('event', { name: tipo, data: { detalle: detalle.slice(0, 100), producto: PRODUCTO } });
       window.gtag('event', tipo === 'lista_espera' ? 'generate_lead' : tipo, { detalle, producto: PRODUCTO });
+      if (tipo === 'lista_confirma') { window.fbq('trackCustom', 'ConfirmaCorreo', { content_name: PRODUCTO, status: detalle }); window.ttq.track('ConfirmaCorreo', { content_name: PRODUCTO }); } // para excluir de los anuncios a quien ya confirmó
       if (tipo === 'lista_abre') window.fbq('trackCustom', 'AbreLista', { content_name: PRODUCTO });
       if (tipo === 'lista_espera') { window.fbq('track', 'Lead', { content_name: PRODUCTO, status: 'lista_espera' }); window.ttq.track('SubmitForm', { content_name: PRODUCTO }); } // no CompleteRegistration: es el evento por el que optimizan las campañas del curso
     });
