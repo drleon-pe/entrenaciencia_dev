@@ -496,7 +496,21 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const D = document.getElementById('lista'), form = D.querySelector('form'), fin = D.querySelector('.li-fin'), err = D.querySelector('.li-e'), b = form.querySelector('.btn'), dice = b.querySelector('span');
   const abre = () => { if (D.open) return; form.hidden = false; fin.hidden = true; err.hidden = true; D.showModal(); document.documentElement.classList.add('con-lista'); window.kinesisEvento?.('lista_abre'); };
   document.querySelectorAll('[data-lista]').forEach(x => x.addEventListener('click', abre));
-  D.addEventListener('close', () => document.documentElement.classList.remove('con-lista'));
+  D.addEventListener('close', () => { document.documentElement.classList.remove('con-lista'); acomoda(); });
+  // con el teclado abierto, el formulario sube y se compacta para caber en lo que queda a la vista.
+  // Safari no descuenta su barra con la dirección, que flota sobre el teclado: se reservan 58 px abajo
+  const V = window.visualViewport; let alto = 0, ancho = 0;
+  function acomoda() {
+    if (!V || V.scale > 1.05) return;
+    if (ancho !== innerWidth) { ancho = innerWidth; alto = 0; }
+    alto = Math.max(alto, V.height);
+    const escribe = D.open && !form.hidden && matchMedia('(pointer:coarse)').matches && V.height < alto * .8;
+    D.classList.toggle('escribe', escribe);
+    if (!escribe) { D.style.removeProperty('--arriba'); D.style.removeProperty('--libre'); return; }
+    D.style.setProperty('--arriba', Math.round(V.offsetTop + 8) + 'px'); D.style.setProperty('--libre', Math.round(V.height - 66) + 'px');
+    const c = document.activeElement; if (c?.matches?.('#lista .li-c input')) c.closest('.li-c').scrollIntoView({ block: 'nearest' });
+  }
+  acomoda(); V?.addEventListener('resize', acomoda); V?.addEventListener('scroll', acomoda); D.addEventListener('focusin', acomoda);
   D.addEventListener('click', e => { if (e.target === D || e.target.closest('.li-x,.li-cierra')) D.close(); });
   const marca = (el, mal) => { el.setAttribute('aria-invalid', mal); el.closest('label').classList.toggle('mal', mal); };
   form.addEventListener('input', e => marca(e.target, false));
