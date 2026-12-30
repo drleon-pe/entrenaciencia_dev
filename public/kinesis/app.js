@@ -329,7 +329,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       rig.style.setProperty('--sube', pantallas[n].dataset.sube);
       if (vivo) vivo.setAttribute('class', 'vivo ' + (vivo.classList.contains('sel') ? 'sel ' : '') + (base < n ? 'antes' : base > n ? 'luego' : ''));
       pantallas.forEach((im, i) => {
-        if (Math.abs(i - n) < 3) { cargar(im); if (i === n + 1) im.decode?.().catch(() => {}); } // la siguiente se descomprime antes de aparecer
+        if (Math.abs(i - n) < 3 && !pista.classList.contains('dormida')) { cargar(im); if (i === n + 1) im.decode?.().catch(() => {}); } // la siguiente se descomprime antes de aparecer
         im.className = i < n ? 'antes' : i > n ? 'luego' : '';
       });
     }
@@ -785,3 +785,6 @@ if ('IntersectionObserver' in window) {
   ver(0);
   new IntersectionObserver(v => { clearInterval(reloj); if (v.at(-1).isIntersecting && !tocado) reloj = setInterval(() => { if (!document.hidden) ver((act + 1) % T.length); }, 6000); }, { threshold: .5 }).observe(document.querySelector('.persona'));
 })();
+
+// al abrir el menú se adelantan las pantallas, por si se salta a una sección lejana
+document.getElementById('abre-menu')?.addEventListener('pointerdown', () => document.querySelectorAll('.demo-pista .pant>img[data-src]').forEach(cargar), { once: true });

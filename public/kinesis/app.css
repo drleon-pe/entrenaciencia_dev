@@ -1,5 +1,7 @@
+@font-face{font-family:Unbounded;src:url(/kinesis/fuentes/unbounded-latin.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(/kinesis/fuentes/poppins-800-firma.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+20,U+41,U+43,U+45,U+49,U+4e-4f,U+52,U+54,U+61,U+63,U+65,U+69,U+6e-6f,U+72,U+74}
 /* Unbounded en toda la página. «Kin» es la misma letra algo más chica, para los textos corridos: Unbounded es muy ancha */
-@font-face{font-family:Kin;src:url(https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8ZfvRIkSQ.woff2) format('woff2');font-weight:200 900;font-display:swap;size-adjust:87%}
+@font-face{font-family:Kin;src:url(/kinesis/fuentes/unbounded-latin.woff2) format('woff2');font-weight:200 900;font-display:swap;size-adjust:87%}
 /* Estilo tomado del mockup: fondo casi negro, celeste, Unbounded, anillos y tarjetas con borde fino */
 :root{
   --noche:#05070B; --tarj:#0E1520; --azul:#1A2538; --cian:#23D3FF; --cian-2:#8FEBFF; --verde:#9CE2B6; --ambar:#FFC300;
@@ -499,7 +501,7 @@ footer.pie{position:relative;padding:0;background:#05070B} .faq{padding-bottom:c
 
 /* fluidez en Safari: lo que no se ve no se dibuja ni se anima, y ninguna sombra difuminada va en la pieza que se mueve */
 .p-gota svg>path:first-of-type{filter:drop-shadow(0 0 5px rgba(255,195,0,.4))}
-.demo-pista.dormida .escenario>*{display:none}
+.demo .demo-pista.dormida .escenario>*{display:none}
 .pant>.guardada{visibility:hidden}
 .pz:not(.on) *{animation-play-state:paused}
 .fin-tel .iphone:first-child::after,.fin-tel .iphone:last-child::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#05070B;opacity:.27}

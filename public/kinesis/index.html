@@ -24,13 +24,9 @@
 <link rel="icon" type="image/svg+xml" href="/kinesis/img/icono-kinesis.svg">
 <link rel="apple-touch-icon" href="/kinesis/img/icono-kinesis-180.png">
 <meta name="apple-mobile-web-app-title" content="Kinesis">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8ZfvRIkSQ.woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&text=ENTRACOIentracoi%20&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/kinesis/fuentes/unbounded-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="/kinesis/img/hero-hoy.webp" imagesrcset="/kinesis/img/hero-hoy-m.webp 560w, /kinesis/img/hero-hoy.webp 786w" imagesizes="(max-width:960px) 181px, 786px" fetchpriority="high">
-<link rel="stylesheet" href="/kinesis/app.css?v=305">
+<link rel="stylesheet" href="/kinesis/app.css?v=306">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calma')</script>
 <script>document.documentElement.classList.add(...(/estilo=dorada/.test(location.search)?['est-blanco','est-dorada']:/estilo=(blanco|negra)/.test(location.search)?['est-blanco','est-negra']:['est-titanio']))</script>
 </head>
@@ -72,17 +68,17 @@
   </div>
   <div class="abanico"><div class="pt al" tabindex="0" role="link" aria-label="Ver las partes de la app"><div class="hs">
     <div><img decoding="sync" fetchpriority="high" src="/kinesis/img/hero-hoy.webp" srcset="/kinesis/img/hero-hoy-m.webp 560w, /kinesis/img/hero-hoy.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Hoy: tu entrenamiento, tu nutrición y tus suplementos del día" width="786" height="1704"></div>
-    <div><picture><source media="(max-width:960px)" srcset="/kinesis/img/hero-lista-2-m.webp"><img decoding="async" src="/kinesis/img/hero-lista-2.webp" alt="Los ejercicios de hoy, con sus series, repeticiones y kilos" width="786" height="1704"></picture></div>
-    <div class="dos"><picture><source media="(max-width:960px)" srcset="/kinesis/img/hero-voz-m.webp"><img decoding="async" src="/kinesis/img/voz.webp" alt="Registro de una comida dictada por voz" width="786" height="1704"></picture><picture class="cam"><source media="(max-width:960px)" srcset="/kinesis/img/hero-camara-m.webp"><img decoding="async" src="/kinesis/img/camara.webp" alt="Foto del plato para calcular las calorías" width="786" height="1704"></picture><div class="ana"><picture><source media="(max-width:960px)" srcset="/kinesis/img/hero-analisis-m.webp"><img decoding="async" src="/kinesis/img/hero-analisis.webp" alt="La app analiza lo que dictaste y la foto del plato" width="786" height="1704"></picture><svg viewBox="0 0 393 852" aria-hidden="true"><g class="paso-a a0"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g><g class="paso-a a1"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g><g class="paso-a a2"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g><g class="paso-a a3"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g></svg></div></div>
-    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/kinesis/img/portada-coach-2.webp"><img decoding="async" src="/kinesis/img/portada-coach-2.webp" srcset="/kinesis/img/portada-coach-2-m.webp 560w, /kinesis/img/portada-coach-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
-    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/kinesis/img/hero-suplementos-2.webp"><img decoding="async" src="/kinesis/img/hero-supl-esc.webp" srcset="/kinesis/img/hero-supl-esc-m.webp 560w, /kinesis/img/hero-supl-esc.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
-    <div><img decoding="async" src="/kinesis/img/hero-aprende.webp" alt="Video del Dr. Gonzalo León" width="786" height="1704"></div>
+    <div><picture><source media="(max-width:960px)" srcset="/kinesis/img/hero-lista-2-m.webp"><img decoding="async" fetchpriority="low" src="/kinesis/img/hero-lista-2.webp" alt="Los ejercicios de hoy, con sus series, repeticiones y kilos" width="786" height="1704"></picture></div>
+    <div class="dos"><picture><source media="(max-width:960px)" srcset="/kinesis/img/hero-voz-m.webp"><img decoding="async" fetchpriority="low" src="/kinesis/img/voz.webp" alt="Registro de una comida dictada por voz" width="786" height="1704"></picture><picture class="cam"><source media="(max-width:960px)" srcset="/kinesis/img/hero-camara-m.webp"><img decoding="async" fetchpriority="low" src="/kinesis/img/camara.webp" alt="Foto del plato para calcular las calorías" width="786" height="1704"></picture><div class="ana"><picture><source media="(max-width:960px)" srcset="/kinesis/img/hero-analisis-m.webp"><img decoding="async" fetchpriority="low" src="/kinesis/img/hero-analisis.webp" alt="La app analiza lo que dictaste y la foto del plato" width="786" height="1704"></picture><svg viewBox="0 0 393 852" aria-hidden="true"><g class="paso-a a0"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g><g class="paso-a a1"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g><g class="paso-a a2"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g><g class="paso-a a3"><rect class="velo" x="-338" y="-19" width="318" height="38"/><g class="gira"><circle r="10" class="riel"/><circle r="10" class="arco" transform="rotate(-90)"/></g><circle r="11.2" class="lleno"/><path d="M-4.6.4l3 3L4.8-3" class="ok"/></g></svg></div></div>
+    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/kinesis/img/portada-coach-2.webp"><img decoding="async" fetchpriority="low" src="/kinesis/img/portada-coach-2.webp" srcset="/kinesis/img/portada-coach-2-m.webp 560w, /kinesis/img/portada-coach-2.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Preguntas que puedes hacerle al coach" width="786" height="1704"></picture></div>
+    <div><picture><source media="(max-width:700px) and (min-height:501px)" srcset="/kinesis/img/hero-suplementos-2.webp"><img decoding="async" fetchpriority="low" src="/kinesis/img/hero-supl-esc.webp" srcset="/kinesis/img/hero-supl-esc-m.webp 560w, /kinesis/img/hero-supl-esc.webp 786w" sizes="(max-width:960px) 181px, 786px" alt="Tus suplementos del día, ordenados por momento" width="786" height="1704"></picture></div>
+    <div><img decoding="async" fetchpriority="low" src="/kinesis/img/hero-aprende.webp" alt="Video del Dr. Gonzalo León" width="786" height="1704"></div>
   </div></div></div>
 </section>
 </div>
 
 <!-- ============ RECORRIDO: un teléfono por grupo de funciones; cada parada es una pantalla ============ -->
-<section class="demo-pista" id="entrenamiento" data-fin="2.4" data-paradas="-.35,.3,.9,1.5,2.1" style="--fin:2.75" aria-label="Entrenamiento">
+<section class="demo-pista dormida" id="entrenamiento" data-fin="2.4" data-paradas="-.35,.3,.9,1.5,2.1" style="--fin:2.75" aria-label="Entrenamiento">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></div>
     <div class="riel" aria-hidden="true"><b><span class="ju">Entrenamiento<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1.5"/><rect x="4.500" y="5.500" width="4" height="13" rx="2"/><rect x="8" y="10.500" width="8" height="3" rx="1.500"/><rect x="15.500" y="5.500" width="4" height="13" rx="2"/><rect x="20" y="9" width="3" height="6" rx="1.500"/></svg></span></b><i></i><i></i><i></i><i></i></div>
@@ -133,7 +129,7 @@
   </div>
 </section>
 
-<section class="demo-pista espejo" id="nutricion" data-fin="3.2" data-paradas=".28,.83,1.8,2.3,2.88" style="--fin:3.55;--luz:156,226,182" aria-label="Nutrición">
+<section class="demo-pista espejo dormida" id="nutricion" data-fin="3.2" data-paradas=".28,.83,1.8,2.3,2.88" style="--fin:3.55;--luz:156,226,182" aria-label="Nutrición">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Nutrición<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg></span></div>
     <div class="riel" aria-hidden="true"><b><span class="ju">Nutrición<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500C11 3.500 4 8 4 15.500c0 1.600.4 3 1 4.200C8 13.500 12 10.500 16 9c-4 2.500-7.200 6-9.300 11.200 1.200.5 2.400.8 3.800.8 7 0 10-7.500 10-17.500z"/></svg></span></b><i></i><i></i><i></i></div>
@@ -182,7 +178,7 @@
   </div>
 </section>
 
-<section class="demo-pista" id="coach" data-fin="2.72" data-paradas=".3,.93,1.74,2.42" style="--fin:3.07;--luz:90,140,255" aria-label="Coach con inteligencia artificial">
+<section class="demo-pista dormida" id="coach" data-fin="2.72" data-paradas=".3,.93,1.74,2.42" style="--fin:3.07;--luz:90,140,255" aria-label="Coach con inteligencia artificial">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span></div>
     <div class="riel" aria-hidden="true"><b><span class="ju">Coach<svg class="ia" viewBox="3 2 42 41" aria-hidden="true"><path d="M20 11Q22.400 23.600 35 26Q22.400 28.400 20 41Q17.600 28.400 5 26Q17.600 23.600 20 11z"/><path fill="#EAF1FA" d="M36 4Q37.120 9.880 43 11Q37.120 12.120 36 18Q34.880 12.120 29 11Q34.880 9.880 36 4z"/><path fill="#EAF1FA" d="M38 31.500Q38.720 35.280 42.500 36Q38.720 36.720 38 40.500Q37.280 36.720 33.500 36Q37.280 35.280 38 31.500z"/></svg></span></b><i></i><i></i><i></i><i></i></div>
@@ -234,7 +230,7 @@
   </div>
 </section>
 
-<section class="demo-pista espejo" id="progreso" data-fin="1.24" data-paradas=".3,.93" style="--fin:1.59;--luz:35,211,255" aria-label="Progreso">
+<section class="demo-pista espejo dormida" id="progreso" data-fin="1.24" data-paradas=".3,.93" style="--fin:1.59;--luz:35,211,255" aria-label="Progreso">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Progreso<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg></span></div>
     <div class="riel" aria-hidden="true"><b><span class="ju">Progreso<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="4" height="8" rx="1.5"/><rect x="7.300" y="9" width="4" height="12" rx="1.5"/><rect x="12.600" y="11" width="4" height="10" rx="1.5"/><rect x="18" y="3" width="4" height="18" rx="1.5"/></svg></span></b><i></i><i></i></div>
@@ -265,7 +261,7 @@
   </div>
 </section>
 
-<section class="demo-pista" id="suplementos" data-fin="1.24" data-paradas=".3,.93" style="--fin:1.59;--luz:35,211,255" aria-label="Suplementos">
+<section class="demo-pista dormida" id="suplementos" data-fin="1.24" data-paradas=".3,.93" style="--fin:1.59;--luz:35,211,255" aria-label="Suplementos">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Suplementos<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg></span></div>
     <div class="riel" aria-hidden="true"><b><span class="ju">Suplementos<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 11.5 11.5 4a6 6 0 0 1 8.5 8.5L12.5 20A6 6 0 0 1 4 11.5zM13.2 5.7 9.5 9.400l5.100 5.100 3.7-3.7a3.6 3.6 0 0 0-5.100-5.100z"/></svg></span></b><i></i><i></i></div>
@@ -302,7 +298,7 @@
 </section>
 
 <!-- ============ EQUIPO: cierra el recorrido ============ -->
-<section class="demo-pista" id="aprende" data-fin="1.76" data-paradas=".3,.9,1.5" style="--fin:2.11;--luz:35,211,255" aria-label="Aprende">
+<section class="demo-pista dormida" id="aprende" data-fin="1.76" data-paradas=".3,.9,1.5" style="--fin:2.11;--luz:35,211,255" aria-label="Aprende">
   <div class="escenario">
     <div class="nombre" aria-hidden="true"><span class="ju">Aprende<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 3h15A2.500 2.500 0 0 1 22 5.500v10a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 15.500v-10A2.500 2.500 0 0 1 4.500 3ZM10 7.200v6.600l5.600-3.300ZM7 20h10a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2Z"/></svg></span></div>
     <div class="riel" aria-hidden="true"><b><span class="ju">Aprende<svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 3h15A2.500 2.500 0 0 1 22 5.500v10a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 15.500v-10A2.500 2.500 0 0 1 4.500 3ZM10 7.200v6.600l5.600-3.300ZM7 20h10a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2Z"/></svg></span></b><i></i><i></i><i></i></div>
@@ -460,7 +456,7 @@
   </div>
 </dialog>
 <div class="barra" id="barra"><span class="bp"><b>1 mes gratis</b><em>100 cupos de fundador</em></span><button type="button" class="btn btn-s" data-lista>Lista de espera</button></div>
-<script src="/kinesis/app.js?v=305" defer></script>
+<script src="/kinesis/app.js?v=306" defer></script>
 <script src="/kinesis/medicion.js?v=1" defer></script>
 </body>
 </html>
