@@ -753,7 +753,7 @@ html:not(.est-blanco) .faq{padding-bottom:28px} html:not(.est-blanco) .fin{margi
 .quieto *,.quieto *::before,.quieto *::after{animation-play-state:paused!important}
 
 /* ================= RECORRIDO CORTO: cada deslizada avanza una pantalla ================= */
-@media (any-pointer:coarse){html.imantada{scroll-snap-type:y mandatory}}
+
 .demo .demo-pista{height:calc(100svh*(1 + var(--fin)*var(--tramo)))} @media (max-width:960px){.demo .demo-pista{height:calc(100svh*(1 + (var(--fin) + .45)*var(--tramo)))}}
  .iman{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always} .demo-pista{position:relative}
 .portada,.medicos,.dia,.oferta,.of-2,.faq,.fin,.base{scroll-snap-align:start;scroll-snap-stop:always}
@@ -1410,3 +1410,29 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 @media (max-width:350px){.fi-d dd{letter-spacing:-.035em}}
 /* portada en celular: la barra de íconos termina antes de donde empieza el título */
 @media (max-width:700px) and (min-height:501px) and (orientation:portrait){#inicio .tabs{--g:0px}}
+
+/* ---------- lista de espera ---------- */
+button.btn{border:0;cursor:pointer;font-family:inherit} .con-lista{overflow:hidden} .cab .btn,.barra .btn{white-space:nowrap}
+.lista{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:clamp(24px,4svh,36px) clamp(20px,5.6vw,34px);border:0;border-radius:26px;overflow:auto;overscroll-behavior:contain;color:#0A1118;font-family:Kin,Unbounded,sans-serif;background:linear-gradient(158deg,#D3DBE3,#F1F4F7 36%,#CBD5DE 78%,#DDE4EA);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 40px 80px -20px #000}
+.lista::backdrop{background:rgba(3,5,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)} .lista [hidden]{display:none!important}
+.lista h2{margin:0 44px 0 0;font:800 clamp(20px,5.6vw,25px)/1.1 var(--tit);letter-spacing:-.035em;text-transform:uppercase;outline:0} .li-p{margin:10px 0 18px;font-size:14px;line-height:1.5;color:#34414D} .li-p strong{font-weight:600;color:#0A1118;overflow-wrap:anywhere}
+.li-x{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#0A1118;cursor:pointer} .li-x svg{width:21px;height:21px}
+.li-c{display:block;margin-top:12px} .li-c span{display:block;margin-bottom:6px;font-size:13px;font-weight:600} .li-c input,.li-c select{box-sizing:border-box;width:100%;height:50px;padding:0 15px;border:1px solid #75828E;border-radius:13px;background:#fff;color:#0A1118;font:400 16px/1.2 Kin,Unbounded,sans-serif;-webkit-appearance:none;appearance:none} .li-c select{padding-right:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1118' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+.li-ok{display:flex;gap:11px;margin-top:16px;font-size:12.5px;line-height:1.5;color:#34414D;cursor:pointer} .li-ok input{flex:none;width:22px;height:22px;margin:0;accent-color:#0A1118} .li-ok a{color:#0A1118;text-underline-offset:2px} .lista .mal :is(input,select){border-color:#A3162A;outline:1px solid #A3162A}
+.li-e{margin:14px 0 0;font-size:13px;line-height:1.45;font-weight:600;color:#93122A} .lista :is(input,select,button,a):focus-visible{outline:2px solid #0A1118;outline-offset:2px}
+.lista .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:18px;border-radius:99px;color:#fff;background:linear-gradient(180deg,#1D2834,#05080C 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 26px -16px rgba(6,9,13,.8);font:700 16px/1 var(--tit);letter-spacing:-.02em} .lista .btn span{color:inherit;font:inherit} .lista .btn:disabled{opacity:.7}
+.li-fin{text-align:center;padding-top:8px} .li-fin img{width:62px;height:auto;margin:0 auto 16px;display:block} .li-fin h2{margin:0}
+@media (prefers-reduced-motion:no-preference){.lista[open]{animation:llega .45s var(--c1) both}}
+
+/* ---------- caja de fundadores: 1 mes gratis y tres pasos ---------- */
+.ficha{padding:clamp(22px,4svh,36px) clamp(22px,6vw,34px) clamp(16px,2.8svh,26px)} .pr-a{position:relative} .pr-k{position:absolute;right:0;top:0;width:clamp(38px,10.5vw,50px)}
+#reserva .ficha .pr-a h2{padding-right:64px;font-size:clamp(17px,4.7vw,22px);line-height:1.12}
+.pr-m{display:flex;flex-direction:column;margin-top:clamp(14px,3svh,26px)!important;font:800 clamp(46px,14.6vw,68px)/.92 var(--tit);letter-spacing:-.065em} .pr-m b{font-weight:800} .pr-m span{color:#0A1118;font-weight:300;letter-spacing:-.07em}
+.ficha ol{list-style:none;margin:clamp(18px,3.8svh,32px) 0 0;padding:0} .ficha li{position:relative;display:flex;gap:14px;padding-bottom:clamp(12px,2.5svh,20px)} .ficha li:last-child{padding-bottom:0} .ficha li:not(:last-child)::before{content:"";position:absolute;left:17.5px;top:36px;bottom:0;width:1px;background:rgba(10,17,24,.28)}
+.ficha li i{position:relative;flex:none;box-sizing:border-box;width:36px;height:36px;padding:9px;border-radius:50%;color:#fff;background:linear-gradient(160deg,#2A3846,#05080C)} .ficha li div{align-self:center} .ficha li b{display:block;font-size:clamp(13px,3.5vw,15.5px);font-weight:700;letter-spacing:-.015em;line-height:1.25} .ficha li span{display:block;margin-top:3px;font-size:clamp(12px,3.15vw,14px);line-height:1.4;color:#34414D;text-wrap:balance}
+#reserva .ficha .btn{margin-top:clamp(16px,3.4svh,28px)!important}
+#reserva .fi-a{font-size:clamp(12px,3.1vw,14px)} #reserva .fi-a strong{font-weight:700;color:#0A1118}
+@media (max-width:360px) and (orientation:portrait){.ficha{padding-top:18px;padding-bottom:12px} .pr-m{margin-top:10px!important;font-size:42px} .ficha ol{margin-top:14px} .ficha li{padding-bottom:9px} #reserva .ficha .btn{margin-top:12px!important;min-height:48px;font-size:15px}}
+@media (min-width:961px){.ficha{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;column-gap:clamp(70px,8vw,120px)!important;align-items:center;padding:clamp(38px,6.4svh,60px) clamp(44px,4.6vw,66px)!important} .ficha::after{left:50%!important} .pr-a{align-self:stretch;display:flex;flex-direction:column} .pr-k{position:static;width:clamp(50px,7.6svh,66px);margin-bottom:clamp(18px,3svh,28px)} #reserva .ficha .pr-a h2{padding:0;font-size:clamp(22px,1.95vw,29px)} .pr-m{margin-top:auto!important;padding-top:26px;font-size:clamp(72px,7vw,104px)} .ficha ol{margin-top:0} .ficha li b{font-size:16px} .ficha li span{font-size:14.5px;text-wrap:pretty}}
+#comprar span{white-space:nowrap}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){.ficha{padding-block:16px 12px} .pr-m{margin-top:10px!important;font-size:52px} .ficha ol{margin-top:0} .ficha li{padding-bottom:10px} #reserva .ficha .btn{margin-top:12px!important;min-height:46px}}

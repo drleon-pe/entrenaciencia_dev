@@ -5,17 +5,12 @@ const ACOSTADO = matchMedia('(max-width:960px) and (max-height:500px) and (orien
 /* celular y tableta de pie: teléfono arriba, texto debajo y una portada por sección */
 const DEPIE = () => innerWidth < 961 && !ACOSTADO.matches;
 
-/* ====== DATOS DE LA OFERTA: completar aquí y desaparecen los avisos amarillos ======
-   vacío = se ve el placeholder
-   El precio normal no se muestra en la página (decisión del 28 dic 2026).
-   Miembro fundador: primer año por US$ 20 y renovación del segundo con 50% de descuento, hasta el día del lanzamiento.
-   Ese día hay que cerrar la oferta en Hotmart: la página promete que el precio termina ahí. */
+/* ====== DATOS DE LA OFERTA ======
+   Grupo de fundadores: 1 mes gratis para los primeros 100 registros, a cambio de su opinión en un grupo de WhatsApp.
+   El límite de 100 lo cuenta el servidor (app/api/subscribe/route.ts, CUPOS_KINESIS). */
 const OFERTA = {
-  precio: 'US$ 20',      // primer año de miembro fundador; el segundo se renueva con 50% de descuento
-  cierra: '2027-02-01T00:00:00-05:00', // fin de la preventa: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia. Ese día hay que subir el precio en Hotmart
+  cierra: '2027-02-01T00:00:00-05:00', // cierre de la inscripción: domingo 31 de enero, medianoche de Lima. Igual para todos; nunca se reinicia
   fecha: '1 de febrero de 2027',
-  garantia: '14 días de uso o te devolvemos el 100%', // cuenta desde que la persona empieza a usar la app; ver nota de Hotmart (máx. 30 días desde el pago)
-  checkout: ''        // enlace de pago de Hotmart
 };
 
 document.querySelectorAll('[data-ph]').forEach(el => {
@@ -499,13 +494,45 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const ver = () => { const r = o.getBoundingClientRect(), pie = cab.getBoundingClientRect().bottom; cab.classList.toggle('corta', r.top < pie + 44 && r.bottom > pie + 40); };
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
 })();
-/* ---------- reserva pagada ---------- */
-if (OFERTA.checkout) {
-  const b = document.getElementById('comprar');
-  b.href = OFERTA.checkout; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
-  document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
-} else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
-if (OFERTA.garantia) document.querySelector('.fi-ga').hidden = false;
+/* ---------- lista de espera: nombre y correo; el país lo pone el servidor según la conexión. Se guarda en Supabase (tabla leads) por /api/subscribe, igual que la del curso ---------- */
+(() => {
+  const D = document.getElementById('lista'), form = D.querySelector('form'), fin = D.querySelector('.li-fin'), err = D.querySelector('.li-e'), b = form.querySelector('.btn'), dice = b.querySelector('span');
+  const abre = () => { if (D.open) return; form.hidden = false; fin.hidden = true; err.hidden = true; D.showModal(); document.documentElement.classList.add('con-lista'); };
+  document.querySelectorAll('[data-lista]').forEach(x => x.addEventListener('click', abre));
+  D.addEventListener('close', () => document.documentElement.classList.remove('con-lista'));
+  D.addEventListener('click', e => { if (e.target === D || e.target.closest('.li-x,.li-cierra')) D.close(); });
+  const marca = (el, mal) => { el.setAttribute('aria-invalid', mal); el.closest('label').classList.toggle('mal', mal); };
+  form.addEventListener('input', e => marca(e.target, false));
+  const guardado = (k, s = localStorage) => { try { return JSON.parse(s.getItem(k) || '{}') || {}; } catch { return {}; } }, id = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true;
+    const f = form.elements, nombre = f.nombre.value.trim(), correo = f.correo.value.trim().toLowerCase(), falta = [];
+    for (const [el, bien, que] of [[f.nombre, nombre, 'tu nombre'], [f.correo, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo), 'un correo válido'], [f.acepto, f.acepto.checked, 'aceptar la política de privacidad']]) { marca(el, !bien); if (!bien) falta.push(que); }
+    const avisa = t => { err.textContent = t; err.hidden = false; };
+    if (falta.length) { avisa('Falta ' + falta.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.'); form.querySelector('[aria-invalid=true]').focus(); return; }
+    b.disabled = true; dice.textContent = 'Enviando…';
+    const q = new URLSearchParams(location.search), u = guardado('_utm', sessionStorage), p = guardado('_utm_first'), datos = {
+      name: nombre, email: correo, source: 'Lista de espera Kinesis', survey: { producto: 'kinesis', consentimiento: true, pagina: location.pathname, fecha: new Date().toISOString() },
+      anonymous_id: id('_aid'), session_id: id('_sid')
+    };
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) { datos[k] = q.get(k) || u[k] || null; datos['first_touch_' + k] = p[k] || datos[k]; }
+    try {
+      // en la computadora de prueba no se guarda nada
+      const r = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? { ok: true, status: 200 } : await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      if (r.status === 409) { avisa('Ese correo ya está en la lista. No necesitas inscribirte otra vez.'); marca(f.correo, true); f.correo.focus(); }
+      else if (!r.ok) throw 0;
+      else {
+        // el servidor cuenta los registros: dice si alcanzó uno de los 100 cupos; si no pudo contar, no se promete nada
+        const { cupo } = r.json ? await r.json().catch(() => ({})) : { cupo: !/[?&]lleno/.test(location.search) };
+        const [t, a, z] = cupo === true ? ['Tu cupo está reservado', 'El 1 de febrero te escribiremos a', 'para que empieces tu mes gratis y entres al grupo de WhatsApp.']
+          : cupo === false ? ['Estás en lista de espera', 'Los 100 cupos ya se llenaron. Te escribiremos a', 'si se libera uno y cuando salga la app.']
+          : ['Ya estás en la lista', 'Te escribiremos a', 'para confirmarte si alcanzaste uno de los 100 cupos.'];
+        fin.querySelector('h2').textContent = t; D.querySelector('.li-a').textContent = a; D.querySelector('.li-d').textContent = z;
+        D.querySelector('.li-mail').textContent = correo; form.hidden = true; fin.hidden = false; fin.querySelector('h2').focus(); }
+    } catch { avisa('No pudimos guardar tus datos. Revisa tu conexión e inténtalo otra vez.'); }
+    b.disabled = false; dice.textContent = 'Reservar mi cupo';
+  });
+})();
 /* ---------- cuenta regresiva: fecha fija, igual para todos ---------- */
 (() => {
   const fin = Date.parse(OFERTA.cierra), raiz = document.documentElement, partes = ['d', 'h', 'm', 's'].map(k => document.querySelectorAll(`.cuenta [data-t="${k}"]`));
@@ -514,7 +541,7 @@ if (OFERTA.garantia) document.querySelector('.fi-ga').hidden = false;
     const q = Math.ceil((fin - Date.now()) / 1000);
     if (q <= 0) { // al terminar no queda ninguna promesa vencida en pantalla
       clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La membresía de fundador ya cerró';
-      document.querySelectorAll('#comprar').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
+      document.querySelectorAll('#comprar').forEach(b => { b.querySelector('span').textContent = 'Inscripción cerrada'; b.disabled = true; });
       dispatchEvent(new Event('remedir')); dispatchEvent(new Event('resize')); return;
     }
     [q / 86400, q / 3600 % 24, q / 60 % 60, q % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); partes[i].forEach(e => { if (e.textContent !== t) e.textContent = t; }); });
@@ -557,7 +584,7 @@ if ('IntersectionObserver' in window) {
   addEventListener('scroll', calla, { passive: true }); calla();
 }
 /* ---------- frenos: cada gesto avanza una pantalla y se detiene encuadrada, de la portada al pie.
-   Con el dedo frena el navegador (scroll-snap); con rueda, trackpad o teclado, este paso ---------- */
+   Con el dedo, la rueda, el trackpad o el teclado frena siempre este paso: el freno del navegador (scroll-snap) se saltaba pantallas en Safari ---------- */
 (() => {
   // con el celular acostado las secciones de abajo no caben en una pantalla: ahí se desliza libre
   const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia'), of = document.querySelector('.oferta'), rec = document.getElementById('entrenamiento');
@@ -596,26 +623,37 @@ if ('IntersectionObserver' in window) {
     const n = Math.max(0, Math.round(y / F * PORTADA.ult) + d);
     if (n > PORTADA.ult) ir(rec.offsetTop); else if (scrollY <= F + 1 && destino === null) PORTADA.ir(n); else ir(n * F / PORTADA.ult);
   };
-  // en Entrenamiento, subir también va de una pantalla por gesto
-  const techo = () => rec.offsetTop + rec.offsetHeight - innerHeight;
+  // hasta dónde manda el paso con el dedo: miembro fundador; con el celular acostado, Un día con kinesis
+  const techo = () => { const e = baja.matches ? dia : of; return Math.round(e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0)); };
   let dedo = null;
-  addEventListener('touchstart', e => { dedo = e.touches.length > 1 || (visualViewport?.scale || 1) > 1.02 || e.target.closest?.('#menu') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, mio: null, hecho: false }; }, { passive: true });
+  addEventListener('touchstart', e => { dedo = e.touches.length > 1 || (visualViewport?.scale || 1) > 1.02 || e.target.closest?.('#menu,#lista') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, mio: null, hecho: false }; }, { passive: true });
   const mueve = e => {
     if (!dedo || dedo.mio === false) return; if (e.touches.length > 1) { dedo = null; return; }
-    const dy = dedo.y - e.touches[0].clientY, dx = dedo.x - e.touches[0].clientX, d = dy > 0 ? 1 : -1, y = scrollY, tope = rec.offsetTop;
+    const dy = dedo.y - e.touches[0].clientY, dx = dedo.x - e.touches[0].clientX, d = dy > 0 ? 1 : -1, y = scrollY;
     if (dedo.mio === null) {
       if (!dy && !dx) return;
       if (Math.abs(dx) > Math.abs(dy) * 1.3) dedo.hecho = true; // de lado: lo atiende el teléfono
-      dedo.mio = dedo.hecho ? y <= finHero() + 1 : y <= finHero() + 1 ? !(d < 0 && y <= 1) : d < 0 ? y <= techo() : y < tope - 2;
+      dedo.mio = dedo.hecho ? y <= finHero() + 1 : y <= finHero() + 1 ? !(d < 0 && y <= 1) : d < 0 ? y <= techo() + 4 : y < techo() - 4;
       if (!dedo.mio) return;
     }
     if (e.cancelable) e.preventDefault();
     if (!dedo.hecho && Math.abs(dy) >= 24) { dedo.hecho = true; avanza(d); }
   };
-  // solo en la portada el dedo pasa pestañas; en el resto de la página el scroll es el del navegador
-  let puesto = false; const escucha = () => { const z = scrollY <= techo(); if (z !== puesto) { puesto = z; document[z ? 'addEventListener' : 'removeEventListener']('touchmove', mueve, { passive: false }); } };
+  // de miembro fundador hacia abajo el scroll es el del navegador
+  let puesto = false; const escucha = () => { const z = scrollY <= techo() + 200; if (z !== puesto) { puesto = z; document[z ? 'addEventListener' : 'removeEventListener']('touchmove', mueve, { passive: false }); } };
   addEventListener('scroll', escucha, { passive: true }); escucha();
-  ['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => { const y = scrollY, a = finHero(), b = rec.offsetTop; if (dedo && !dedo.hecho && destino === null && y > a + 2 && y < b - 2) ir(y - a < b - y ? a : b); dedo = null; }, { passive: true }));
+  // nunca se queda a medias: si el dedo se levanta sin avanzar, o la página se detiene entre dos pantallas, se encuadra
+  const encuadra = () => {
+    if (dedo || destino !== null) return; const y = scrollY, T = techo(); if (y <= finHero() + 1 || y >= T - 1) return;
+    const n = iba ?? [finHero(), ...puntos()].reduce((a, p) => Math.abs(p - y) < Math.abs(a - y) ? p : a); iba = null; if (Math.abs(n - y) > 1) { porDedo = true; ir(n); }
+  };
+  ['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => { const h = dedo?.hecho; dedo = null; if (!h) encuadra(); }, { passive: true }));
+  // la inercia que sube desde la zona libre se detiene en miembro fundador en vez de pasar de largo
+  let antes = scrollY, para; addEventListener('scroll', () => {
+    const y = scrollY, T = techo(), sube = antes > T + 4 && y <= T + 4 && antes - y < innerHeight; antes = y;
+    if (sube && !dedo && destino === null && matchMedia('(any-pointer:coarse)').matches) { porDedo = true; ir(T); return; }
+    clearTimeout(para); if (matchMedia('(any-pointer:coarse)').matches) para = setTimeout(encuadra, 200);
+  }, { passive: true });
   let calma; addEventListener('scroll', () => { clearTimeout(calma); calma = setTimeout(() => { if (dedo || destino !== null || scrollY <= 0 || scrollY > finHero() + 1) return; const y = PORTADA.act * finHero() / PORTADA.ult; if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' }); }, 220); }, { passive: true });
   let hasta = 0, ultimo = 0, suma = 0, dir = 0, hecho = false, hist = [], crece = 0, piso = 1e9;
   const paso = d => {
@@ -626,21 +664,22 @@ if ('IntersectionObserver' in window) {
   // de miembro fundador hacia abajo se lee con scroll normal
   const libre = d => { const y = destino ?? scrollY, o = of.getBoundingClientRect().top + scrollY - cabeza(); return d > 0 ? y >= o : y > o + 4; };
   addEventListener('wheel', e => {
-    if (e.ctrlKey) return; if (!e.deltaY && !e.deltaX) { if (!libre(1)) e.preventDefault(); return; } // Safari decide con el primer aviso del gesto, aunque venga en cero
+    if (e.ctrlKey || document.getElementById('lista').open) return; if (!e.deltaY && !e.deltaX) { if (!libre(1)) e.preventDefault(); return; } // Safari decide con el primer aviso del gesto, aunque venga en cero
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const t = e.timeStamp || performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), d = Math.sign(e.deltaY), nuevo = t - ultimo > 160 || (d !== dir && v > 4); ultimo = t;
+    const t = e.timeStamp || performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), d = Math.sign(e.deltaY), pausa = t - ultimo, nuevo = pausa > 420 || (pausa > 160 && v >= 50 && v === hist.at(-1)) || (d !== dir && v > 4); ultimo = t; // un tirón de la computadora no parte la inercia en dos gestos; la rueda de un mouse sí cuenta cada giro
     if (nuevo) { hecho = false; suma = crece = 0; hist = []; dir = d; piso = 1e9; }
     const media = hist.reduce((a, b) => a + b, 0) / (hist.length || 1), igual = v >= 50 && hist.length > 2 && hist.slice(-3).every(x => x === v); hist.push(v); if (hist.length > 6) hist.shift();
     if (libre(e.deltaY)) { parar(); hecho = true; return; }
     e.preventDefault();
     if (hecho) { // la inercia del trackpad no cuenta como otro gesto: hace falta un impulso claro, o la rueda de un mouse que sigue girando
-      piso = Math.min(piso, v); crece = v > Math.min(media * 2.2 + 18, piso * 2 + 12) ? crece + 1 : 0;
-      if (t < hasta || !(crece > 1 || igual)) return;
+      const ritmo = v / Math.max(1, pausa / 17); piso = Math.min(piso, ritmo); crece = ritmo > Math.min(media * 2.2 + 18, piso * 2 + 12) ? crece + 1 : 0; // por tiempo: varios avisos juntos no parecen un impulso
+      if (t < hasta || !(crece > 2 || igual)) return;
       hecho = false; suma = crece = 0; piso = 1e9;
     }
     suma += v; if (suma > 24) { hecho = true; paso(d); }
   }, { passive: false });
   addEventListener('keydown', e => {
+    if (document.getElementById('lista').open) return;
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,textarea,select,[role=tablist]') || (e.key === ' ' && e.target.closest('a,button,summary'))) return;
     const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!d) return;
     if (libre(d)) { parar(); return; }

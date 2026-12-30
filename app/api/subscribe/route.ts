@@ -3,7 +3,10 @@ import { createClient } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 
 // Listas donde cada correo puede inscribirse una sola vez.
-const UNA_VEZ = new Set(['Lista de espera ECC']);
+const UNA_VEZ = new Set(['Lista de espera ECC', 'Lista de espera Kinesis']);
+
+// Kinesis: los primeros 100 registros reciben el mes gratis; los demás quedan en lista de espera.
+const CUPOS_KINESIS = 100;
 
 const PDF_DOWNLOAD_URLS: Record<string, string> = {
   'Pierde Grasa con Ciencia': `${process.env.SUPABASE_URL}/storage/v1/object/public/guides/Entrena%20con%20Ciencia%20-%20Guia%20Perdida%20de%20Peso.pdf`,
@@ -15,6 +18,15 @@ function extractCountryCode(whatsapp: string | null): string | null {
   const cleaned = whatsapp.replace(/[\s\-\(\)]/g, '');
   const match = cleaned.match(/^\+?(\d{1,3})/);
   return match ? `+${match[1]}` : null;
+}
+
+// País de la conexión: Vercel lo agrega a cada pedido a partir de la IP; la IP no se guarda.
+function paisDeConexion(req: NextRequest): { pais: string; pais_codigo: string } | null {
+  const codigo = (req.headers.get('x-vercel-ip-country') ?? '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(codigo)) return null;
+  let pais = codigo;
+  try { pais = new Intl.DisplayNames(['es'], { type: 'region' }).of(codigo) ?? codigo; } catch {}
+  return { pais, pais_codigo: codigo };
 }
 
 export async function POST(req: NextRequest) {
@@ -49,7 +61,8 @@ export async function POST(req: NextRequest) {
     whatsapp:                 whatsapp ?? null,
     whatsapp_country_code:    extractCountryCode(whatsapp ?? null),
     source:                   source ?? null,
-    survey:                   survey ?? null,
+    // Si el formulario no preguntó el país, se completa con el de la conexión.
+    survey:                   source === 'Lista de espera Kinesis' ? { ...survey, ...paisDeConexion(req) } : (survey ?? null),
     anonymous_id:             body.anonymous_id ?? null,
     session_id:               body.session_id ?? null,
     utm_source:               body.utm_source ?? null,
@@ -66,9 +79,24 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     console.error('Supabase insert error:', error.message);
+    // En la lista de Kinesis no hay nada que descargar: si no se guardó, la persona tiene que saberlo.
+    if (source === 'Lista de espera Kinesis') {
+      return NextResponse.json({ error: 'no_guardado' }, { status: 500 });
+    }
     // Don't block the user — return the download URL even if lead capture fails.
   }
 
   const downloadUrl = source ? (PDF_DOWNLOAD_URLS[source] ?? null) : null;
+  if (source === 'Lista de espera Kinesis' && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { persistSession: false },
+    });
+    const { count, error: errCuenta } = await admin
+      .from('leads')
+      .select('id', { count: 'exact', head: true })
+      .eq('source', source);
+    if (errCuenta) console.error('Supabase count error:', errCuenta.message);
+    else if (count !== null) return NextResponse.json({ ok: true, downloadUrl, cupo: count <= CUPOS_KINESIS });
+  }
   return NextResponse.json({ ok: true, downloadUrl });
 }
