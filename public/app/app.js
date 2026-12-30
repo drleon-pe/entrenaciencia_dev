@@ -289,7 +289,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     });
     if (trio) { // los tres especialistas toman el lugar del teléfono; entran uno tras otro con el scroll
       const u = escenas[1], f = 1 - suave(u.b - .2, u.b + .01, s), t = lim((s - u.a + .06) / .3); pon(campo, 'opacity', +(1 - Math.min(suave(0, .7, t), f)).toFixed(3)); pon(trio, 'visibility', t > 0 && f > .01 ? 'visible' : 'hidden');
-      trioT.forEach((e, i) => { const v = suave(i * .16, i * .16 + .66, t); pon(e, 'opacity', +(v * f).toFixed(3)); pon(e, 'transform', `translate3d(0,${((1 - v) * 34 - (1 - f) * 20).toFixed(1)}px,0)`); });
+      trioT.forEach((e, i) => { const o = [.2, 0, .34][i], v = suave(o, o + .6, t); pon(e, 'opacity', +(v * f).toFixed(3)); pon(e, 'transform', `translate3d(0,${((1 - v) * 34 - (1 - f) * 20).toFixed(1)}px,0)`); });
     }
     if (banda) { // va con la última escena; su rótulo empieza donde termina el teléfono
       const u = escenas.at(-1).el.style, ve = +u.opacity > .02; pon(banda, 'opacity', u.opacity); pon(banda, 'visibility', u.visibility);
