@@ -537,7 +537,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
         // con la confirmación encendida (pendiente), el cupo se asigna al abrir el enlace del correo; si no, por orden de inscripción
         const { pendiente, enviado, cupo } = r.json ? await r.json().catch(() => ({})) : { cupo: !/[?&]lleno/.test(location.search), pendiente: /[?&]confirma/.test(location.search), enviado: !/[?&]sincorreo/.test(location.search) }, cerrada = document.documentElement.classList.contains('cerrada');
         window.kinesisEvento?.('lista_espera', pendiente ? (enviado ? 'falta confirmar' : 'correo no enviado') : cupo === true ? 'cupo' : cupo === false ? 'espera' : 'sin confirmar');
-        const [t, a, z] = pendiente && enviado ? ['Falta un paso: revisa tu correo', 'Te enviamos un enlace a', (cerrada ? 'para confirmar tu registro.' : 'para reservar tu cupo.') + ' Si no lo ves, busca en spam o promociones.']
+        const [t, a, z] = pendiente && enviado ? ['Recibimos tus datos.\nFalta un paso', 'Revisa tu correo: te enviamos un enlace a', (cerrada ? 'para confirmar tu registro.' : 'para reservar tu cupo.') + ' Si no lo ves, busca en spam o promociones.']
           : pendiente ? ['Todavía falta confirmar', 'Guardamos tu registro, pero no pudimos enviar el enlace a', 'en este momento. Inscríbete otra vez en unos minutos para recibirlo.']
           : cerrada ? ['Estás en lista de espera', 'Te escribiremos a', 'cuando salga la app.']
           : cupo === true ? ['Tu cupo está reservado', 'El 1 de febrero te escribiremos a', 'para que empieces tu mes gratis y entres al grupo de WhatsApp.']
