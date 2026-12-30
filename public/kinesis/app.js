@@ -498,7 +498,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   document.querySelectorAll('[data-lista]').forEach(x => x.addEventListener('click', abre));
   D.addEventListener('close', () => { document.documentElement.classList.remove('con-lista'); acomoda(); });
   // con el teclado abierto, el formulario sube y se compacta para caber en lo que queda a la vista.
-  // Safari no descuenta su barra con la dirección, que flota sobre el teclado: se reservan 58 px abajo
+  // (en iPhone, ese alto ya descuenta la barra con la dirección que flota sobre el teclado)
   const V = window.visualViewport; let alto = 0, ancho = 0;
   function acomoda() {
     if (!V || V.scale > 1.05) return;
@@ -507,7 +507,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     const escribe = D.open && !form.hidden && matchMedia('(pointer:coarse)').matches && V.height < alto * .8;
     D.classList.toggle('escribe', escribe);
     if (!escribe) { D.style.removeProperty('--arriba'); D.style.removeProperty('--libre'); return; }
-    D.style.setProperty('--arriba', Math.round(V.offsetTop + 8) + 'px'); D.style.setProperty('--libre', Math.round(V.height - 66) + 'px');
+    D.style.setProperty('--arriba', Math.round(V.offsetTop + 8) + 'px'); D.style.setProperty('--libre', Math.round(V.height - 14) + 'px');
     const c = document.activeElement; if (c?.matches?.('#lista .li-c input')) c.closest('.li-c').scrollIntoView({ block: 'nearest' });
   }
   acomoda(); V?.addEventListener('resize', acomoda); V?.addEventListener('scroll', acomoda); D.addEventListener('focusin', acomoda);
@@ -520,7 +520,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     const f = form.elements, nombre = f.nombre.value.trim(), correo = f.correo.value.trim().toLowerCase(), falta = [];
     for (const [el, bien, que] of [[f.nombre, nombre, 'tu nombre'], [f.correo, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo), 'un correo válido'], [f.acepto, f.acepto.checked, 'aceptar la política de privacidad']]) { marca(el, !bien); if (!bien) falta.push(que); }
     const avisa = t => { err.textContent = t; err.hidden = false; };
-    if (falta.length) { avisa('Falta ' + falta.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.'); form.querySelector('[aria-invalid=true]').focus(); return; }
+    if (falta.length) { avisa(falta.length === 1 && /^[^\s@]+@[^\s@.]+$/.test(correo) ? 'Al correo le falta el punto. Ejemplo: nombre@gmail.com' : 'Falta ' + falta.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.'); form.querySelector('[aria-invalid=true]').focus(); return; }
     b.disabled = true; dice.textContent = 'Enviando…';
     const q = new URLSearchParams(location.search), u = guardado('_utm', sessionStorage), p = guardado('_utm_first'), datos = {
       name: nombre, email: correo, empresa: f.empresa.value, source: 'Lista de espera Kinesis', survey: { producto: 'kinesis', consentimiento: true, pagina: location.pathname, fecha: new Date().toISOString() },
