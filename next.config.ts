@@ -18,8 +18,8 @@ const nextConfig: NextConfig = {
   // by the Node.js API routes that need them.
   serverExternalPackages: ['playwright', 'puppeteer-core', '@sparticuz/chromium'],
 
-  // El diseño del panel de resultados es un archivo HTML que se lee en el servidor: hay que incluirlo al publicar.
-  outputFileTracingIncludes: { '/data/kinesis/resultados': ['./app/data/kinesis/resultados/panel.html'] },
+  // El panel de Kinesis y su ingreso son archivos HTML que se leen en el servidor: hay que incluirlos al publicar.
+  outputFileTracingIncludes: { '/data/kinesis': ['./app/data/kinesis/panel.html'], '/data/kinesis/ingreso': ['./app/data/kinesis/ingreso/ingreso.html'] },
 
   async rewrites() {
     return [

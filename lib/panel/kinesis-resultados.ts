@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { CIERRE_KINESIS, CUPOS_KINESIS, FUENTE_KINESIS, clienteServicio, estadoKinesis } from '@/lib/kinesis';
 import { DOMINIO_DEMO, MACRO_SIN_REEMPLAZAR, ROBOT_UA, canal, dispositivo, equipo, limpiar, nombreAnuncio, nombreCampana, plataforma, type Fila } from './datos';
 
-// Resultados de la página de Kinesis, para /data/kinesis/resultados. Solo salen totales: ni nombres ni correos.
+// Resultados de la página de Kinesis, para el panel /data/kinesis. Solo salen totales: ni nombres ni correos.
 // La unidad es la PERSONA (anonymous_id): si entra tres veces, cuenta una. Los eventos los envía public/kinesis/medicion.js.
 
 /** Kinesis pasó a ser la página principal el 30 dic 2026, 13:41 de Lima. Antes, "/" era otra página. */
@@ -52,9 +52,20 @@ async function leer(desde: number, hasta: number): Promise<DatosCrudos> {
 }
 
 type Persona = {
-  primera: number; origen: Fila; pais: string; aparato: string; sesiones: Set<string>; secciones: Set<string>; preguntas: Set<string>;
-  bajo: boolean; oferta: boolean; abrio: boolean; inscrito: boolean; confirmado: boolean;
+  primera: number; origen: Fila; pais: string; aparato: string; sesiones: Set<string>; hasta: number; preguntas: Set<string>;
+  oferta: boolean; abrio: boolean; inscrito: boolean; confirmado: boolean;
 };
+
+/** Visita automática: en menos de 10 segundos en total recorre 4 secciones o más, a menos de un segundo cada una. */
+function aVelocidadDeMaquina(todos: Fila[]) {
+  const eventos = todos.filter((e) => e.event_type !== 'salida'); // cerrar la pestaña más tarde no cambia cómo la recorrió
+  if (!eventos.length) return false;
+  const t = eventos.map((e) => Date.parse(s(e.created_at))), vistas = new Map<string, number>();
+  if (Math.max(...t) - Math.min(...t) >= 10_000) return false;
+  eventos.forEach((e, i) => { const k = s(e.resource_kind); if (e.event_type === 'seccion_ver' && k !== 'inicio' && !vistas.has(k)) vistas.set(k, t[i]); });
+  const v = [...vistas.values()];
+  return v.length >= 4 && (Math.max(...v) - Math.min(...v)) / (v.length - 1) < 1000;
+}
 
 /** Cálculo puro de un periodo, separado de la lectura para poder probarlo. */
 export function calcular({ visitas, eventos, inscritos }: DatosCrudos, desde: number, hasta: number) {
@@ -69,12 +80,15 @@ export function calcular({ visitas, eventos, inscritos }: DatosCrudos, desde: nu
   for (const v of V) {
     const i = id(v), ua = s(v.user_agent), ref = s(v.referrer), src = limpiar(v.utm_source);
     if (ref.includes(DOMINIO_DEMO)) deEquipo.add(i);
-    if (ROBOT_UA.test(ua) || /GoogleOther|Google-/i.test(ua) || MACRO_SIN_REEMPLAZAR.test([v.utm_source, v.utm_medium, v.utm_campaign, v.utm_content, v.utm_term].map(s).join('|'))) robots.add(i);
+    if (ROBOT_UA.test(ua) || /GoogleOther|Google-|Lighthouse|moto g power \(2022\)/i.test(ua) || MACRO_SIN_REEMPLAZAR.test([v.utm_source, v.utm_medium, v.utm_campaign, v.utm_content, v.utm_term].map(s).join('|'))) robots.add(i);
     // Revisores de enlaces de Meta y TikTok: abren el enlace del bio desde otro país, o el de Instagram desde facebook.com, y no tocan nada.
     else if (src && !actuo.has(i) && (!PAISES.has(s(v.country).toUpperCase()) || (src === 'instagram' && limpiar(v.utm_medium) === 'bio' && /\/\/([a-z]+\.)?facebook\.com/.test(ref)))) robots.add(i);
     // Quien entra directo a confirmar su correo en otro navegador ya se contó cuando se inscribió.
     if (!vistos.has(i)) { vistos.add(i); if (RUTAS_CORREO.includes(s(v.path)) && !actuo.has(i)) delCorreo.add(i); }
   }
+  const porPersona = new Map<string, Fila[]>();
+  for (const e of E) if (id(e)) porPersona.set(id(e), [...(porPersona.get(id(e)) ?? []), e]);
+  for (const [i, suyos] of porPersona) if (!actuo.has(i) && aVelocidadDeMaquina(suyos)) robots.add(i);
   for (const l of L) robots.delete(id(l)); // nunca se descarta a quien se inscribió
   const vale = (x: Fila) => { const i = id(x); return Boolean(i) && !deEquipo.has(i) && !robots.has(i) && !delCorreo.has(i); };
 
@@ -83,8 +97,8 @@ export function calcular({ visitas, eventos, inscritos }: DatosCrudos, desde: nu
   const persona = (x: Fila) => {
     let p = P.get(id(x));
     if (!p) P.set(id(x), p = {
-      primera: Date.parse(s(x.created_at)), origen: x, pais: '', aparato: '', sesiones: new Set(), secciones: new Set(), preguntas: new Set(),
-      bajo: false, oferta: false, abrio: false, inscrito: false, confirmado: false,
+      primera: Date.parse(s(x.created_at)), origen: x, pais: '', aparato: '', sesiones: new Set(), hasta: 0, preguntas: new Set(),
+      oferta: false, abrio: false, inscrito: false, confirmado: false,
     });
     if (s(x.session_id)) p.sesiones.add(s(x.session_id));
     return p;
@@ -100,7 +114,7 @@ export function calcular({ visitas, eventos, inscritos }: DatosCrudos, desde: nu
     if (!vale(e) || !(/^(cta_click|lista_abre|lista_espera|faq_abrir)$/.test(tipo) || (tipo === 'seccion_ver' && conocidas.has(que)))) continue;
     const p = persona(e); // si se perdió el aviso de entrada, la persona se cuenta igual
     p.primera = Math.min(p.primera, Date.parse(s(e.created_at)));
-    if (tipo === 'seccion_ver') { p.secciones.add(que); if (que !== 'inicio') p.bajo = true; if (que === 'reserva') p.oferta = true; }
+    if (tipo === 'seccion_ver') p.hasta = Math.max(p.hasta, SECCIONES.findIndex(([k]) => k === que));
     if (tipo === 'lista_abre' || tipo === 'lista_espera') p.abrio = true;
     if (tipo === 'faq_abrir' && !p.preguntas.has(que)) { p.preguntas.add(que); preguntas.set(que, (preguntas.get(que) ?? 0) + 1); }
     if (tipo === 'cta_click') {
@@ -109,15 +123,17 @@ export function calcular({ visitas, eventos, inscritos }: DatosCrudos, desde: nu
       clics.set(nombre, (clics.get(nombre) ?? 0) + 1);
     }
   }
-  // Inscripción y confirmación salen de la lista real, no de los avisos del navegador: así cuadran con /data/kinesis.
+  // Inscripción y confirmación salen de la lista real, no de los avisos del navegador: así cuadran con la sección Inscritos.
   for (const l of L) if (vale(l)) {
     const p = persona(l), d = (l.survey ?? {}) as Record<string, unknown>;
     p.inscrito = true;
     if (d.confirmado) p.confirmado = true;
     p.pais ||= s(d.pais_codigo).toUpperCase();
   }
+  // Quien llega a una sección pasó por las anteriores, aunque el salto o la velocidad no dejaran registrarlas.
+  const OFERTA = SECCIONES.findIndex(([k]) => k === 'reserva');
   // Cada paso incluye al siguiente: quien abrió el formulario desde la cabecera también conoció la oferta.
-  for (const p of P.values()) { p.abrio ||= p.inscrito; p.oferta ||= p.abrio; }
+  for (const p of P.values()) { p.abrio ||= p.inscrito; p.oferta = p.abrio || p.hasta >= OFERTA; }
 
   const G = [...P.values()], n = G.length, cuantos = (f: (p: Persona) => boolean) => G.filter(f).length;
   const orden = (m: Map<string, number>) => [...m].map(([nombre, x]) => ({ nombre, n: x })).sort((a, b) => b.n - a.n);
@@ -138,13 +154,13 @@ export function calcular({ visitas, eventos, inscritos }: DatosCrudos, desde: nu
     dias.set(k, d);
   }
   return {
-    visitantes: n, inscritos: cuantos((p) => p.inscrito), confirmados: cuantos((p) => p.confirmado), bajaron: cuantos((p) => p.bajo),
+    visitantes: n, inscritos: cuantos((p) => p.inscrito), confirmados: cuantos((p) => p.confirmado), bajaron: cuantos((p) => p.hasta > 0),
     pasos: [
       { nombre: 'Visitaron la página', n }, { nombre: 'Vieron la oferta', n: cuantos((p) => p.oferta) }, { nombre: 'Abrieron el formulario', n: cuantos((p) => p.abrio) },
       { nombre: 'Se inscribieron', n: cuantos((p) => p.inscrito) }, { nombre: 'Confirmaron su correo', n: cuantos((p) => p.confirmado) },
     ],
     dias: [...dias].sort(([a], [b]) => a.localeCompare(b)).map(([dia, d]) => ({ dia, ...d })),
-    secciones: SECCIONES.map(([k, nombre]) => ({ nombre, n: cuantos((p) => p.secciones.has(k)) })),
+    secciones: SECCIONES.map(([, nombre], i) => ({ nombre, n: cuantos((p) => p.hasta >= i) })),
     clics: orden(clics).slice(0, 8), preguntas: orden(preguntas).slice(0, 8),
     grupos: {
       Origen: grupos((p) => canal(p.origen).replace(/^TikTok$/, 'TikTok orgánico')),

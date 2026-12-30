@@ -922,7 +922,6 @@ export default function Tablero({ correo, versiones }: { correo: string; version
               {k.enLinea} en la página ahora
             </span>
           )}
-          <a href="/data/kinesis" className="rounded-lg border border-white/30 px-3 py-1.5 text-sm text-white hover:bg-white/10">Lista de Kinesis</a>
           <form action={salir} className="flex items-center gap-2">
             <span className="text-xs text-[#C9D8E4] hidden md:inline">{correo}</span>
             <button className="rounded-lg border border-white/30 px-3 py-1.5 text-sm text-white hover:bg-white/10">Salir</button>
