@@ -288,7 +288,8 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       pon(el, 'transform', `translate3d(0,${(((1 - e) - f) * (movil ? 16 : 40)).toFixed(1)}px,0)`);
     });
     if (trio) { // los tres especialistas toman el lugar del teléfono; entran uno tras otro con el scroll
-      const u = escenas[1], f = 1 - suave(u.b - .2, u.b + .01, s), t = lim((s - u.a + .06) / .3); pon(campo, 'opacity', +(1 - Math.min(suave(0, .7, t), f)).toFixed(3)); pon(trio, 'visibility', t > 0 && f > .01 ? 'visible' : 'hidden');
+      // uno sale del todo antes de que entre el otro: nunca se ven encimados
+      const u = escenas[1], f = 1 - suave(u.b - .26, u.b - .1, s), t = lim((s - u.a - .02) / .26), va = 1 - suave(u.a - .12, u.a + .01, s), ve = suave(u.b - .1, u.b + .04, s); pon(campo, 'opacity', +Math.max(va, ve).toFixed(3)); pon(trio, 'visibility', t > 0 && f > .01 ? 'visible' : 'hidden');
       trioT.forEach((e, i) => { const o = [.2, 0, .34][i], v = suave(o, o + .6, t); pon(e, 'opacity', +(v * f).toFixed(3)); pon(e, 'transform', `translate3d(0,${((1 - v) * 34 - (1 - f) * 20).toFixed(1)}px,0)`); });
     }
     if (banda) { // va con la última escena; su rótulo empieza donde termina el teléfono
@@ -693,12 +694,13 @@ if ('IntersectionObserver' in window) {
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
 })();
 
-/* ---------- avance: un tramo por sección, se llena con el scroll hasta llegar a la membresía ---------- */
+/* ---------- avance: un tramo por sección, se llena con el scroll; solo se ve dentro de las secciones ---------- */
 (() => {
-  const T = [...document.querySelectorAll('.avance i')], S = [...document.querySelectorAll('.demo-pista')], fin = document.getElementById('reserva'); let id = 0; const antes = [];
+  const T = [...document.querySelectorAll('.avance i')], S = [...document.querySelectorAll('.demo-pista')], fin = document.getElementById('reserva'); const caja = document.querySelector('.avance'), antes = []; let id = 0, esta = false;
   const pinta = () => {
     id = 0; const y = scrollY + 1, fuera = [];
     S.forEach((s, i) => { const a = s.offsetTop, b = i < S.length - 1 ? S[i + 1].offsetTop : fin.getBoundingClientRect().top + scrollY - innerHeight * .2; fuera.push(Math.max(0, Math.min(1, (y - a) / (b - a))).toFixed(3)); });
+    const d = y > S[0].offsetTop - innerHeight * .25 && fin.getBoundingClientRect().top > innerHeight * .45; if (d !== esta) { esta = d; caja.classList.toggle('dentro', d); }
     fuera.forEach((v, i) => { if (v !== antes[i]) { antes[i] = v; T[i].style.setProperty('--p', v); } });
   };
   const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
