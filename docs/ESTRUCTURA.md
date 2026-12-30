@@ -30,8 +30,9 @@ Quitar su dirección de `redirects()` en `next.config.ts` y volver a su rewrite.
 El script de la franja en `index.html`, `OFERTA.cierra` en `app.js` y `CIERRE_KINESIS` en `lib/kinesis.ts`. También se menciona en `legal.html`.
 
 ## Cómo se asigna un cupo
-**Hoy la confirmación por correo está apagada:** el cupo va por orden de inscripción. Para encenderla:
-- Verificar el dominio en Resend y poner `KINESIS_CONFIRMAR=1` en Vercel.
+**La confirmación por correo está encendida desde el 30 dic 2026.** Para apagarla, quitar `KINESIS_CONFIRMAR` en Vercel y volver a publicar; el cupo pasa a ir por orden de inscripción. Lo que necesita:
+- Los correos salen de `kinesis@correo.entrenaciencia.com`, ya verificado para enviar en Resend (cuenta luisfontenoyl). La app usa la misma cuenta para sus códigos de acceso y comparten el límite diario.
+- Poner en Vercel `RESEND_API_KEY_KINESIS` (clave de esa cuenta, solo para enviar) y `KINESIS_CONFIRMAR=1`.
 - Marcar como confirmados a quienes ya estaban inscritos (`survey.confirmado` = su `created_at`, `survey.cupo`).
 - Decir en la pregunta "¿Qué pasa después de reservar mi cupo?" y en `legal.html` que hay que abrir el enlace del correo.
 
@@ -40,4 +41,4 @@ Con la confirmación encendida:
 2. `confirmar.html` llama a `/api/kinesis-confirmar`, que anota la fecha y asigna el cupo a las primeras 100 personas que confirman.
 3. Un mismo correo puede pedir el enlace hasta 5 veces, con 2 minutos entre cada una.
 
-Necesita en Vercel `RESEND_API_KEY` y `SUPABASE_SERVICE_ROLE_KEY`, y el dominio verificado en Resend. Si se cambia la clave de servicio, los enlaces ya enviados dejan de funcionar.
+Necesita en Vercel `RESEND_API_KEY_KINESIS` y `SUPABASE_SERVICE_ROLE_KEY`, y el dominio verificado en Resend. Si se cambia la clave de servicio, los enlaces ya enviados dejan de funcionar.

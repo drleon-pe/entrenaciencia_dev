@@ -135,9 +135,9 @@ export async function sendResourceGuide(args: ResourceGuideArgs): Promise<SendRe
 
 /** Correo con el enlace para confirmar la inscripción a Kinesis. */
 export async function sendKinesisConfirmar(args: { to: string; name: string | null; enlace: string; cerrada: boolean }): Promise<SendResult> {
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY_KINESIS || process.env.RESEND_API_KEY; // la cuenta de Resend donde está verificado correo.entrenaciencia.com
   if (!apiKey) {
-    console.error('[email] RESEND_API_KEY not set — Kinesis confirmation not sent');
+    console.error('[email] RESEND_API_KEY_KINESIS not set — Kinesis confirmation not sent');
     return { sent: false, reason: 'no_api_key' };
   }
   // El nombre lo escribe quien se inscribe: solo pasan letras, para que nadie use este correo para mandar enlaces o anuncios.
@@ -146,7 +146,7 @@ export async function sendKinesisConfirmar(args: { to: string; name: string | nu
   try {
     const [html, text] = await Promise.all([render(correo), render(correo, { plainText: true })]);
     const { data, error } = await new Resend(apiKey).emails.send({
-      from: process.env.EMAIL_FROM_KINESIS || 'Kinesis <kinesis@entrenaciencia.com>',
+      from: process.env.EMAIL_FROM_KINESIS || 'Kinesis <kinesis@correo.entrenaciencia.com>',
       to: args.to,
       replyTo: 'contacto@entrenaciencia.com',
       subject: args.cerrada ? 'Confirma tu correo para la lista de Kinesis' : 'Confirma tu cupo de Kinesis',
