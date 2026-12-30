@@ -68,6 +68,15 @@ function llegar(id) {
 
 /* ---------- portada: la casita presenta la app y el scroll pasa sus cinco partes de la app, una por gesto; la pantalla, el texto y la cápsula siguen al dedo ---------- */
 const HERO = document.querySelector('.pista-hero'), finHero = () => HERO.offsetHeight - 2 * HERO.firstElementChild.offsetHeight; // hasta aquí pasan las pestañas; el último tramo es el fundido con Entrenamiento
+// del último paso de la portada a Entrenamiento viaja un solo teléfono: los dos dibujan la misma pose y uno se disuelve en el otro
+const PUENTE = {
+  de: null, a: null, // centro, ancho y giros, en la ventana
+  pose(k) {
+    const t = Math.min(1, Math.max(0, k / .94)), e = t * t * t * (t * (6 * t - 15) + 10), m = (p, q) => p + (q - p) * e, A = this.de, B = this.a;
+    return { x: m(A.x, B.x), y: m(A.y, B.y), w: m(A.w, B.w), rx: B.rx * e, ry: B.ry * e - Math.sin(Math.PI * e) * 13, rz: B.rz * e };
+  },
+  css(k, x, y, w) { const p = this.pose(k); return `translate3d(${(p.x - x).toFixed(1)}px,${(p.y - y).toFixed(1)}px,0) scale(${(p.w / w).toFixed(4)}) rotateY(${p.ry.toFixed(2)}deg) rotateX(${p.rx.toFixed(2)}deg) rotateZ(${p.rz.toFixed(2)}deg)`; }
+};
 let PORTADA; // qué pestaña se ve y cómo pasar a otra
 (() => {
   const tel = HERO.querySelector('.pt'), pant = [...HERO.querySelectorAll('.hs>div')], tabs = [...HERO.querySelectorAll('.tabs button')], textos = [...HERO.querySelectorAll('.flexi')], capsula = HERO.querySelector('.tabs'), N = pant.length;
@@ -75,7 +84,7 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
   // un freno por parte: es el mismo que usa el resto de la página
   for (let i = 0; i < N; i++) { const el = document.createElement('i'); el.className = 'iman'; el.style.top = `calc(var(--tramo)*${i})`; HERO.append(el); }
   let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0, alza = 0;
-  const escena = HERO.firstElementChild, intro = HERO.querySelector('.intro p'), kl = document.querySelector('.cab .kl');
+  const escena = HERO.firstElementChild, intro = HERO.querySelector('.intro p'), rasgos = HERO.querySelector('.rasgos'), kl = document.querySelector('.cab .kl');
   // el logo y el teléfono no se mueven: mide dónde va el texto de cada pestaña y cuándo el logo pasa bajo la barra
   const mide = () => {
     const punto = kl.querySelector('img'), caja = intro.closest('.rasgos'), p = intro; kl.style.setProperty('--dx', (-punto.offsetLeft / parseFloat(getComputedStyle(kl).fontSize) - .02).toFixed(3) + 'em');
@@ -85,6 +94,8 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
     baja = parseFloat(getComputedStyle(HERO.firstElementChild).getPropertyValue('--baja')) || 0;
     // de pie, la barra de íconos termina siempre antes de donde empieza el título: si no entra, sube
     const alto = e => { let y = 0; while (e && e !== escena) { y += e.offsetTop; e = e.offsetParent; } return y; };
+    let ix = 0; for (let e = tel; e && e !== escena; e = e.offsetParent) ix += e.offsetLeft;
+    PUENTE.de = { x: ix + tel.offsetWidth / 2, y: alto(tel) + tel.offsetHeight / 2 + baja, w: tel.offsetWidth };
     alza = innerWidth <= 700 && innerHeight > innerWidth ? Math.min(0, alto(p) - 26 - alto(capsula) - capsula.offsetHeight - baja) : 0;
     pinta();
   };
@@ -121,9 +132,12 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
       pon(el, 'transform', `translate3d(0,${(-d * 38).toFixed(1)}px,0)`); if (sub) { pon(sub, 'transform', `translate3d(0,${(-d * 26).toFixed(1)}px,0)`); pon(sub, 'opacity', suave(1 - Math.abs(d) * 2.7).toFixed(3)); } // el subtítulo llega un instante después
     });
     pon(capsula, '--k', k6.toFixed(3)); pon(capsula, '--es', (1 + Math.min(.38, Math.abs(vv) * .11)).toFixed(3));
-    const cae = baja ? `translate3d(0,${baja}px,0)` : ''; pon(tel, 'transform', (giro ? 'perspective(1200px) ' : '') + cae + (giro ? ` rotateY(${giro.toFixed(2)}deg)` : '')); pon(capsula, 'transform', baja + alza ? `translate3d(0,${baja + alza}px,0)` : '');
-    // de la portada a Entrenamiento: la misma mezcla que entre las demás secciones, sin rodar ni pantalla vacía en medio
-    const k = lim((scrollY - finHero()) / escena.offsetHeight), luz = 1 - suave((k - .05) / .55);
+    const k = lim((scrollY - finHero()) / escena.offsetHeight), viaja = k > 0 && !CALMA && PUENTE.a, D = PUENTE.de;
+    const cae = baja ? `translate3d(0,${baja}px,0)` : '';
+    pon(tel, 'transform', viaja ? 'perspective(1400px) ' + PUENTE.css(k, D.x, D.y - baja, D.w) : (giro ? 'perspective(1200px) ' : '') + cae + (giro ? ` rotateY(${giro.toFixed(2)}deg)` : ''));
+    // el texto sube y la cápsula se aparta mientras el teléfono viaja; Entrenamiento ya está debajo, nunca queda negro
+    const va = viaja ? suave(k / .6) : 0; pon(capsula, 'transform', baja + alza || va ? `translate3d(${(-va * 46).toFixed(1)}px,${baja + alza}px,0)` : ''); const lee = viaja ? 1 - suave(k / .24) : 1; pon(rasgos, 'opacity', lee.toFixed(3)); pon(capsula, 'opacity', lee === 1 ? '' : lee.toFixed(3)); pon(rasgos, 'transform', va ? `translate3d(0,${(-va * 64).toFixed(1)}px,0)` : '');
+    const luz = 1 - suave((k - .16) / .38);
     pon(escena, 'opacity', luz.toFixed(3)); pon(escena, 'visibility', luz < .01 ? 'hidden' : 'visible');
     pon(kl, '--p', suave((k - .22) / .4).toFixed(4)); // el logo de la barra se escribe mientras el grande se va
     if (n !== act) { act = n; tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); textos.forEach((x, i) => x.classList.toggle('on', i === n)); tel.setAttribute('aria-label', tabs[n].getAttribute('aria-label')); }
@@ -239,7 +253,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     lista.sort((m, n) => dice(m) - dice(n)).forEach(ubicar);
   };
   let antes = 0; // texto, pantalla y notas se mueven con el mismo reloj: el del scroll
-  const escenario = pista.querySelector('.escenario'), textos = pista.querySelector('.textos'); let zPortada = 1, bajaPortada = 0;
+  const escenario = pista.querySelector('.escenario'), textos = pista.querySelector('.textos'); let zPortada = 1, bajaPortada = 0, centro = null;
   let INTRO = .35, pie = false; // tramo inicial en que cruza el nombre; de pie dura más porque es una portada completa
   const nombre = pista.querySelector('.nombre'), ju = pista.querySelector('.nombre .ju'), marcas = $('.marcas').map(el => ({ el, v: tramo(el) })), toques = $('.toque').map(el => ({ el, t: +el.dataset.t }));
   let paso = 1, entra = 1, sale = 0, px = 0, py = 0;
@@ -264,6 +278,10 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
     salida = lugar(pista, todas.at(-1));
+    if (primera) {
+      const r = rig.getBoundingClientRect(), c = centro = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
+      PUENTE.a = pie ? { x: c.x + anchoV / 2 - izq, y: c.y + bajaPortada, w: c.w * zPortada, rx: 7, ry: 9 * lado, rz: -2 * lado } : { x: c.x, y: c.y, w: c.w, rx: 0, ry: 0, rz: 0 };
+    }
     imanes.forEach(({ el, x }) => { el.style.top = Math.round(x === null ? 0 : lugar(pista, x) - cima) + 'px'; });
     pista.classList.toggle('dormida', lejana()); leer();
   };
@@ -275,7 +293,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     yAntes = scrollY;
     crudo = lim(y / alto) * (FIN + INTRO) - INTRO; meta = crudo;
     entra = lim(1 + y / paso); sale = lim((y - alto) / paso);
-    const luz = Math.min(suave(.28, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.06, .72, (scrollY - salida) / (cima + alto + paso - salida))); // se funde a lo largo de todo el paso a la sección siguiente
+    const luz = Math.min(primera && !CALMA ? (entra > .005 ? 1 : 0) : suave(.28, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.06, .72, (scrollY - salida) / (cima + alto + paso - salida))); // se funde a lo largo de todo el paso a la sección siguiente
     // la última escena sube y se apaga con el mismo scroll que trae la tarjeta: un solo movimiento, sin tramo muerto
     const tras = ultima ? Math.max(0, scrollY - lugar(pista, todas.at(-1)) - 4) : 0, baja = 1 - .75 * lim(tras / (paso * 1.1));
     if (ultima) pon(escenario, 'transform', tras ? `translate3d(0,${(-tras * .4).toFixed(1)}px,0)` : 'none');
@@ -359,7 +377,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     const q = 1 - (pie ? suave(-.5, -.04, s) : suave(0, 1, entra)), z = 1 - (pie ? 1 - zPortada : .1) * q, alCentro = pie ? q * (anchoV / 2 - izq) : 0;
     // de pie el teléfono asoma abajo durante la portada y sube a su lugar cuando el nombre se va
     const baja = pie ? `${(q * bajaPortada + (1 - entra) * 24).toFixed(1)}px` : `${(q * 4).toFixed(2)}%`;
-    pon(tel, 'transform', `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(q * (pie ? 9 : 18) * lado).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 10)).toFixed(2)}deg) rotateZ(${(-q * 2 * lado).toFixed(2)}deg)`);
+    pon(tel, 'transform', primera && entra < 1 && centro && PUENTE.de && !CALMA ? PUENTE.css(entra, centro.x, centro.y, centro.w) : `translate3d(${alCentro.toFixed(1)}px,${baja},0) scale(${z.toFixed(3)}) rotateY(${(q * (pie ? 9 : 18) * lado).toFixed(2)}deg) rotateX(${(q * (pie ? 7 : 10)).toFixed(2)}deg) rotateZ(${(-q * 2 * lado).toFixed(2)}deg)`);
     if (nombre && pie) { // portada: primero el ícono, luego el nombre; se van hacia arriba antes de que suba el teléfono
       const va = suave(-.52, -.3, s), v = 1 - va;
       pon(nombre, 'opacity', +v.toFixed(3)); pon(nombre, 'visibility', v < .01 ? 'hidden' : 'visible');
@@ -544,8 +562,8 @@ if ('IntersectionObserver' in window) {
   // con el celular acostado las secciones de abajo no caben en una pantalla: ahí se desliza libre
   const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.dia'), of = document.querySelector('.oferta'), rec = document.getElementById('entrenamiento');
   const cabeza = () => (parseFloat(getComputedStyle(of).scrollMarginTop) || 0) + 2;
-  const ver = () => raiz.classList.toggle('imantada', scrollY >= rec.offsetTop - 2 && (destino === null || destino >= rec.offsetTop - 2) && (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
-  let destino = null, pos = 0, vel = 0, reloj = 0;
+  const ver = () => raiz.classList.toggle('imantada', scrollY >= rec.offsetTop - 2 && (destino === null || (!porDedo && destino >= rec.offsetTop - 2)) && (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
+  let destino = null, pos = 0, vel = 0, reloj = 0, porDedo = false, iba = null;
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
   // de pie: si caben, las condiciones van bajo el botón; en pantallas bajas cierran la segunda pantalla
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
@@ -560,21 +578,26 @@ if ('IntersectionObserver' in window) {
     return P.map(p => Math.round(Math.min(p, total - innerHeight))).sort((a, b) => a - b);
   };
   // el avance es un resorte: arranca y frena suave, y si llega otro gesto sigue desde donde va
-  const parar = () => { destino = null; };
+  const parar = () => { iba = destino; destino = null; };
   const rodar = t => {
     if (destino === null) return;
     let dt = Math.min(.05, (t - reloj) / 1000 || .016); reloj = t;
     for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); vel += (54 * (destino - pos) - 14.7 * vel) * h; pos += vel * h; }
-    if (Math.abs(destino - pos) < .5 && Math.abs(vel) < 12) { scrollTo({ top: destino, behavior: 'instant' }); destino = null; return; }
+    if (Math.abs(destino - pos) < .5 && Math.abs(vel) < 12) { scrollTo({ top: destino, behavior: 'instant' }); destino = null; porDedo = false; ver(); return; }
     scrollTo({ top: pos, behavior: 'instant' }); requestAnimationFrame(rodar);
   };
   const ir = y => { if (CALMA) { scrollTo(0, y); return; } const quieto = destino === null; destino = y; ver(); if (quieto) { pos = scrollY; vel = 0; reloj = performance.now(); requestAnimationFrame(rodar); } };
   ['touchstart', 'mousedown', 'click'].forEach(e => addEventListener(e, parar, { passive: true, capture: true }));
   // portada: un gesto, una pestaña; después de Aprende sigue Entrenamiento
+  // si la página todavía se acomoda, el gesto cuenta desde donde iba a quedar: ninguno se pierde
   const avanza = d => {
-    if (scrollY <= finHero() + 1) { const n = PORTADA.act + d; if (n > PORTADA.ult) ir(rec.offsetTop); else PORTADA.ir(n); }
-    else ir(d < 0 ? finHero() : rec.offsetTop);
+    const F = finHero(), y = (dedo ? iba : null) ?? destino ?? scrollY; iba = null; porDedo = !!dedo;
+    if (y > F + 1) { ir(d > 0 ? puntos().find(p => p > y + 4) ?? rec.offsetTop : puntos().filter(p => p < y - 4 && p >= F - 1).pop() ?? F); return; }
+    const n = Math.max(0, Math.round(y / F * PORTADA.ult) + d);
+    if (n > PORTADA.ult) ir(rec.offsetTop); else if (scrollY <= F + 1 && destino === null) PORTADA.ir(n); else ir(n * F / PORTADA.ult);
   };
+  // en Entrenamiento, subir también va de una pantalla por gesto
+  const techo = () => rec.offsetTop + rec.offsetHeight - innerHeight;
   let dedo = null;
   addEventListener('touchstart', e => { dedo = e.touches.length > 1 || (visualViewport?.scale || 1) > 1.02 || e.target.closest?.('#menu') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, mio: null, hecho: false }; }, { passive: true });
   const mueve = e => {
@@ -583,37 +606,37 @@ if ('IntersectionObserver' in window) {
     if (dedo.mio === null) {
       if (!dy && !dx) return;
       if (Math.abs(dx) > Math.abs(dy) * 1.3) dedo.hecho = true; // de lado: lo atiende el teléfono
-      dedo.mio = dedo.hecho ? y <= finHero() + 1 : y <= finHero() + 1 ? !(d < 0 && y <= 1) : y <= tope + 2 && (d < 0 || y < tope - 2);
+      dedo.mio = dedo.hecho ? y <= finHero() + 1 : y <= finHero() + 1 ? !(d < 0 && y <= 1) : d < 0 ? y <= techo() : y < tope - 2;
       if (!dedo.mio) return;
     }
     if (e.cancelable) e.preventDefault();
     if (!dedo.hecho && Math.abs(dy) >= 24) { dedo.hecho = true; avanza(d); }
   };
   // solo en la portada el dedo pasa pestañas; en el resto de la página el scroll es el del navegador
-  let puesto = false; const escucha = () => { const z = scrollY <= rec.offsetTop + 2; if (z !== puesto) { puesto = z; document[z ? 'addEventListener' : 'removeEventListener']('touchmove', mueve, { passive: false }); } };
+  let puesto = false; const escucha = () => { const z = scrollY <= techo(); if (z !== puesto) { puesto = z; document[z ? 'addEventListener' : 'removeEventListener']('touchmove', mueve, { passive: false }); } };
   addEventListener('scroll', escucha, { passive: true }); escucha();
   ['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => { const y = scrollY, a = finHero(), b = rec.offsetTop; if (dedo && !dedo.hecho && destino === null && y > a + 2 && y < b - 2) ir(y - a < b - y ? a : b); dedo = null; }, { passive: true }));
   let calma; addEventListener('scroll', () => { clearTimeout(calma); calma = setTimeout(() => { if (dedo || destino !== null || scrollY <= 0 || scrollY > finHero() + 1) return; const y = PORTADA.act * finHero() / PORTADA.ult; if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' }); }, 220); }, { passive: true });
-  let hasta = 0, ultimo = 0, suma = 0, dir = 0, hecho = false, hist = [], crece = 0;
+  let hasta = 0, ultimo = 0, suma = 0, dir = 0, hecho = false, hist = [], crece = 0, piso = 1e9;
   const paso = d => {
-    if (destino === null && scrollY <= finHero() + 1) { if (d > 0 || PORTADA.act) { hasta = performance.now() + 760; avanza(d); } return; }
+    if ((destino ?? scrollY) <= finHero() + 1) { if (d > 0 || PORTADA.act) { hasta = performance.now() + 640; avanza(d); } return; }
     const y = destino ?? scrollY, P = puntos(), n = d > 0 ? P.find(p => p > y + 4) : P.filter(p => p < y - 4).pop();
-    if (n === undefined) return; hasta = performance.now() + 760; ir(n);
+    if (n === undefined) return; hasta = performance.now() + 640; ir(n);
   };
   // de miembro fundador hacia abajo se lee con scroll normal
   const libre = d => { const y = destino ?? scrollY, o = of.getBoundingClientRect().top + scrollY - cabeza(); return d > 0 ? y >= o : y > o + 4; };
   addEventListener('wheel', e => {
     if (e.ctrlKey) return; if (!e.deltaY && !e.deltaX) { if (!libre(1)) e.preventDefault(); return; } // Safari decide con el primer aviso del gesto, aunque venga en cero
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const t = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), d = Math.sign(e.deltaY), nuevo = t - ultimo > 160 || (d !== dir && v > 4); ultimo = t;
-    if (nuevo) { hecho = false; suma = crece = 0; hist = []; dir = d; }
+    const t = e.timeStamp || performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), d = Math.sign(e.deltaY), nuevo = t - ultimo > 160 || (d !== dir && v > 4); ultimo = t;
+    if (nuevo) { hecho = false; suma = crece = 0; hist = []; dir = d; piso = 1e9; }
     const media = hist.reduce((a, b) => a + b, 0) / (hist.length || 1), igual = v >= 50 && hist.length > 2 && hist.slice(-3).every(x => x === v); hist.push(v); if (hist.length > 6) hist.shift();
     if (libre(e.deltaY)) { parar(); hecho = true; return; }
     e.preventDefault();
     if (hecho) { // la inercia del trackpad no cuenta como otro gesto: hace falta un impulso claro, o la rueda de un mouse que sigue girando
-      crece = v > media * 2.2 + 18 ? crece + 1 : 0;
+      piso = Math.min(piso, v); crece = v > Math.min(media * 2.2 + 18, piso * 2 + 12) ? crece + 1 : 0;
       if (t < hasta || !(crece > 1 || igual)) return;
-      hecho = false; suma = crece = 0;
+      hecho = false; suma = crece = 0; piso = 1e9;
     }
     suma += v; if (suma > 24) { hecho = true; paso(d); }
   }, { passive: false });
