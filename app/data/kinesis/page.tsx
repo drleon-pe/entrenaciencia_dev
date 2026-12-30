@@ -21,7 +21,9 @@ export default async function ListaKinesis({ searchParams }: { searchParams: Pro
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      <a href="/data" className="text-sm font-medium text-[#01506B] underline underline-offset-4">Volver al panel</a>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#01506B] underline-offset-4 [&_a]:underline">
+        <a href="/data">Volver al panel</a><a href="/data/kinesis/resultados">Ver resultados de la página</a>
+      </div>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-2xl font-bold">Lista de Kinesis</h1>
         {!!filas.length && <a href={`/api/data/kinesis${ver ? `?estado=${ver}` : ''}`} className={`${boton} bg-[#0B1F2C] text-white`}>Descargar {ver ? ESTADOS_KINESIS[ver].toLowerCase() : 'todos'}</a>}

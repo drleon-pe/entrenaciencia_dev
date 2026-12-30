@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Resultados de Kinesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Unbounded;src:url(/kinesis/fuentes/unbounded-latin.woff2) format('woff2');font-weight:200 900;font-display:swap}
+body{--c:#23D3FF;--y:#FFC300;--g:#9CE2B6;--r:#FF8A8A;--dim:#A3AEBD;--line:rgba(255,255,255,.12);--cel:linear-gradient(100deg,#5BE4FF,#23D3FF 55%,#12A9D8);color-scheme:dark;margin:0;color:#fff;background:#05070B;font:400 15px/1.55 Poppins,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}p{margin:0;color:var(--dim)}svg{display:block;width:100%;overflow:visible}
+.in{max-width:1180px;margin:auto;padding:0 18px}
+section{border-top:1px solid var(--line);border-radius:40px 40px 0 0;padding:40px 0 64px}
+h1,h2{font:800 clamp(27px,7.4vw,46px)/1.04 Unbounded,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
+h3{font:600 17px/1.3 Unbounded,sans-serif;letter-spacing:-.03em;margin:0}
+.big{font:300 clamp(40px,11vw,64px)/1 Unbounded,sans-serif;letter-spacing:-.07em}
+.seg{display:flex;gap:2px;border-radius:99px;padding:4px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;min-height:44px;padding:0 15px;border:0;border-radius:99px;background:none;color:var(--dim);font:600 12.5px Unbounded,sans-serif;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{color:#05070B;background:var(--cel);box-shadow:0 0 22px rgba(35,211,255,.35)}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.up{color:var(--g)}.down{color:var(--r)}.warn{color:var(--y)}.nota{font-size:13.5px}
+.row{display:grid;grid-template-columns:1fr auto;gap:9px 14px;padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.row>span:nth-child(2){font-weight:600}.row em{font-style:normal;font-weight:400;color:var(--dim);margin-left:6px}
+.bar{grid-column:1/-1;height:8px;border-radius:9px;background:rgba(255,255,255,.07)}.bar i{display:block;height:100%;border-radius:9px;background:var(--cel)}
+.split{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
+@container(min-width:800px){.in{padding:0 40px}section{border-radius:56px 56px 0 0;padding:56px 0 84px}.split{grid-template-columns:5fr 7fr;gap:72px}}
+#top{background:radial-gradient(75% 560px at 62% 0,rgba(35,211,255,.2),transparent 75%)}
+header{display:grid;gap:18px;padding:22px 0 28px}.logo{position:relative;width:max-content;font:300 34px/1 Unbounded,sans-serif;letter-spacing:-.085em;padding-right:15px}.logo svg{position:absolute;right:0;top:-4px;width:24px;height:42px;overflow:visible}
+#custom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#custom label{font-size:13px;color:var(--dim)}#custom input{display:block;width:100%;height:46px;margin-top:4px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);color:#fff;font:400 16px Poppins,sans-serif;color-scheme:dark}#custom input:focus-visible{outline:2px solid var(--c)}
+#aviso{margin:0 0 28px;padding:14px 18px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,195,0,.07);color:#fff}
+#hero{display:grid;gap:26px;padding-bottom:44px;align-items:end}#tasa{font-size:clamp(62px,19vw,118px);margin:10px 0 14px -4px}#tasad small{font-size:15px;font-weight:600}
+#kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}#kpis div{padding:18px 0;border-bottom:1px solid var(--line)}#kpis span{color:var(--dim);font-size:14px}#kpis b{display:block;font:600 21px/1.35 Unbounded,sans-serif;letter-spacing:-.05em}#kpis small{font-size:13.5px}
+@container(min-width:800px){header{grid-template-columns:auto 1fr;align-items:center}#when2{justify-self:end}.logo{font-size:42px}.logo svg{height:50px;width:28px}#tasa{font-size:clamp(66px,8.6cqw,112px)}#hero{grid-template-columns:6fr 6fr;gap:64px;padding:26px 0 56px}#kpis{grid-template-columns:repeat(6,auto);justify-content:space-between;gap:0 24px}#kpis div{border:0;padding:24px 0}#kpis b{font-size:24px}}
+#app{display:grid;grid-template-columns:minmax(0,1fr)}main{container-type:inline-size;min-height:100vh;transition:opacity .2s}main[aria-busy=true] .tab{opacity:.45}
+#menubar{display:flex;align-items:center;gap:12px}#menu{width:44px;height:44px;margin-left:-11px;padding:11px;border:0;background:none;cursor:pointer}
+#side{position:fixed;z-index:5;inset:0 auto 0 0;width:min(292px,84vw);padding:26px 14px;background:#080C13;border-right:1px solid var(--line);border-radius:0 32px 32px 0;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;overflow-y:auto}
+#side .logo{margin:0 0 30px 12px}#side nav{display:grid;gap:4px}#side nav+nav{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+#side a{display:flex;align-items:center;gap:13px;min-height:48px;padding:0 15px;border-radius:99px;color:var(--dim);text-decoration:none;font:600 13px Unbounded,sans-serif;letter-spacing:-.03em}#side a svg{width:20px;height:20px;flex:none;fill:currentColor}
+#side a:hover{color:#fff;background:rgba(255,255,255,.05)}#side a[aria-current]{color:#05070B;background:var(--cel);box-shadow:0 0 22px rgba(35,211,255,.3)}
+#shade{position:fixed;z-index:4;inset:0;background:rgba(2,4,7,.7);opacity:0;pointer-events:none;transition:opacity .28s}.open #side{transform:none;visibility:visible}.open #shade{opacity:1;pointer-events:auto}
+.tab{scroll-margin-top:100vh;animation:in .35s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(min-width:1000px){#app{grid-template-columns:264px minmax(0,1fr)}#side{position:sticky;top:0;height:100vh;width:auto;border-radius:0;transform:none;visibility:visible;padding-top:34px;background:rgba(8,12,19,.7)}#shade,#menubar{display:none}main header{grid-template-columns:1fr!important}}
+#funnel{background:radial-gradient(60% 60% at 68% 42%,rgba(35,211,255,.1),transparent 75%)}#fnote{max-width:560px;font-size:17px;margin-bottom:34px}#fbox{position:relative}#fbox svg{position:absolute;inset:0;height:100%}
+#steps{position:relative;margin:0;padding:0;list-style:none}#steps li{height:112px;padding-top:14px;width:47%}#steps span{font-size:14px;color:var(--dim)}#steps b{display:block;font:600 23px/1.3 Unbounded,sans-serif;letter-spacing:-.05em}#steps small{display:block;font-size:13.5px}
+@container(min-width:800px){#steps li{width:32%}#steps b{font-size:27px}}
+.pair{display:grid;gap:52px;grid-template-columns:minmax(0,1fr)}.pair h3{padding-bottom:10px}@container(min-width:800px){.pair{grid-template-columns:1fr 1fr;gap:72px}}
+table{width:100%;border-collapse:collapse;margin-top:20px}th{font-weight:400;font-size:13px;color:var(--dim);text-align:right;padding:8px 0 8px 8px}td{padding:16px 0 16px 8px;border-top:1px solid var(--line);text-align:right;font-weight:600;font-size:14px;white-space:nowrap}th:first-child,td:first-child{text-align:left;width:40%;padding:16px 12px 16px 0;overflow-wrap:anywhere;white-space:normal}td:first-child{font-weight:500}td .bar{margin-top:9px;height:6px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23D3FF" stop-opacity="0"/><stop offset="1" stop-color="#23D3FF"/></linearGradient><symbol id="orb" viewBox="0 0 28 50" overflow="visible"><path d="M-8 3C14-3 32 16 23 37" fill="none" stroke="url(#lg)" stroke-width="2.6"/><circle cx="18" cy="40" r="5" fill="#23D3FF"/></symbol></defs></svg>
+<div id="app"><aside id="side"><div class="logo" role="img" aria-label="Kinesis">kinesis<svg aria-hidden="true"><use href="#orb"/></svg></div>
+<nav aria-label="Secciones del panel"><a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Resumen</a><a href="#funnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4 1.5v-9z"/></svg>Embudo</a><a href="#engagement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3.5v8H4zM10.2 4h3.5v16h-3.5zM16.5 8H20v12h-3.500z"/></svg>Interés</a><a href="#clicks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 7.500-6.300 1.900L18.500 19 16 21l-5-6.800L7.300 19z"/></svg>Clics</a><a href="#segments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 109 10h-9zM13.500 2.500V10.500h8a8.500 8.500 0 00-8-8z"/></svg>Dónde convierte</a></nav>
+<nav aria-label="Otros paneles"><a href="/data/kinesis">Lista de inscritos</a><a href="/data">Panel del curso</a></nav></aside><div id="shade"></div><main id="main" aria-busy="true">
+<div id="top"><div class="in"><header><div id="menubar"><button id="menu" aria-label="Abrir secciones" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button><div class="logo" role="img" aria-label="Kinesis">kinesis<svg aria-hidden="true"><use href="#orb"/></svg></div></div>
+<div id="when2"><div class="seg" id="range" role="group" aria-label="Periodo"></div><div id="custom" hidden><label>Desde<input type="date" id="from"></label><label>Hasta<input type="date" id="to"></label></div></div></header>
+<p id="aviso" role="status">Cargando los datos…</p></div></div>
+<div id="todo" hidden>
+<section class="tab" id="overview"><div class="in"><div id="hero"><div><h1 style="font-size:clamp(20px,5.4vw,30px);margin:0">Visitantes que se inscriben y confirman</h1><div id="tasa" class="big"></div><div id="tasad"></div></div><div><p id="unit" style="font-size:14px;margin-bottom:6px"></p><svg id="trend" height="160" role="img" aria-label="Porcentaje de visitantes que confirman, a lo largo del periodo"></svg></div></div>
+<div id="kpis"></div><p id="rnote" class="nota" style="padding:16px 0 48px"></p></div></section>
+<section class="tab" id="funnel"><div class="in"><h2>Embudo</h2><p id="fnote"></p><div id="fbox"><svg id="fun" role="img" aria-label="Embudo; cada valor está escrito al costado"></svg><ol id="steps"></ol></div>
+<p class="nota" style="margin:20px 0 0">Cada persona cuenta una vez. Quien abre el formulario sin bajar hasta la oferta también cuenta en ese paso. El ancho usa una escala de raíz cuadrada para que los últimos pasos se vean.</p></div></section>
+<section class="tab" id="engagement"><div class="in split"><div><h2>Interés</h2><div id="er" class="big"></div><p style="margin-top:12px">de los visitantes bajó más allá de la portada.</p></div><div><h3>Cuántos llegaron a cada sección</h3><div id="secs"></div></div></div></section>
+<section class="tab" id="clicks"><div class="in"><h2 style="margin-bottom:34px">Clics</h2><div class="pair"><div><h3>Clics por botón</h3><div id="cta"></div></div><div><h3>Preguntas que más abren</h3><div id="faq"></div></div></div></div></section>
+<section class="tab" id="segments"><div class="in"><h2 style="margin-bottom:24px">Dónde convierte</h2><div class="seg" id="dim" role="group" aria-label="Agrupar por"></div><table><thead><tr><th id="th1">Grupo</th><th>Visitantes</th><th>Confirmados</th><th>Tasa</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+</div></main></div>
+<script>{
+const $=i=>document.getElementById(i),DAY=864e5,ZONA='America/Lima';
+const n=x=>Math.round(x).toLocaleString('es-PE'),pc=(x,d=1)=>(isFinite(x)?x*100:0).toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+// Los nombres de campaña y anuncio vienen de la dirección que abre cada visitante: nunca se pintan como HTML.
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dia=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:ZONA}),ms=d=>Date.parse(d+'T12:00:00-05:00');
+const dm=d=>new Date(ms(d)).toLocaleDateString('es-PE',{day:'numeric',month:'short',timeZone:ZONA}).replace('.','');
+const POCOS=100,PRE={Hoy:1,'7 días':7,'30 días':30,'90 días':90};
+let range='7 días',desde,hasta,M='Origen',R,cur,prev,pedido=0;
+const elegir=()=>{hasta=dia(Date.now());desde=dia(ms(hasta)-(PRE[range]-1)*DAY)};
+const seg=(id,items,on,fn)=>{const e=$(id);e.innerHTML=items.map(x=>`<button aria-pressed="${x===on}">${x}</button>`).join('');[...e.children].forEach((b,i)=>b.onclick=()=>{const l=e.scrollLeft;fn(items[i]);e.scrollLeft=l;e.children[i]?.focus({preventScroll:true})})};
+const gris=t=>`<small style="color:var(--dim)">${t}</small>`,div=(a,b)=>b?a/b:0;
+const delta=(a,b,pts)=>{if(!prev)return gris('sin periodo anterior');if(!pts&&!b)return gris('antes: 0');const d=pts?(a-b)*100:(a/b-1)*100,t=Math.abs(d).toLocaleString('es-PE',{maximumFractionDigits:1});return t==='0'?gris('sin cambio'):`<small class="${d>=0?'up':'down'}">${d>=0?'+':'−'}${t}${pts?' pts':' %'}</small>`};
+const bars=(a,max,f,vacio)=>a.length?a.map(x=>`<div class="row"><span>${esc(x.nombre)}</span><span>${f(x.n)}</span><div class="bar"><i style="width:${div(x.n,max)*100}%"></i></div></div>`).join(''):`<p style="padding:13px 0">${vacio}</p>`;
+function curve(p){let d=`M${p[0]}`;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],m=(a[0]+b[0])/2;d+=`C${m},${a[1]} ${m},${b[1]} ${b}`}return d}
+function draw(){
+ const st=cur.pasos,W=$('fun').clientWidth,H=112,h=st.length*H,x0=W*(W>700?.36:.48),cx=(x0+W)/2,half=(W-x0)/2-8,w=st.map(s=>Math.max(3,half*Math.sqrt(div(s.n,st[0].n))));
+ if(W){$('fun').setAttribute('viewBox',`0 0 ${W} ${h}`);
+ let l=`M${cx-w[0]},0`,q='';for(let i=0;i<w.length;i++){const a=w[i],b=w[i+1]??a,y=i*H,e=y+H;l+=`L${cx-a},${y+H*.42}C${cx-a},${y+H*.8} ${cx-b},${y+H*.62} ${cx-b},${e}`;q=`C${cx+b},${y+H*.62} ${cx+a},${y+H*.8} ${cx+a},${y+H*.42}L${cx+a},${y}`+q}
+ const sh=l+`L${cx+w.at(-1)},${h}`+q+'Z';
+ $('fun').innerHTML=`<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0E3A55"/><stop offset=".4" stop-color="#12A9D8"/><stop offset="1" stop-color="#5BE4FF"/></linearGradient><linearGradient id="sh"><stop stop-color="#05070B" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#05070B" stop-opacity=".55"/></linearGradient><filter id="gl" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="26"/></filter></defs><path d="${sh}" fill="#23D3FF" opacity=".3" filter="url(#gl)"/><path d="${sh}" fill="url(#fg)"/><path d="${sh}" fill="url(#sh)"/>`+st.map((s,i)=>i?`<line x1="0" x2="${W}" y1="${i*H}" y2="${i*H}" stroke="#fff" stroke-opacity=".1"/><line x1="${cx-w[i]}" x2="${cx+w[i]}" y1="${i*H}" y2="${i*H}" stroke="#05070B" stroke-width="3"/>`:'').join('')}
+ const by=cur.dias.length>31?7:1,b=[];for(let i=cur.dias.length;i>0;i-=by){const g=cur.dias.slice(Math.max(0,i-by),i);b.unshift([g[0].dia,g.reduce((t,x)=>t+x.confirmados,0),g.reduce((t,x)=>t+x.n,0)])}
+ const v=b.filter(x=>x[2]).map(x=>[x[0],x[1]/x[2]]),t=$('trend'),TW=t.parentNode.clientWidth;if(!TW)return;
+ $('unit').textContent=v.length<2?'La curva aparece desde el segundo día con visitas.':by>1?'Por semana':'Por día';t.style.display=v.length<2?'none':'';if(v.length<2)return;
+ const mx=Math.max(...v.map(x=>x[1]))||1,p=v.map((x,i)=>[3+i*(TW-9)/(v.length-1),130-x[1]/mx*112]),e=p.at(-1);
+ t.setAttribute('viewBox',`0 0 ${TW} 160`);t.innerHTML=`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#23D3FF" stop-opacity=".35"/><stop offset="1" stop-color="#23D3FF" stop-opacity="0"/></linearGradient></defs><path d="${curve(p)}L${e[0]},134L3,134Z" fill="url(#tg)"/><path d="${curve(p)}" fill="none" stroke="#23D3FF" stroke-width="2.5"/><circle cx="${e[0]}" cy="${e[1]}" r="11" fill="#23D3FF" opacity=".3"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#fff"/><g fill="#a9b3c3" font-size="13" font-family="Poppins"><text y="156">${dm(v[0][0])}</text><text x="${TW}" y="156" text-anchor="end">${dm(v.at(-1)[0])}</text></g>`}
+const PAIS=new Intl.DisplayNames(['es'],{type:'region'});
+function table(){seg('dim',Object.keys(cur.grupos),M,x=>{M=x;table()});const a=cur.grupos[M],m=Math.max(...a.map(x=>div(x.confirmados,x.n)))||1;
+ const nom=x=>{if(M==='País'&&/^[A-Z]{2}$/.test(x))try{return PAIS.of(x)}catch{}return x};
+ $('th1').textContent=M;$('tb').innerHTML=a.map(x=>`<tr><td>${esc(nom(x.nombre))}<div class="bar"><i style="width:${div(x.confirmados,x.n)/m*100}%"></i></div></td><td>${n(x.n)}</td><td>${n(x.confirmados)}</td><td>${pc(div(x.confirmados,x.n))}</td></tr>`).join('')||'<tr><td colspan="4">Sin visitas en este periodo.</td></tr>'}
+function controles(){seg('range',[...Object.keys(PRE),'Elegir'],range,x=>{range=x;if(PRE[x]){elegir();cargar()}controles()});$('custom').hidden=range!=='Elegir';$('from').value=desde;$('to').value=hasta;$('to').max=$('from').max=dia(Date.now())}
+function pintar(){cur=R.actual;prev=R.anterior;const o=cur,p=prev,st=o.pasos,tasa=x=>div(x.confirmados,x.visitantes),poco=o.visitantes<POCOS;
+ $('todo').hidden=false;$('from').min=$('to').min=dia(R.inicio);
+ $('aviso').hidden=!poco;$('aviso').textContent=o.visitantes?`Van ${n(o.visitantes)} ${o.visitantes===1?'visitante':'visitantes'} en este periodo. Con menos de ${POCOS}, una sola persona mueve mucho los porcentajes: todavía no sirven para decidir cambios.`:'Todavía no hay visitas en este periodo.';
+ $('tasa').textContent=o.visitantes?pc(tasa(o)):'–';$('tasad').innerHTML=p?delta(tasa(o),tasa(p),true)+` <span style="color:var(--dim)">antes: ${pc(tasa(p))}</span>`:gris(`${n(o.confirmados)} de ${n(o.visitantes)} visitantes`);
+ const left=Math.max(0,Math.round((ms(dia(R.cierre-1))-ms(dia(Date.now())))/DAY));
+ $('kpis').innerHTML=[['Visitantes',n(o.visitantes),delta(o.visitantes,p?.visitantes)],['Inscritos',n(o.inscritos),delta(o.inscritos,p?.inscritos)],['Confirmados',n(o.confirmados),delta(o.confirmados,p?.confirmados)],['Confirman su correo',o.inscritos?pc(div(o.confirmados,o.inscritos),0):'–',gris('de los inscritos')],['Cupos ocupados',n(R.cupos.ocupados),gris(`de ${n(R.cupos.total)}, en total`)],['Días para el cierre',n(left),gris('cierra el 15 ene')]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b>${x[2]}</div>`).join('');
+ const x=o.excluidos;$('rnote').textContent=`Mide desde el 30 de diciembre de 2026, 13:41. No se cuentan ${n(x.equipo)} ${x.equipo===1?'navegador':'navegadores'} del equipo ni ${n(x.robots)} ${x.robots===1?'robot':'robots'}. Los cupos ocupados incluyen a todos los inscritos, también al equipo.`;
+ const r=a=>a.map((s,i)=>i?div(s.n,a[i-1].n):1),ra=r(st),rb=p&&r(p.pasos),df=ra.map((a,i)=>rb?a-rb[i]:0),bad=df.indexOf(Math.min(...df)),fell=!poco&&p?.visitantes>=POCOS&&df[bad]<-.0005;
+ $('fnote').textContent=!o.visitantes?'Todavía no hay visitas en este periodo.':poco?`Faltan ${n(POCOS-o.visitantes)} visitantes para señalar qué paso revisar primero.`:!p||p.visitantes<POCOS?'Aún no hay un periodo anterior con suficientes visitantes para comparar.':fell?`Revisa primero «${st[bad].nombre}»: es el paso que más bajó, de ${pc(rb[bad])} a ${pc(ra[bad])}.`:'Todos los pasos se mantuvieron o mejoraron.';
+ $('steps').innerHTML=st.map((s,i)=>`<li><span>${s.nombre}</span><b>${n(s.n)}</b><small class="${fell&&i===bad?'warn':''}">${i?(st[i-1].n?pc(ra[i])+' del paso anterior':'–'):'100 %'}</small></li>`).join('');
+ $('er').textContent=o.visitantes?pc(div(o.bajaron,o.visitantes),0):'–';$('secs').innerHTML=bars(o.secciones,o.visitantes,v=>`${pc(div(v,o.visitantes),0)} <em>${n(v)}</em>`,'');
+ const tot=o.clics.reduce((t,c)=>t+c.n,0);$('cta').innerHTML=bars(o.clics,o.clics[0]?.n,v=>`${n(v)} <em>${pc(div(v,tot),0)}</em>`,'Nadie ha tocado un botón en este periodo.');
+ $('faq').innerHTML=bars(o.preguntas,o.preguntas[0]?.n,v=>`${n(v)} <em>${v===1?'persona':'personas'}</em>`,'Nadie ha abierto una pregunta en este periodo.');
+ table();draw()}
+async function cargar(){const k=++pedido;$('main').setAttribute('aria-busy','true');
+ try{const r=await fetch('/api/data/kinesis/resultados?'+new URLSearchParams({desde,hasta}),{cache:'no-store'});if(r.status===401){location.href='/data/login';return}if(!r.ok)throw 0;const j=await r.json();if(k!==pedido)return;R=j;pintar()}
+ catch{if(k!==pedido)return;$('aviso').hidden=false;$('aviso').textContent=R?'No se pudieron actualizar los datos. Lo que ves es de la última lectura.':'No se pudieron leer los datos. Recarga la página en unos segundos.'}
+ if(k===pedido)$('main').setAttribute('aria-busy','false')}
+for(const id of['from','to'])$(id).onchange=()=>{const a=$('from').value,b=$('to').value;if(!a||!b)return;desde=a;hasta=b;if(a>b)id==='from'?hasta=a:desde=b;controles();cargar()};
+// Secciones. La dirección (#funnel, #segments…) abre esa sección.
+const TABS=[...document.querySelectorAll('.tab')].map(x=>x.id),app=$('app'),drawer=o=>{app.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+const show=()=>{const h=location.hash.slice(1),t=TABS.includes(h)?h:TABS[0];TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#side a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));drawer(false);scrollTo(0,0);if(cur)draw()};
+addEventListener('hashchange',show);$('menu').onclick=()=>{drawer(true);document.querySelector('#side [aria-current]').focus()};$('shade').onclick=()=>drawer(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&app.classList.contains('open')){drawer(false);$('menu').focus()}});
+document.querySelectorAll('#side a[href^="#"]').forEach(a=>a.addEventListener('click',()=>drawer(false)));
+new ResizeObserver(()=>cur&&draw()).observe($('main'));document.fonts?.ready.then(()=>cur&&draw());
+elegir();controles();show();cargar();
+setInterval(()=>{if(document.hidden)return;if(PRE[range]){elegir();controles()}cargar()},3e5);
+}</script></body></html>

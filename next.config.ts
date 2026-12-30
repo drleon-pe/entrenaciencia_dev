@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   // by the Node.js API routes that need them.
   serverExternalPackages: ['playwright', 'puppeteer-core', '@sparticuz/chromium'],
 
+  // El diseño del panel de resultados es un archivo HTML que se lee en el servidor: hay que incluirlo al publicar.
+  outputFileTracingIncludes: { '/data/kinesis/resultados': ['./app/data/kinesis/resultados/panel.html'] },
+
   async rewrites() {
     return [
       // Kinesis es la página principal (sitio estático en public/kinesis/). La portada anterior está en la rama respaldo-pagina-principal.

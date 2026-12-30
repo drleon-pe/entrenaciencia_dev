@@ -29,7 +29,7 @@ export const VERSIONES_PANEL = VERSIONES.filter((v) => Date.parse(v.desde) >= Da
 
 /** Navegadores del equipo (prefijo del anonymous_id). PANEL_EQUIPO en Vercel agrega más, separados por coma. */
 const EQUIPO_POR_DEFECTO = ['f8f31a93', '55d42401', '99e26533', 'a39bc8d4'];
-const DOMINIO_DEMO = 'vercel.app';
+export const DOMINIO_DEMO = 'vercel.app';
 
 /**
  * Países a los que apuntan los anuncios (código ISO). Un clic de anuncio desde otro país es el robot
@@ -42,7 +42,7 @@ function lista(env: string | undefined, porDefecto: string[]): string[] {
   const extra = (env ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   return extra.length ? extra : porDefecto;
 }
-const equipo = () => [...EQUIPO_POR_DEFECTO, ...lista(process.env.PANEL_EQUIPO, [])];
+export const equipo = () => [...EQUIPO_POR_DEFECTO, ...lista(process.env.PANEL_EQUIPO, [])];
 const paisesAnuncios = () => lista(process.env.PANEL_PAISES_ANUNCIOS, PAISES_ANUNCIOS_POR_DEFECTO).map((p) => p.toUpperCase());
 
 let cliente: SupabaseClient | null = null;
@@ -88,7 +88,7 @@ export function limpiar(v: unknown): string {
   }
 }
 
-function dispositivo(ua: string, path: string): string {
+export function dispositivo(ua: string, path: string): string {
   if (!ua && !path) return 'Sin dato';
   if (path.includes('movil')) return 'Celular';
   if (path.includes('escritorio')) return 'Computadora';
@@ -119,10 +119,10 @@ export function esAnuncio(v: Fila): boolean {
   return plataforma(v) !== '';
 }
 
-const MACRO_SIN_REEMPLAZAR = /__[A-Z_]+__|\{\{[^}]*\}\}/;
+export const MACRO_SIN_REEMPLAZAR = /__[A-Z_]+__|\{\{[^}]*\}\}/;
 /** Una campaña cuenta como activa si tuvo clics reales en estas últimas horas (una pausada deja de recibirlos al instante). */
 export const HORAS_ACTIVA = 6;
-const ROBOT_UA = /meta-externalads|facebookexternalhit|facebookcatalog|bytespider|tiktokspider|bot\b|crawler|spider|headless/i;
+export const ROBOT_UA = /meta-externalads|facebookexternalhit|facebookcatalog|bytespider|tiktokspider|bot\b|crawler|spider|headless/i;
 
 /** Nombre corto de cada sección de la landing (data-screen-label), en el orden en que aparecen. */
 const SECCIONES: [string, string][] = [
@@ -157,7 +157,7 @@ function ubicacion(v: Fila): string {
 }
 
 /** Nombre del anuncio, conjunto y campaña según la plataforma (TikTok: utm_content = anuncio, utm_term = grupo). */
-function nombreAnuncio(v: Fila): string {
+export function nombreAnuncio(v: Fila): string {
   // TikTok manda en __CID_NAME__ el archivo del creativo antes del nombre ("L8-a_MyxXjBz3.png_L8-A"): queda solo "L8-A".
   const n = etiqueta(v.utm_content).replace(/^.*\.(png|jpe?g|webp|gif|mp4|mov)_/i, '');
   if (n) return n;
@@ -168,7 +168,7 @@ function nombreAnuncio(v: Fila): string {
 function nombreConjunto(v: Fila): string {
   return plataforma(v) === 'TikTok' ? etiqueta(v.utm_term) || 'TikTok · sin nombre de grupo' : etiqueta(v.utm_campaign);
 }
-function nombreCampana(v: Fila): string {
+export function nombreCampana(v: Fila): string {
   if (!limpiar(v.utm_source) && plataforma(v)) return `${plataforma(v)} · sin etiquetas (link sin UTM)`;
   return plataforma(v) === 'TikTok' ? etiqueta(v.utm_campaign) || 'TikTok · sin nombre de campaña' : etiqueta(v.utm_medium);
 }
