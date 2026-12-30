@@ -86,11 +86,11 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
     pinta();
   };
   // la página se queda donde la dejan; la pantalla pasa completa de una pestaña a otra, nunca a medias
-  let va = null, vv = 0, antes = 0, dentro = true;
+  let va = null, vv = 0, antes = 0, dentro = true, salto = null, toca = false, quieto = 0;
   const sigue = n => {
     const ya = performance.now(), dt = Math.min(48, ya - antes); antes = ya;
     if (va === null || CALMA) return va = n;
-    for (let q = dt; q > 0; q -= 4) { const h = Math.min(q, 4) / 1000; vv += (81 * (n - va) - 18 * vv) * h; va += vv * h; } // arranca y frena suave
+    for (let q = dt; q > 0; q -= 4) { const h = Math.min(q, 4) / 1000; vv += (68 * (n - va) - 16 * vv) * h; va += vv * h; } // arranca y frena suave
     if (Math.abs(n - va) < .004 && Math.abs(vv) < .05) { va = n; vv = 0; }
     if (va !== n && !id) id = requestAnimationFrame(pinta);
     return va;
@@ -98,18 +98,27 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
   const pinta = () => {
     id = 0; if (scrollY <= 0) fresco = false; else if (!fresco) { fresco = true; mide(); return; } // se mide de nuevo justo al empezar a bajar
     dentro = scrollY <= finHero() + 1;
-    const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t), q = sigue(n);
+    const t = Math.min(N - 1, Math.max(0, scrollY / (finHero() / (N - 1) || 1))), n = Math.round(t);
+    if (salto && salto.a !== n) { va = salto.a; vv = 0; salto = null; }
+    // mientras el dedo o la página se mueven, la pantalla los acompaña; al soltar, termina de entrar completa
+    const f = t - n, sigo = !salto && (toca || performance.now() < quieto), meta = salto ? salto.de + salto.s : n + (sigo ? Math.sign(f) * .5 * (2 * Math.abs(f)) ** 1.7 : 0);
+    let q = sigue(meta), k6 = q;
+    if (salto) { k6 = salto.de + (q - salto.de) * salto.s * (salto.a - salto.de); if (q === meta) { va = q = k6 = n; salto = null; } }
+    if (sigo && !toca && !id) id = requestAnimationFrame(pinta);
+    // al tocar una parte lejana, su pantalla entra directo: no se ven las del medio
+    const lugar = i => !salto || i === salto.de ? i : i === salto.a ? salto.de + salto.s : 99, giro = CALMA ? 0 : Math.max(-6, Math.min(6, vv * 1.7));
     pant.forEach((p, i) => {
-      const d = q - i, e = suave((d + 1 - .1) / .8), s = suave((d - .1) / .8), ve = e > 0 && s < 1; // e: entra; s: sale
+      const d = q - lugar(i), e = lim(d + 1), s = lim(d), ve = e > 0 && s < 1; // e: entra; s: sale
       pon(p, 'visibility', ve ? 'visible' : 'hidden'); if (!ve) { p.classList.remove('toca'); return; } if (n === i) p.classList.add('toca'); // la voz y la cámara pasan una tras otra solo mientras se ven
-      pon(p, 'transform', `translate3d(${((1 - e) * 101 - s * 32).toFixed(2)}%,0,0)`); pon(p, 'opacity', (1 - s * .7).toFixed(3));
+      pon(p, 'transform', `translate3d(${((1 - e) * 101 - s * 30).toFixed(2)}%,0,0) scale(${(1 - s * .07).toFixed(4)})`); pon(p, 'opacity', (1 - s * .65).toFixed(3));
     });
     textos.forEach((x, i) => {
-      const d = q - i, v = suave(1 - (Math.abs(d) - .05) * 2.15), el = i ? x : intro;
-      pon(el, 'opacity', v.toFixed(3)); pon(el, 'visibility', v < .01 ? 'hidden' : 'visible'); if (v >= .01) pon(el, 'transform', `translate3d(0,${(-d * 14).toFixed(1)}px,0)`);
+      const d = q - lugar(i), v = suave(1 - (Math.abs(d) - .03) * 1.9), el = i ? x : intro, sub = i && x.querySelector('small');
+      pon(el, 'opacity', v.toFixed(3)); pon(el, 'visibility', v < .01 ? 'hidden' : 'visible'); if (v < .01) return;
+      pon(el, 'transform', `translate3d(0,${(-d * 38).toFixed(1)}px,0)`); if (sub) { pon(sub, 'transform', `translate3d(0,${(-d * 26).toFixed(1)}px,0)`); pon(sub, 'opacity', suave(1 - Math.abs(d) * 2.7).toFixed(3)); } // el subtítulo llega un instante después
     });
-    pon(capsula, '--k', q.toFixed(3));
-    const cae = baja ? `translate3d(0,${baja}px,0)` : ''; pon(tel, 'transform', cae); pon(capsula, 'transform', cae);
+    pon(capsula, '--k', k6.toFixed(3)); pon(capsula, '--es', (1 + Math.min(.38, Math.abs(vv) * .11)).toFixed(3));
+    const cae = baja ? `translate3d(0,${baja}px,0)` : ''; pon(tel, 'transform', (giro ? 'perspective(1200px) ' : '') + cae + (giro ? ` rotateY(${giro.toFixed(2)}deg)` : '')); pon(capsula, 'transform', cae);
     // de la portada a Entrenamiento: la misma mezcla que entre las demás secciones, sin rodar ni pantalla vacía en medio
     const k = lim((scrollY - finHero()) / escena.offsetHeight), luz = 1 - suave((k - .05) / .55);
     pon(escena, 'opacity', luz.toFixed(3)); pon(escena, 'visibility', luz < .01 ? 'hidden' : 'visible');
@@ -118,7 +127,7 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
   };
   // la página va de una vez al lugar de la pestaña y la pantalla hace el cambio: nada sigue rodando después
   const elegir = n => {
-    n = Math.min(N - 1, Math.max(0, n)); if (Math.abs(n - act) > 1) va = n - Math.sign(n - act);
+    n = Math.min(N - 1, Math.max(0, n)); if (n !== act && Math.abs(n - act) > 1 && !CALMA) { va = act; vv = 0; salto = { de: act, a: n, s: Math.sign(n - act) }; } quieto = 0;
     antes = performance.now(); scrollTo({ top: n * finHero() / (N - 1), behavior: 'instant' }); pinta();
   };
   PORTADA = { get act() { return act; }, ir: elegir, ult: N - 1 };
@@ -130,7 +139,8 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
   HERO.querySelectorAll('.tiendas a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); llegar('reserva'); }));
   tel.addEventListener('touchstart', e => { x0 = e.touches[0]; }, { passive: true });
   tel.addEventListener('touchend', e => { const f = e.changedTouches[0], d = f.clientX - x0.clientX; if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(f.clientY - x0.clientY) * 1.5) elegir(act + (d < 0 ? 1 : -1)); }, { passive: true });
-  addEventListener('scroll', () => { if (!id) id = requestAnimationFrame(pinta); }, { passive: true }); addEventListener('resize', reajusta); fijo(); mide(); document.fonts?.ready.then(mide);
+  addEventListener('scroll', () => { quieto = performance.now() + 130; if (!id) id = requestAnimationFrame(pinta); }, { passive: true }); addEventListener('resize', reajusta);
+  addEventListener('touchstart', () => { toca = true; }, { passive: true }); for (const k of ['touchend', 'touchcancel']) addEventListener(k, e => { toca = e.touches.length > 0; if (!id) id = requestAnimationFrame(pinta); }, { passive: true }); fijo(); mide(); document.fonts?.ready.then(mide);
   // las pantallas se descomprimen antes de que hagan falta: ningún tirón la primera vez
   addEventListener('load', () => pant.forEach(p => p.querySelector('img').decode?.().catch(() => {})));
 })();
@@ -483,7 +493,7 @@ if (OFERTA.garantia) document.querySelector('.fi-ga').hidden = false;
     const q = Math.ceil((fin - Date.now()) / 1000);
     if (q <= 0) { // al terminar no queda ninguna promesa vencida en pantalla
       clearInterval(reloj); raiz.classList.remove('preventa'); raiz.classList.add('cerrada'); document.getElementById('t-of').textContent = 'La membresía de fundador ya cerró';
-      document.querySelectorAll('#comprar,.fin .btn,.pie .btn').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
+      document.querySelectorAll('#comprar').forEach(b => { b.querySelector('span').textContent = 'La preventa terminó'; b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); });
       dispatchEvent(new Event('remedir')); dispatchEvent(new Event('resize')); return;
     }
     [q / 86400, q / 3600 % 24, q / 60 % 60, q % 60].forEach((v, i) => { const t = String(Math.floor(v)).padStart(2, '0'); partes[i].forEach(e => { if (e.textContent !== t) e.textContent = t; }); });
@@ -494,7 +504,7 @@ if (OFERTA.garantia) document.querySelector('.fi-ga').hidden = false;
 /* ---------- flecha fija: siempre invita a la siguiente pieza ---------- */
 (() => {
   const f = document.getElementById('sigue'), barra = document.getElementById('barra'), resto = document.querySelector('.resto'), fondo = document.querySelector('.base');
-  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.fin,.faq')];
+  const pistas = [...document.querySelectorAll('.demo-pista')], bloques = [...document.querySelectorAll('.medicos,.dia,.oferta,.faq')];
   const arriba = el => el.getBoundingClientRect().top + scrollY;
   const paradas = () => {
     return [...[1, 2, 3, 4, 5].map(i => finHero() / 5 * i), ...pistas.flatMap(p => [arriba(p), ...p.dataset.paradas.split(',').map(Number).filter(x => x > 0).map(x => lugar(p, x))]),
@@ -506,8 +516,8 @@ if (OFERTA.garantia) document.querySelector('.fi-ga').hidden = false;
     scrollTo({ top: y ?? document.documentElement.scrollHeight, behavior: document.documentElement.classList.contains('calma') ? 'auto' : 'smooth' });
   });
   // en las secciones de lectura solo aparece al detenerse y si hay lugar: nunca encima de un texto o una caja
-  const cosas = [...resto.querySelectorAll('h2,h3,p,ul,dl,button,a,summary,.pasev,.reloj,.fin-tel')], oferta = document.querySelector('.oferta');
-  const libre = () => { const s = f.getBoundingClientRect(); return !cosas.some(e => { const r = e.getBoundingClientRect(), c = e.closest('.fin-t,.fin-tel'); if (c && c.style.opacity !== '' && +c.style.opacity < .05) return false; return r.height && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left && r.left < s.right; }); };
+  const cosas = [...resto.querySelectorAll('h2,h3,p,ul,dl,button,a,summary,.pasev,.reloj,.ficha')], oferta = document.querySelector('.oferta');
+  const libre = () => { const s = f.getBoundingClientRect(); return !cosas.some(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left && r.left < s.right; }); };
   const ver = quieta => {
     const lee = resto.getBoundingClientRect().top < innerHeight * .5, o = oferta.getBoundingClientRect(), y = innerHeight - 24;
     f.classList.toggle('sobre', barra.classList.contains('ver')); 
@@ -536,7 +546,7 @@ if ('IntersectionObserver' in window) {
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
   // de pie: si caben, las condiciones van bajo el botón; en pantallas bajas cierran la segunda pantalla
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
-  const bloques = [...document.querySelectorAll('.dia,.oferta,.of-2,.faq,.fin,.base')];
+  const bloques = [...document.querySelectorAll('.dia,.oferta,.of-2,.faq,.base')];
   const puntos = () => {
     const total = document.documentElement.scrollHeight, P = [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop)];
     const B = bloques.filter(b => getComputedStyle(b).scrollSnapAlign !== 'none').map(b => ({ y: b.getBoundingClientRect().top + scrollY, m: parseFloat(getComputedStyle(b).scrollMarginTop) || 0 }));
@@ -670,7 +680,7 @@ if ('IntersectionObserver' in window) {
 /* ---------- un solo botón de reservar a la vez: el de la barra se esconde cuando la página muestra el suyo ---------- */
 if ('IntersectionObserver' in window) {
   const cab = document.querySelector('.cab'), a = new Set(), ojo = new IntersectionObserver(v => { v.forEach(e => e.isIntersecting ? a.add(e.target) : a.delete(e.target)); cab.classList.toggle('sin-btn', a.size > 0); }, { rootMargin: '-70px 0px 0px' });
-  document.querySelectorAll('#comprar,.fin .btn').forEach(b => ojo.observe(b));
+  document.querySelectorAll('#comprar').forEach(b => ojo.observe(b));
 }
 
 /* ---------- la barra de arriba no tapa la portada: su fondo aparece al bajar ---------- */
@@ -685,12 +695,4 @@ if ('IntersectionObserver' in window) {
   T.forEach((t, i) => { t.addEventListener('click', () => elige(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); elige(act + d); T[act].focus(); } }); });
   ver(0);
   new IntersectionObserver(v => { clearInterval(reloj); if (v.at(-1).isIntersecting && !tocado) reloj = setInterval(() => { if (!document.hidden) ver((act + 1) % T.length); }, 6000); }, { threshold: .5 }).observe(document.querySelector('.persona'));
-})();
-/* ---------- cierre: aparece cuando la persona baja hacia él; con la barra de Safari escondida no se asoma bajo la tarjeta ---------- */
-(() => {
-  const fin = document.querySelector('.pie .fin'), P = [fin.querySelector('.fin-t'), fin.querySelector('.fin-tel')], pie = matchMedia('(max-width:960px) and (min-height:501px) and (orientation:portrait)');
-  let id = 0, antes = '';
-  const pinta = () => { id = 0; const u = pie.matches ? Math.max(0, Math.min(1, ((innerHeight - fin.getBoundingClientRect().top) / innerHeight - .2) / .2)) : 1, o = (u * u * (3 - 2 * u)).toFixed(3); if (o !== antes) { antes = o; P.forEach(e => { e.style.opacity = o; e.style.pointerEvents = o < .3 ? 'none' : ''; }); } };
-  const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
-  addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
 })();
