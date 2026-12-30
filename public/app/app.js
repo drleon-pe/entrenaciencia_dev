@@ -233,6 +233,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   // rollo: una captura larga que baja dentro del teléfono con el scroll
   const rollos = $('.rollo').map(el => { const [a, b] = tramo(el); return { el, a, b, n: pantallas.indexOf(el.previousElementSibling) }; });
   let yAntes = scrollY, crudo = 0, sc = 0; const plato = pista.querySelector('.p-detec');
+  let salida = 0; // dónde queda la última pantalla de la sección
   let meta = 0, s = null, act = -1, corriendo = false, alto = 1, ancho = 1;
 
   const todas = pista.dataset.paradas.split(',').map(Number);
@@ -248,6 +249,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       const h = tel.offsetHeight, desde = nombre.offsetTop + nombre.offsetHeight + 18, hasta = ALTO() - 86; // deja aire para la flecha
       zPortada = Math.min(1.3, (hasta - desde) / h / 1.05); bajaPortada = desde - rig.offsetTop - h / 2 * (1 - zPortada);
     }
+    salida = lugar(pista, todas.at(-1));
     imanes.forEach(({ el, x }) => { el.style.top = Math.round(x === null ? 0 : lugar(pista, x) - cima) + 'px'; });
     pista.classList.toggle('dormida', lejana()); leer();
   };
@@ -259,7 +261,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     yAntes = scrollY;
     crudo = lim(y / alto) * (FIN + INTRO) - INTRO; meta = crudo;
     entra = lim(1 + y / paso); sale = lim((y - alto) / paso);
-    const luz = Math.min(suave(.28, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.06, .56, sale));
+    const luz = Math.min(suave(.28, .7, entra), ultima ? (sale < 1 ? 1 : 0) : 1 - suave(.06, .72, (scrollY - salida) / (cima + alto + paso - salida))); // se funde a lo largo de todo el paso a la sección siguiente
     // la última escena sube y se apaga con el mismo scroll que trae la tarjeta: un solo movimiento, sin tramo muerto
     const tras = ultima ? Math.max(0, scrollY - lugar(pista, todas.at(-1)) - 4) : 0, baja = 1 - .75 * lim(tras / (paso * 1.1));
     if (ultima) pon(escenario, 'transform', tras ? `translate3d(0,${(-tras * .4).toFixed(1)}px,0)` : 'none');
@@ -276,6 +278,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
     pintar();
     if (s !== meta || sc !== crudo) requestAnimationFrame(cuadro); else { corriendo = false; antes = 0; }
   }
+  const trio = pista.querySelector('.trio'), trioT = trio && [...trio.children];
   const banda = pista.querySelector('.banda'); let bandaVe = false; if (banda) addEventListener('resize', () => { bandaVe = false; });
   function pintar() {
     escenas.forEach(({ el, a, b }) => {
@@ -284,6 +287,10 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
       pon(el, 'opacity', +v.toFixed(3)); pon(el, 'visibility', v < .02 ? 'hidden' : 'visible');
       pon(el, 'transform', `translate3d(0,${(((1 - e) - f) * (movil ? 16 : 40)).toFixed(1)}px,0)`);
     });
+    if (trio) { // los tres especialistas toman el lugar del teléfono; entran uno tras otro con el scroll
+      const u = escenas[1], f = 1 - suave(u.b - .2, u.b + .01, s), t = lim((s - u.a + .06) / .3); pon(campo, 'opacity', +(1 - Math.min(suave(0, .7, t), f)).toFixed(3)); pon(trio, 'visibility', t > 0 && f > .01 ? 'visible' : 'hidden');
+      trioT.forEach((e, i) => { const v = suave(i * .16, i * .16 + .66, t); pon(e, 'opacity', +(v * f).toFixed(3)); pon(e, 'transform', `translate3d(0,${((1 - v) * 34 - (1 - f) * 20).toFixed(1)}px,0)`); });
+    }
     if (banda) { // va con la última escena; su rótulo empieza donde termina el teléfono
       const u = escenas.at(-1).el.style, ve = +u.opacity > .02; pon(banda, 'opacity', u.opacity); pon(banda, 'visibility', u.visibility);
       if (!ve) bandaVe = false; else if (!bandaVe) { const x = rig.getBoundingClientRect().right; if (x > 0) { banda.style.setProperty('--x', x.toFixed(0) + 'px'); bandaVe = true; } }
@@ -423,12 +430,15 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   const ir = n => {
     n = Math.min(ULT, Math.max(0, n)); cancelAnimationFrame(cuadro); if (CALMA) return pinta(n);
     const de = u, t0 = performance.now();
-    const paso = t => { const p = Math.min(1, Math.max(0, (t - t0) / 620)); pinta(de + (n - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); };
+    const paso = t => { const p = Math.min(1, Math.max(0, (t - t0) / 600)); pinta(de + (n - de) * (1 - (1 - p) ** 3)); if (p < 1) cuadro = requestAnimationFrame(paso); };
     cuadro = requestAnimationFrame(paso);
   };
   // avanza sola y vuelve a empezar; al elegir una hora, la espera es más larga para que se lea
-  const marcha = ms => { clearTimeout(turno); if (viva) turno = setTimeout(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); marcha(CADA); }, ms); };
-  const elige = n => { ir(n); marcha(CADA * 2); };
+  let mio = false; // desde el primer toque manda la persona
+  const marcha = ms => { clearTimeout(turno); if (viva && !mio) turno = setTimeout(() => { if (!document.hidden) ir(act === ULT ? 0 : act + 1); marcha(CADA); }, ms); };
+  const suelta = () => { mio = true; clearTimeout(turno); };
+  ['pointerdown', 'focusin', 'keydown'].forEach(e => sec.addEventListener(e, suelta, { passive: true }));
+  const elige = n => { suelta(); ir(n); };
   bot.forEach((b, n) => b.addEventListener('click', () => elige(n)));
   flechas.forEach(b => b.addEventListener('click', () => { sec.classList.add('tocado'); elige((act + +b.dataset.d + li.length) % li.length); }));
   // la línea también se arrastra: la hora sigue al dedo y al soltar queda en la más cercana
@@ -679,6 +689,18 @@ if ('IntersectionObserver' in window) {
   const fin = document.querySelector('.pie .fin'), P = [fin.querySelector('.fin-t'), fin.querySelector('.fin-tel')], pie = matchMedia('(max-width:960px) and (min-height:501px) and (orientation:portrait)');
   let id = 0, antes = '';
   const pinta = () => { id = 0; const u = pie.matches ? Math.max(0, Math.min(1, ((innerHeight - fin.getBoundingClientRect().top) / innerHeight - .2) / .2)) : 1, o = (u * u * (3 - 2 * u)).toFixed(3); if (o !== antes) { antes = o; P.forEach(e => { e.style.opacity = o; e.style.pointerEvents = o < .3 ? 'none' : ''; }); } };
+  const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
+  addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
+})();
+
+/* ---------- avance: un tramo por sección, se llena con el scroll hasta llegar a la membresía ---------- */
+(() => {
+  const T = [...document.querySelectorAll('.avance i')], S = [...document.querySelectorAll('.demo-pista')], fin = document.getElementById('reserva'); let id = 0; const antes = [];
+  const pinta = () => {
+    id = 0; const y = scrollY + 1, fuera = [];
+    S.forEach((s, i) => { const a = s.offsetTop, b = i < S.length - 1 ? S[i + 1].offsetTop : fin.getBoundingClientRect().top + scrollY - innerHeight * .2; fuera.push(Math.max(0, Math.min(1, (y - a) / (b - a))).toFixed(3)); });
+    fuera.forEach((v, i) => { if (v !== antes[i]) { antes[i] = v; T[i].style.setProperty('--p', v); } });
+  };
   const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
 })();
