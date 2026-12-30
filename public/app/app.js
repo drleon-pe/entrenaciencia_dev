@@ -391,7 +391,7 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
 
 /* ---------- miembro fundador: la luz recorre el titanio al llegar y sigue al puntero ---------- */
 (() => {
-  const sec = document.getElementById('reserva'), t = sec.querySelector('.so-t'); if (CALMA) return;
+  const sec = document.getElementById('reserva'), t = sec.querySelector('.ficha'); if (CALMA) return;
   let ve = false, id = 0, l = 130, px = 0;
   const paso = () => {
     const u = Math.max(-1, Math.min(1, sec.getBoundingClientRect().top / innerHeight)), m = 44 + u * 80 + px * 16; // 1: entra; 0: encuadrada; -1: se va
@@ -400,9 +400,6 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   };
   const anda = () => { if (ve && !id) id = requestAnimationFrame(paso); };
   new IntersectionObserver(v => { ve = v.at(-1).isIntersecting; anda(); }, { rootMargin: '10%' }).observe(sec);
-  // la línea de tiempo se dibuja una vez, cuando la tarjeta ya está a la vista
-  const linea = t.querySelector('.ft'); linea.classList.add('espera');
-  new IntersectionObserver((v, o) => { if (v.at(-1).isIntersecting) { linea.classList.remove('espera'); o.disconnect(); } }, { threshold: .9 }).observe(linea);
   addEventListener('scroll', anda, { passive: true });
   if (matchMedia('(hover:hover)').matches) sec.addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; anda(); });
 })();
@@ -465,7 +462,7 @@ if (OFERTA.checkout) {
   b.href = OFERTA.checkout; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
   document.getElementById('aviso').textContent = 'Pagas en la página segura de Hotmart.';
 } else document.getElementById('comprar').addEventListener('click', () => { document.getElementById('aviso').textContent = 'Vista previa: falta conectar el pago de Hotmart.'; });
-if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
+if (OFERTA.garantia) document.querySelector('.fi-ga').hidden = false;
 /* ---------- cuenta regresiva: fecha fija, igual para todos ---------- */
 (() => {
   const fin = Date.parse(OFERTA.cierra), raiz = document.documentElement, partes = ['d', 'h', 'm', 's'].map(k => document.querySelectorAll(`.cuenta [data-t="${k}"]`));
