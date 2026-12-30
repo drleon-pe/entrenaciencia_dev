@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="/kinesis/img/icono-kinesis.svg">
 <link rel="apple-touch-icon" href="/kinesis/img/icono-kinesis-180.png">
 <link rel="preload" as="font" type="font/woff2" href="/kinesis/fuentes/unbounded-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/kinesis/app.css?v=309">
+<link rel="stylesheet" href="/kinesis/app.css?v=310">
 <script>
 /* el código del enlace se guarda aparte y se borra de la dirección antes de que cargue la medición */
 window.codigo = location.hash.slice(1); if (codigo) history.replaceState(null, '', location.pathname + location.search);
@@ -30,7 +30,7 @@ window.codigo = location.hash.slice(1); if (codigo) history.replaceState(null, '
   const $ = s => document.querySelector('.conf-c ' + s), b = $('.btn');
   const pon = (t, p, boton, otra) => { $('h1').textContent = t; $('p').textContent = p; b.hidden = false; b.firstElementChild.textContent = boton; if (otra) b.onclick = e => { e.preventDefault(); location.reload(); }; else b.onclick = null; document.title = t + ' | Kinesis'; };
   const ver = r => {
-    if (r.ok && r.cupo) pon('Tu cupo está reservado', 'El 1 de febrero te escribiremos para que empieces tu mes gratis y entres al grupo de WhatsApp.', 'Ver Kinesis');
+    if (r.ok && r.cupo) pon('Tu cupo está reservado', 'El 1 de febrero te enviaremos por correo el enlace para descargar la app y el del grupo de WhatsApp. Tienes un mes gratis y 50% de descuento en tus primeros 6 meses.', 'Ver Kinesis');
     else if (r.ok) pon('Estás en lista de espera', (r.cerrada ? 'Los cupos de fundador ya cerraron. ' : 'Los 100 cupos ya se llenaron. ') + 'Te escribiremos si se libera uno y cuando salga la app.', 'Ver Kinesis');
     else if (r.error === 'enlace_invalido') pon('Este enlace no funciona', 'Puede estar incompleto. Ábrelo otra vez desde tu correo o vuelve a inscribirte para recibir uno nuevo.', 'Volver a Kinesis');
     else { pon('No pudimos confirmar tu correo', 'Revisa tu conexión e inténtalo otra vez.', 'Intentar de nuevo'); b.onclick = e => { e.preventDefault(); enviar(); }; }
