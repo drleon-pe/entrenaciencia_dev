@@ -400,6 +400,9 @@ if (document.documentElement.classList.contains('demo')) document.querySelectorA
   };
   const anda = () => { if (ve && !id) id = requestAnimationFrame(paso); };
   new IntersectionObserver(v => { ve = v.at(-1).isIntersecting; anda(); }, { rootMargin: '10%' }).observe(sec);
+  // la línea de tiempo se dibuja una vez, cuando la tarjeta ya está a la vista
+  const linea = t.querySelector('.ft'); linea.classList.add('espera');
+  new IntersectionObserver((v, o) => { if (v.at(-1).isIntersecting) { linea.classList.remove('espera'); o.disconnect(); } }, { threshold: .9 }).observe(linea);
   addEventListener('scroll', anda, { passive: true });
   if (matchMedia('(hover:hover)').matches) sec.addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; anda(); });
 })();
@@ -495,7 +498,7 @@ if (OFERTA.garantia) document.querySelector('.garantia').hidden = false;
   });
   // en las secciones de lectura solo aparece al detenerse y si hay lugar: nunca encima de un texto o una caja
   const cosas = [...resto.querySelectorAll('h2,h3,p,ul,dl,button,a,summary,.pasev,.reloj,.fin-tel')], oferta = document.querySelector('.oferta');
-  const libre = () => { const s = f.getBoundingClientRect(); return !cosas.some(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left && r.left < s.right; }); };
+  const libre = () => { const s = f.getBoundingClientRect(); return !cosas.some(e => { const r = e.getBoundingClientRect(), c = e.closest('.fin-t,.fin-tel'); if (c && c.style.opacity !== '' && +c.style.opacity < .05) return false; return r.height && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left && r.left < s.right; }); };
   const ver = quieta => {
     const lee = resto.getBoundingClientRect().top < innerHeight * .5, o = oferta.getBoundingClientRect(), y = innerHeight - 24;
     f.classList.toggle('sobre', barra.classList.contains('ver')); 
@@ -673,4 +676,12 @@ if ('IntersectionObserver' in window) {
   T.forEach((t, i) => { t.addEventListener('click', () => elige(i)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); elige(act + d); T[act].focus(); } }); });
   ver(0);
   new IntersectionObserver(v => { clearInterval(reloj); if (v.at(-1).isIntersecting && !tocado) reloj = setInterval(() => { if (!document.hidden) ver((act + 1) % T.length); }, 6000); }, { threshold: .5 }).observe(document.querySelector('.persona'));
+})();
+/* ---------- cierre: aparece cuando la persona baja hacia él; con la barra de Safari escondida no se asoma bajo la tarjeta ---------- */
+(() => {
+  const fin = document.querySelector('.pie .fin'), P = [fin.querySelector('.fin-t'), fin.querySelector('.fin-tel')], pie = matchMedia('(max-width:960px) and (min-height:501px) and (orientation:portrait)');
+  let id = 0, antes = '';
+  const pinta = () => { id = 0; const u = pie.matches ? Math.max(0, Math.min(1, ((innerHeight - fin.getBoundingClientRect().top) / innerHeight - .2) / .2)) : 1, o = (u * u * (3 - 2 * u)).toFixed(3); if (o !== antes) { antes = o; P.forEach(e => { e.style.opacity = o; e.style.pointerEvents = o < .3 ? 'none' : ''; }); } };
+  const pide = () => { if (!id) id = requestAnimationFrame(pinta); };
+  addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('remedir', pide); pinta();
 })();
