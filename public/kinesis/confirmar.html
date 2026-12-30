@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confirma tu correo | Kinesis</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070B">
+<link rel="icon" type="image/svg+xml" href="/kinesis/img/icono-kinesis.svg">
+<link rel="apple-touch-icon" href="/kinesis/img/icono-kinesis-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/kinesis/fuentes/unbounded-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/kinesis/app.css?v=309">
+<script>
+/* el código del enlace se guarda aparte y se borra de la dirección antes de que cargue la medición */
+window.codigo = location.hash.slice(1); if (codigo) history.replaceState(null, '', location.pathname + location.search);
+</script>
+</head>
+<body class="conf">
+<header class="cab"><a class="marca" href="/kinesis/" aria-label="Kinesis, ir al inicio"><img decoding="async" class="ka" src="/kinesis/img/k-estela.svg" alt="" width="39" height="44"></a></header>
+<main class="conf-c" aria-live="polite">
+  <img src="/kinesis/img/k-estela.svg" alt="" width="66" height="74">
+  <h1>Confirmando tu correo…</h1>
+  <p>Toma solo un momento.</p>
+  <a class="btn" href="/kinesis/" hidden><span>Ver Kinesis</span></a>
+</main>
+<noscript><p class="conf-n">Activa JavaScript en tu navegador para confirmar tu correo.</p></noscript>
+<script src="/kinesis/medicion.js?v=2"></script>
+<script>
+(async () => {
+  const $ = s => document.querySelector('.conf-c ' + s), b = $('.btn');
+  const pon = (t, p, boton, otra) => { $('h1').textContent = t; $('p').textContent = p; b.hidden = false; b.firstElementChild.textContent = boton; if (otra) b.onclick = e => { e.preventDefault(); location.reload(); }; else b.onclick = null; document.title = t + ' | Kinesis'; };
+  const ver = r => {
+    if (r.ok && r.cupo) pon('Tu cupo está reservado', 'El 1 de febrero te escribiremos para que empieces tu mes gratis y entres al grupo de WhatsApp.', 'Ver Kinesis');
+    else if (r.ok) pon('Estás en lista de espera', (r.cerrada ? 'Los cupos de fundador ya cerraron. ' : 'Los 100 cupos ya se llenaron. ') + 'Te escribiremos si se libera uno y cuando salga la app.', 'Ver Kinesis');
+    else if (r.error === 'enlace_invalido') pon('Este enlace no funciona', 'Puede estar incompleto. Ábrelo otra vez desde tu correo o vuelve a inscribirte para recibir uno nuevo.', 'Volver a Kinesis');
+    else { pon('No pudimos confirmar tu correo', 'Revisa tu conexión e inténtalo otra vez.', 'Intentar de nuevo'); b.onclick = e => { e.preventDefault(); enviar(); }; }
+  };
+  const enviar = async () => {
+    b.hidden = true; $('h1').textContent = 'Confirmando tu correo…'; $('p').textContent = 'Toma solo un momento.';
+    // en la computadora de prueba no se envía nada: ?ver=cupo|lleno|cerrada|malo|falla
+    const caso = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('ver');
+    if (caso) return ver({ cupo: { ok: true, cupo: true }, lleno: { ok: true, cupo: false }, cerrada: { ok: true, cupo: false, cerrada: true }, malo: { error: 'enlace_invalido' } }[caso] || {});
+    if (!codigo) return ver({ error: 'enlace_invalido' });
+    try {
+      const r = await (await fetch('/api/kinesis-confirmar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: codigo }) })).json();
+      if (r.ok) window.kinesisEvento?.('lista_confirma', r.cupo ? 'cupo' : 'espera');
+      ver(r);
+    } catch { ver({}); }
+  };
+  enviar();
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { Resend } from 'resend';
 import { render } from '@react-email/render';
 import CalculatorReportEmail from './templates/CalculatorReport.email';
 import ResourceGuideEmail from './templates/ResourceGuide.email';
+import KinesisConfirmar from './templates/KinesisConfirmar.email';
 import { renderCalculatorReportPdf } from './templates/CalculatorReport.pdf';
 import type { ReportProps } from './templates/sections';
 
@@ -128,6 +129,37 @@ export async function sendResourceGuide(args: ResourceGuideArgs): Promise<SendRe
     return { sent: true, id: response.data?.id };
   } catch (err) {
     console.error('[email] resource guide send threw:', err);
+    return { sent: false, reason: err instanceof Error ? err.message : 'unknown' };
+  }
+}
+
+/** Correo con el enlace para confirmar la inscripción a Kinesis. */
+export async function sendKinesisConfirmar(args: { to: string; name: string | null; enlace: string; cerrada: boolean }): Promise<SendResult> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('[email] RESEND_API_KEY not set — Kinesis confirmation not sent');
+    return { sent: false, reason: 'no_api_key' };
+  }
+  // El nombre lo escribe quien se inscribe: solo pasan letras, para que nadie use este correo para mandar enlaces o anuncios.
+  const nombre = (args.name ?? '').split(/\s+/)[0].match(/^[\p{L}'’-]{2,20}$/u)?.[0] ?? '';
+  const correo = <KinesisConfirmar nombre={nombre} enlace={args.enlace} cerrada={args.cerrada} />;
+  try {
+    const [html, text] = await Promise.all([render(correo), render(correo, { plainText: true })]);
+    const { data, error } = await new Resend(apiKey).emails.send({
+      from: process.env.EMAIL_FROM_KINESIS || 'Kinesis <kinesis@entrenaciencia.com>',
+      to: args.to,
+      replyTo: 'contacto@entrenaciencia.com',
+      subject: args.cerrada ? 'Confirma tu correo para la lista de Kinesis' : 'Confirma tu cupo de Kinesis',
+      html,
+      text,
+    });
+    if (error) {
+      console.error('[email] kinesis confirm:', error);
+      return { sent: false, reason: error.message };
+    }
+    return { sent: true, id: data?.id };
+  } catch (err) {
+    console.error('[email] kinesis confirm threw:', err);
     return { sent: false, reason: err instanceof Error ? err.message : 'unknown' };
   }
 }

@@ -63,6 +63,7 @@
 |---|---|---|
 | `/` | App de entrenamiento y nutrición (Kinesis) | Indexable, en el sitemap |
 | `/kinesis` | La misma página | canonical a `/` |
+| `/app` | La misma página, para el bio y los anuncios | canonical a `/` |
 | `/kinesis/legal.html` | Términos y privacidad | noindex |
 | `/neurociencia`, `/calculadora`, `/vsl` y pagos antiguos | Curso y calculadora | Suspendidas: redirección temporal a `/` |
 | `/guiaperderpeso`, `/guiaproteina` | Guías en PDF | Abiertas, no indexan |

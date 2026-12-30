@@ -27,4 +27,17 @@
 Quitar su dirección de `redirects()` en `next.config.ts` y volver a su rewrite. Para la calculadora, además, `CALCULADORA_ACTIVA` en `lib/entrada.ts`, después de cumplir lo que pide su comentario.
 
 ## La fecha de cierre de cupos está en tres lugares
-El script de la franja en `index.html`, `OFERTA.cierra` en `app.js` y `CIERRE_KINESIS` en `app/api/subscribe/route.ts`. También se menciona en `legal.html`.
+El script de la franja en `index.html`, `OFERTA.cierra` en `app.js` y `CIERRE_KINESIS` en `lib/kinesis.ts`. También se menciona en `legal.html`.
+
+## Cómo se asigna un cupo
+**Hoy la confirmación por correo está apagada:** el cupo va por orden de inscripción. Para encenderla:
+- Verificar el dominio en Resend y poner `KINESIS_CONFIRMAR=1` en Vercel.
+- Marcar como confirmados a quienes ya estaban inscritos (`survey.confirmado` = su `created_at`, `survey.cupo`).
+- Decir en la pregunta "¿Qué pasa después de reservar mi cupo?" y en `legal.html` que hay que abrir el enlace del correo.
+
+Con la confirmación encendida:
+1. `/api/subscribe` guarda el registro y envía un enlace firmado con Resend.
+2. `confirmar.html` llama a `/api/kinesis-confirmar`, que anota la fecha y asigna el cupo a las primeras 100 personas que confirman.
+3. Un mismo correo puede pedir el enlace hasta 5 veces, con 2 minutos entre cada una.
+
+Necesita en Vercel `RESEND_API_KEY` y `SUPABASE_SERVICE_ROLE_KEY`, y el dominio verificado en Resend. Si se cambia la clave de servicio, los enlaces ya enviados dejan de funcionar.

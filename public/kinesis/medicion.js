@@ -38,7 +38,7 @@
   document.readyState === 'complete' ? luego() : addEventListener('load', luego);
   const evento = (tipo, detalle = '') => {
     enviar('/api/resource-events', { event_type: tipo, resource_title: RECURSO, resource_kind: detalle || null, anonymous_id: aid(), session_id: sid(), ...origen() }, tipo === 'salida');
-    if (!/^(cta_click|lista_abre|lista_espera|faq_abrir)$/.test(tipo)) return;
+    if (!/^(cta_click|lista_abre|lista_espera|lista_confirma|faq_abrir)$/.test(tipo)) return;
     pixel(() => {
       window.va('event', { name: tipo, data: { detalle: detalle.slice(0, 100), producto: PRODUCTO } });
       window.gtag('event', tipo === 'lista_espera' ? 'generate_lead' : tipo, { detalle, producto: PRODUCTO });

@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       // Kinesis es la página principal (sitio estático en public/kinesis/). La portada anterior está en la rama respaldo-pagina-principal.
       { source: '/', destination: '/kinesis/index.html' },
       { source: '/kinesis', destination: '/kinesis/index.html' },
+      // Dirección para el bio y los anuncios: misma página; Google sigue viendo una sola gracias al canonical a /
+      { source: '/app', destination: '/kinesis/index.html' },
     ];
   },
   // Suspendidas el 30 dic 2026: por ahora solo está Kinesis. Son redirecciones temporales para poder reabrirlas.
