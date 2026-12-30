@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
       { source: '/kinesis', destination: '/kinesis/index.html' },
       // Dirección para el bio y los anuncios: misma página; Google sigue viendo una sola gracias al canonical a /
       { source: '/app', destination: '/kinesis/index.html' },
+      { source: '/app/:red(ig|tt)', destination: '/kinesis/index.html' }, // bio de Instagram y TikTok; el origen lo anota medicion.js
     ];
   },
   // Suspendidas el 30 dic 2026: por ahora solo está Kinesis. Son redirecciones temporales para poder reabrirlas.

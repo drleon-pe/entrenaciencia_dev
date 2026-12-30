@@ -9,8 +9,13 @@
   const sid = () => { try { const ya = Date.now(), ult = +localStorage.getItem('_sla') || 0; let s = localStorage.getItem('_sid'); if (!s || ya - ult > 18e5) localStorage.setItem('_sid', s = uuid()); localStorage.setItem('_sla', ya); return s; } catch { return ''; } };
   const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'], leer = (s, k) => { try { return JSON.parse(s.getItem(k) || '{}') || {}; } catch { return {}; } };
   const origen = () => { let l = {}, f = {}; try { l = leer(sessionStorage, '_utm'); f = leer(localStorage, '_utm_first'); } catch {} const o = {}; KEYS.forEach(k => { o[k] = l[k] || null; o['first_touch_' + k] = f[k] || null; }); return o; };
+  let bio = '';
   { // un "#" en el nombre del anuncio corta el enlace: se vuelve a unir
-    let q = location.search; if (/utm_/.test(location.hash)) q += (q ? '%23' : '?') + location.hash.slice(1);
+    let q = location.search;
+    // enlaces del bio: /kinesis/ig y /kinesis/tt llevan su origen por dentro, y la barra del navegador queda en /app
+    const red = { ig: 'instagram', tt: 'tiktok' }[location.pathname.match(/^\/app\/(ig|tt)\/?$/)?.[1]];
+    if (red) { const c = new URLSearchParams(q); c.set('utm_source', red); c.set('utm_medium', 'bio'); q = '?' + c; const aqui = location.pathname.slice(0, 4); bio = location.origin + aqui + q; history.replaceState(history.state, '', aqui + location.search + location.hash); }
+    if (/utm_/.test(location.hash)) q += (q ? '%23' : '?') + location.hash.slice(1);
     const p = new URLSearchParams(q), u = {}; KEYS.forEach(k => { const v = p.get(k); if (v) u[k] = v.slice(0, 200); });
     if (Object.keys(u).length) try { sessionStorage.setItem('_utm', JSON.stringify(u)); if (!localStorage.getItem('_utm_first')) localStorage.setItem('_utm_first', JSON.stringify(u)); } catch {}
   }
@@ -27,7 +32,7 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     const pon = src => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
     pon('/_vercel/insights/script.js');
-    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', IDS.ga4); pon('https://www.googletagmanager.com/gtag/js?id=' + IDS.ga4);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', IDS.ga4, bio ? { page_location: bio } : {}); pon('https://www.googletagmanager.com/gtag/js?id=' + IDS.ga4);
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', IDS.meta); window.fbq('track', 'PageView'); window.fbq('track', 'ViewContent', { content_name: PRODUCTO });
     !function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie']; ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } }; for (var i = 0; i < ttq.methods.length; i++)ttq.setAndDefer(ttq, ttq.methods[i]); ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++)ttq.setAndDefer(e, ttq.methods[n]); return e }; ttq.load = function (e, n) { var i = 'https://analytics.tiktok.com/i18n/pixel/events.js'; ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = i, ttq._t = ttq._t || {}, ttq._t[e] = +new Date, ttq._o = ttq._o || {}, ttq._o[e] = n || {}; var o = d.createElement('script'); o.type = 'text/javascript', o.async = !0, o.src = i + '?sdkid=' + e + '&lib=' + t; var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(o, a) }; ttq.load(IDS.tiktok); ttq.page() }(window, document, 'ttq');

@@ -19,6 +19,14 @@ Kinesis mide con `medicion.js`. Solo funciona en entrenaciencia.com: ni en local
 | Confirma su correo | `lista_confirma` | `lista_confirma` | no | no |
 | Ve una sección, abre una pregunta, sale | `seccion_ver`, `faq_abrir`, `salida` | solo `faq_abrir` | no | no |
 
+## Enlaces del bio
+| Enlace | Se registra como |
+|---|---|
+| `entrenaciencia.com/app/ig` | utm_source=instagram, utm_medium=bio |
+| `entrenaciencia.com/app/tt` | utm_source=tiktok, utm_medium=bio |
+
+Para sumar otra red: agregarla en `medicion.js` y en los rewrites de `next.config.ts`.
+
 ## Reglas
 1. Nunca enviar a Google, Meta o TikTok el nombre, el correo ni datos de salud (peso, calorías, objetivo, medicación).
 2. "Se inscribe" solo se cuenta cuando el servidor guarda el registro. Los fundadores reales son los que confirman: `survey.confirmado` y `survey.cupo` en la tabla `leads`.
