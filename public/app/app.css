@@ -1408,3 +1408,5 @@ html.al-inicio{scroll-snap-type:none!important} .cab.arriba .a-inicio{pointer-ev
 .cerrada .ficha{display:block;text-align:center} .cerrada .ficha::after{display:none} .cerrada .fi-k{margin:0 auto} .cerrada #reserva .ficha h2{text-align:center}}
 .aviso-l a{font-size:inherit!important;line-height:inherit}
 @media (max-width:350px){.fi-d dd{letter-spacing:-.035em}}
+/* portada en celular: la barra de íconos termina antes de donde empieza el título */
+@media (max-width:700px) and (min-height:501px) and (orientation:portrait){#inicio .tabs{--g:0px}}

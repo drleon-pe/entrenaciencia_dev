@@ -74,7 +74,7 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
   const DESTINO = ['', 'entrenamiento', 'nutricion', 'coach', 'suplementos', 'aprende'], lim = x => Math.min(1, Math.max(0, x)), suave = x => { x = lim(x); return x * x * (3 - 2 * x); }, pon = (e, k, v) => { if (e[k] !== v) { e[k] = v; if (k[0] === '-') e.style.setProperty(k, v); else e.style[k] = v; } };
   // un freno por parte: es el mismo que usa el resto de la página
   for (let i = 0; i < N; i++) { const el = document.createElement('i'); el.className = 'iman'; el.style.top = `calc(var(--tramo)*${i})`; HERO.append(el); }
-  let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0;
+  let act = -1, id = 0, x0 = null, vuela = null, fresco = false, baja = 0, alza = 0;
   const escena = HERO.firstElementChild, intro = HERO.querySelector('.intro p'), kl = document.querySelector('.cab .kl');
   // el logo y el teléfono no se mueven: mide dónde va el texto de cada pestaña y cuándo el logo pasa bajo la barra
   const mide = () => {
@@ -83,6 +83,9 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
     const r = caja.getBoundingClientRect();
     caja.style.setProperty('--ti', (p.getBoundingClientRect().top - r.top).toFixed(1) + 'px'); caja.style.setProperty('--ft', getComputedStyle(p).fontSize);
     baja = parseFloat(getComputedStyle(HERO.firstElementChild).getPropertyValue('--baja')) || 0;
+    // de pie, la barra de íconos termina siempre antes de donde empieza el título: si no entra, sube
+    const alto = e => { let y = 0; while (e && e !== escena) { y += e.offsetTop; e = e.offsetParent; } return y; };
+    alza = innerWidth <= 700 && innerHeight > innerWidth ? Math.min(0, alto(p) - 26 - alto(capsula) - capsula.offsetHeight - baja) : 0;
     pinta();
   };
   // la página se queda donde la dejan; la pantalla pasa completa de una pestaña a otra, nunca a medias
@@ -118,7 +121,7 @@ let PORTADA; // qué pestaña se ve y cómo pasar a otra
       pon(el, 'transform', `translate3d(0,${(-d * 38).toFixed(1)}px,0)`); if (sub) { pon(sub, 'transform', `translate3d(0,${(-d * 26).toFixed(1)}px,0)`); pon(sub, 'opacity', suave(1 - Math.abs(d) * 2.7).toFixed(3)); } // el subtítulo llega un instante después
     });
     pon(capsula, '--k', k6.toFixed(3)); pon(capsula, '--es', (1 + Math.min(.38, Math.abs(vv) * .11)).toFixed(3));
-    const cae = baja ? `translate3d(0,${baja}px,0)` : ''; pon(tel, 'transform', (giro ? 'perspective(1200px) ' : '') + cae + (giro ? ` rotateY(${giro.toFixed(2)}deg)` : '')); pon(capsula, 'transform', cae);
+    const cae = baja ? `translate3d(0,${baja}px,0)` : ''; pon(tel, 'transform', (giro ? 'perspective(1200px) ' : '') + cae + (giro ? ` rotateY(${giro.toFixed(2)}deg)` : '')); pon(capsula, 'transform', baja + alza ? `translate3d(0,${baja + alza}px,0)` : '');
     // de la portada a Entrenamiento: la misma mezcla que entre las demás secciones, sin rodar ni pantalla vacía en medio
     const k = lim((scrollY - finHero()) / escena.offsetHeight), luz = 1 - suave((k - .05) / .55);
     pon(escena, 'opacity', luz.toFixed(3)); pon(escena, 'visibility', luz < .01 ? 'hidden' : 'visible');
