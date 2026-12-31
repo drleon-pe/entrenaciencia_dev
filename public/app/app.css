@@ -970,7 +970,7 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
 @media (max-width:960px) and (min-height:501px){html.preventa{--cab:calc(90px + var(--sa))} :root{--m:calc(76px + var(--sa))}
   .preventa .cab{padding-top:calc(var(--fr) + var(--sa))} .preventa .franja{box-sizing:border-box;height:calc(var(--fr) + var(--sa));padding-top:var(--sa)}}
 /* de miembro fundador hacia abajo: una sola pieza seguida, scroll libre y preguntas que abren hacia abajo */
-.of-2,.fin,.faq,.base{scroll-snap-align:none!important}
+.of-2,.fin,.base{scroll-snap-align:none!important}
 .oferta .of{min-height:0;padding:clamp(34px,6svh,64px) 0 clamp(26px,4svh,44px);border-bottom:0!important} .oferta .of-2{min-height:0;padding:0 0 clamp(34px,6svh,64px)}
 html:not(.est-blanco) .resto .faq{min-height:0;align-content:start;padding-block:clamp(34px,6svh,64px) 34px;border-bottom:0} .faq{overflow-anchor:none}
 footer.pie{display:block;min-height:0} div.pie .fin{min-height:0!important}
@@ -1534,3 +1534,31 @@ html.cerrada body #reserva .ficha ol{display:none}
 
 /* doctores de pie: lo que ocupan las barras del navegador queda libre abajo, así todo entra con ellas a la vista */
 @media (max-width:960px) and (orientation:portrait){.aula{--bn:min(var(--dif,0px),84px);--vv:calc(var(--ve) - var(--bn));border-bottom:var(--bn) solid transparent;background-clip:border-box}}
+
+/* cierre: con un gesto desde fundadores se ven juntas las preguntas, el logo y las redes; lo legal queda debajo */
+@media (min-width:961px){
+  html:not(.est-blanco) .resto .faq{min-height:calc(var(--ve) - 214px);padding-block:clamp(20px,4.4svh,48px) 14px}
+  html .faq summary{padding-block:clamp(8px,1.55svh,17px);font-size:clamp(15px,2.1svh,17px)}
+  html .pie .base{padding-block:14px 18px;gap:12px 40px} .pie .aviso-l{padding-top:14px;font-size:12.5px;line-height:1.5} .pie .firma-l{margin-top:-6px}
+}
+@media (max-width:960px) and (orientation:portrait){
+  html:not(.est-blanco) .resto .faq{padding-block:clamp(16px,3.2svh,40px) 6px}
+  html .resto .faq h2{margin-bottom:clamp(2px,.8svh,10px)}
+  html .faq summary{padding-block:clamp(8px,1.62svh,15px);font-size:clamp(12.4px,3.45vw,17px);line-height:1.35}
+  html .pie .base{gap:clamp(12px,2.2svh,22px);padding-top:clamp(12px,2.4svh,26px)}
+}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(.est-blanco) .resto .faq{padding-top:clamp(20px,3.6svh,40px)}
+  html .pie .base{display:flex;flex-flow:row wrap;justify-content:space-between;align-items:center;gap:clamp(12px,2.2svh,22px) 0}
+  html .pie .base .marca{flex:none;width:auto} html .pie .base .por{font-size:clamp(11.5px,3.3vw,15px)} html .pie .base .botones{flex:none;width:auto;gap:8px;margin:0}
+}
+
+@media (max-width:700px) and (orientation:portrait){html .pie .base .por{font-size:clamp(9.6px,2.95vw,14px)!important} html .pie .base .botones a{width:44px;height:44px} html body .resto .faq h2{font-size:min(5.4vw,24px)!important}}
+@media (max-width:700px) and (max-height:600px) and (orientation:portrait){html .faq summary{padding-block:6.5px} html:not(.est-blanco) .resto .faq{padding-top:18px} html .pie .base{padding-top:10px} html .pie .base .botones a{width:42px;height:42px}}
+
+/* cupos, en letra chica bajo 1 mes gratis */
+#reserva .pr-c{grid-column:1/-1;margin:clamp(7px,1.2svh,12px) 0 0;text-align:center;font-size:clamp(11.5px,3.05vw,13.5px);line-height:1.35;color:#33414E} .cerrada .pr-c{display:none}
+
+/* registro: la X es discreta y no aparece marcada al abrir; con el teclado sí se marca */
+.lista h2:focus{outline:none}
+.lista .li-x{background:none;box-shadow:none;border:0;color:#5A6875} .lista .li-x svg{width:18px;height:18px} @media (hover:hover){.lista .li-x:hover{color:#0A1118}}

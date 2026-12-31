@@ -612,7 +612,7 @@ if ('IntersectionObserver' in window) {
    Con el dedo, la rueda, el trackpad o el teclado frena siempre este paso: el freno del navegador (scroll-snap) se saltaba pantallas en Safari ---------- */
 (() => {
   // con el celular acostado las secciones de abajo no caben en una pantalla: ahí se desliza libre
-  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.aula'), of = document.querySelector('.oferta'), rec = document.getElementById('entrenamiento');
+  const raiz = document.documentElement, baja = matchMedia('(max-width:960px) and (max-height:500px) and (orientation:landscape)'), dia = document.querySelector('.aula'), of = document.querySelector('.faq'), rec = document.getElementById('entrenamiento');
   const cabeza = () => (parseFloat(getComputedStyle(of).scrollMarginTop) || 0) + 2;
   const ver = () => raiz.classList.toggle('imantada', scrollY >= rec.offsetTop - 2 && (destino === null || (!porDedo && destino >= rec.offsetTop - 2)) && (!baja.matches || dia.getBoundingClientRect().top > 60) && of.getBoundingClientRect().top > cabeza());
   let rigor = 54, freno = 14.7, destino = null, meta = null, pos = 0, vel = 0, reloj = 0, porDedo = false, iba = null;
@@ -624,9 +624,10 @@ if ('IntersectionObserver' in window) {
     // el alto que las secciones reservan para las barras del navegador no es contenido: no lleva otra parada
     const barras = Math.min(84, parseFloat(getComputedStyle(raiz).getPropertyValue('--dif')) || 0);
     const total = document.documentElement.scrollHeight, P = [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop)];
-    const B = bloques.filter(b => getComputedStyle(b).scrollSnapAlign !== 'none').map(b => ({ y: b.getBoundingClientRect().top + scrollY, m: parseFloat(getComputedStyle(b).scrollMarginTop) || 0 }));
-    B.forEach(({ y, m }, i) => {
+    const B = bloques.filter(b => getComputedStyle(b).scrollSnapAlign !== 'none').map(b => ({ b, y: b.getBoundingClientRect().top + scrollY, m: parseFloat(getComputedStyle(b).scrollMarginTop) || 0 }));
+    B.forEach(({ b, y, m }, i) => {
       const ve = innerHeight - m, sobra = (B[i + 1]?.y ?? total) - y - ve, a = y - m; P.push(a);
+      if (b.matches('.oferta')) { const f = b.querySelector('.ficha'), falta = f.offsetHeight + (f.getBoundingClientRect().top - b.getBoundingClientRect().top) + 12 - ve; if (falta > 8 && falta < ve) P.push(a + falta); return; } // la caja de fundadores: solo si no entra completa
       if (sobra > 40 + barras) for (let k = 1, n = Math.ceil(sobra / (ve * .8)); k <= n; k++) P.push(a + sobra * k / n);
     });
     return P.map(p => Math.round(Math.min(p, total - innerHeight))).sort((a, b) => a - b);
@@ -662,7 +663,7 @@ if ('IntersectionObserver' in window) {
     if (n > PORTADA.ult) ir(rec.offsetTop); else if (scrollY <= F + 1 && destino === null && !CALMA) PORTADA.ir(n); else ir(n * F / PORTADA.ult);
   };
   // hasta dónde manda el paso con el dedo: miembro fundador; con el celular acostado, Aprende
-  const techo = () => { const e = baja.matches ? dia : of; return Math.round(e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0)); };
+  const techo = () => { const e = baja.matches ? dia : of; return Math.min(document.documentElement.scrollHeight - innerHeight, Math.round(e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0))); };
   let dedo = null;
   addEventListener('touchstart', e => { dedo = e.touches.length > 1 || (visualViewport?.scale || 1) > 1.02 || e.target.closest?.('#menu,#lista') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, mio: null, hecho: false }; }, { passive: true });
   const mueve = e => {
@@ -706,7 +707,7 @@ if ('IntersectionObserver' in window) {
     if (n === undefined) return; hasta = performance.now() + 640; ir(n);
   };
   // de miembro fundador hacia abajo se lee corrido. También lo mueve la página, para que al subir se detenga justo en la caja
-  const borde = () => Math.round(of.getBoundingClientRect().top + scrollY - cabeza() + 2);
+  const borde = () => Math.min(document.documentElement.scrollHeight - innerHeight, Math.round(of.getBoundingClientRect().top + scrollY - cabeza() + 2));
   const libre = d => { const y = destino ?? meta ?? scrollY, o = borde(); return d > 0 ? y >= o - 2 : y > o + 4; };
   let lugarL = 0, relojL = 0, modo = null;
   const correr = t => {
