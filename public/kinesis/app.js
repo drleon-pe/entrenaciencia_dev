@@ -658,7 +658,7 @@ if ('IntersectionObserver' in window) {
   // si la página todavía se acomoda, el gesto cuenta desde donde iba a quedar: ninguno se pierde
   const avanza = d => {
     const F = finHero(), y = (dedo ? iba : null) ?? destino ?? scrollY; iba = null; porDedo = !!dedo;
-    if (y > F + 1) { ir(d > 0 ? puntos().find(p => p > y + 4) ?? rec.offsetTop : puntos().filter(p => p < y - 4 && p >= F - 1).pop() ?? F); return; }
+    if (y > F + 1) { const T = techo(), fondo = document.documentElement.scrollHeight - innerHeight; if (d > 0 && y >= T - 4) { ir(Math.min(fondo, Math.max(y, scrollY) + innerHeight * .6)); return; } /* pasadas las preguntas ya no hay otra pantalla: sigue hacia el pie, nunca regresa */ ir(d > 0 ? Math.min(T, puntos().find(p => p > y + 4) ?? T) : puntos().filter(p => p < y - 4 && p >= F - 1).pop() ?? F); return; }
     const n = Math.max(0, Math.round(y / F * PORTADA.ult) + d);
     if (n > PORTADA.ult) ir(rec.offsetTop); else if (scrollY <= F + 1 && destino === null && !CALMA) PORTADA.ir(n); else ir(n * F / PORTADA.ult);
   };
