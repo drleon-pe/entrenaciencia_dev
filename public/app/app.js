@@ -621,11 +621,13 @@ if ('IntersectionObserver' in window) {
   // lo que mide más que la ventana lleva otra parada al final, para que nada quede sin ver
   const bloques = [...document.querySelectorAll('.aula,.dia,.oferta,.of-2,.faq,.base')];
   const puntos = () => {
+    // el alto que las secciones reservan para las barras del navegador no es contenido: no lleva otra parada
+    const barras = Math.min(84, parseFloat(getComputedStyle(raiz).getPropertyValue('--dif')) || 0);
     const total = document.documentElement.scrollHeight, P = [0, ...[...document.querySelectorAll('.medicos')].map(e => e.offsetTop), ...[...document.querySelectorAll('.iman')].map(e => e.parentElement.offsetTop + e.offsetTop)];
     const B = bloques.filter(b => getComputedStyle(b).scrollSnapAlign !== 'none').map(b => ({ y: b.getBoundingClientRect().top + scrollY, m: parseFloat(getComputedStyle(b).scrollMarginTop) || 0 }));
     B.forEach(({ y, m }, i) => {
       const ve = innerHeight - m, sobra = (B[i + 1]?.y ?? total) - y - ve, a = y - m; P.push(a);
-      if (sobra > 40) for (let k = 1, n = Math.ceil(sobra / (ve * .8)); k <= n; k++) P.push(a + sobra * k / n);
+      if (sobra > 40 + barras) for (let k = 1, n = Math.ceil(sobra / (ve * .8)); k <= n; k++) P.push(a + sobra * k / n);
     });
     return P.map(p => Math.round(Math.min(p, total - innerHeight))).sort((a, b) => a - b);
   };
@@ -640,7 +642,16 @@ if ('IntersectionObserver' in window) {
   };
   // de la portada a la primera pantalla de Entrenamiento, y entre Aprende, Un día y fundadores, el cambio es más grande: va más despacio
   const largo = v0 => { const m = Math.max(scrollY, destino), uno = document.querySelectorAll('#entrenamiento .iman')[1], s = !v0 && (m <= rec.offsetTop + (uno?.offsetTop || 0) + 4 || m >= dia.offsetTop - 140); rigor = s ? 32 : 54; freno = s ? 11.1 : 14.7; };
-  const ir = (y, v0 = 0) => { meta = null; if (CALMA) { scrollTo(0, y); return; } const quieto = destino === null; destino = y; largo(v0); ver(); if (quieto) { pos = scrollY; vel = v0; reloj = performance.now(); requestAnimationFrame(rodar); } };
+  // con «reducir movimiento» nada viaja, pero una pantalla se funde con la otra en vez de cortar
+  const funde = y => {
+    const salta = () => { scrollTo({ top: y, behavior: 'instant' }); if (destino === y) destino = null; ver(); };
+    const de = q => [...document.querySelectorAll('.demo-pista')].findIndex(s => { const r = s.getBoundingClientRect(), a = r.top + scrollY; return q >= a - 4 && q < a + r.height - innerHeight + 4; }), s = de(y);
+    if (Math.abs(y - scrollY) < 2 || (s >= 0 && s === de(scrollY) && y > finHero() + 1)) return salta(); destino = y; // dentro de una sección las pantallas ya se relevan solas
+    document.documentElement.classList.toggle('de-pestana', y <= finHero() + 1 && scrollY <= finHero() + 1);
+    if (document.startViewTransition) { const t = document.startViewTransition(salta); t.ready.catch(() => {}); t.finished.catch(() => {}); return; }
+    salta(); document.querySelector('main').animate({ opacity: [0, 1] }, { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' });
+  };
+  const ir = (y, v0 = 0) => { meta = null; if (CALMA) { funde(y); return; } const quieto = destino === null; destino = y; largo(v0); ver(); if (quieto) { pos = scrollY; vel = v0; reloj = performance.now(); requestAnimationFrame(rodar); } };
   ['touchstart', 'mousedown', 'click'].forEach(e => addEventListener(e, parar, { passive: true, capture: true }));
   // portada: un gesto, una pestaña; después de Aprende sigue Entrenamiento
   // si la página todavía se acomoda, el gesto cuenta desde donde iba a quedar: ninguno se pierde
@@ -648,7 +659,7 @@ if ('IntersectionObserver' in window) {
     const F = finHero(), y = (dedo ? iba : null) ?? destino ?? scrollY; iba = null; porDedo = !!dedo;
     if (y > F + 1) { ir(d > 0 ? puntos().find(p => p > y + 4) ?? rec.offsetTop : puntos().filter(p => p < y - 4 && p >= F - 1).pop() ?? F); return; }
     const n = Math.max(0, Math.round(y / F * PORTADA.ult) + d);
-    if (n > PORTADA.ult) ir(rec.offsetTop); else if (scrollY <= F + 1 && destino === null) PORTADA.ir(n); else ir(n * F / PORTADA.ult);
+    if (n > PORTADA.ult) ir(rec.offsetTop); else if (scrollY <= F + 1 && destino === null && !CALMA) PORTADA.ir(n); else ir(n * F / PORTADA.ult);
   };
   // hasta dónde manda el paso con el dedo: miembro fundador; con el celular acostado, Aprende
   const techo = () => { const e = baja.matches ? dia : of; return Math.round(e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0)); };
@@ -664,7 +675,7 @@ if ('IntersectionObserver' in window) {
       if (!dedo.mio) return;
     }
     if (e.cancelable) e.preventDefault();
-    if (!dedo.hecho && Math.abs(dy) >= 24) { dedo.hecho = true; avanza(d); }
+    if (!dedo.hecho && Math.abs(dy) >= 14) { dedo.hecho = true; avanza(d); }
   };
   // de miembro fundador hacia abajo el scroll es el del navegador
   let puesto = false; const escucha = () => { const z = scrollY <= techo() + 200; if (z !== puesto) { puesto = z; document[z ? 'addEventListener' : 'removeEventListener']('touchmove', mueve, { passive: false }); } };

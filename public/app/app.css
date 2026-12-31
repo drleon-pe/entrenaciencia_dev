@@ -25,7 +25,7 @@ h1,h2,.h1k{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:99px;cursor:pointer;
   font:700 15px/1.2 var(--tit);color:#00131B;text-decoration:none;text-align:center;
   background:linear-gradient(110deg,#5BE4FF,#23D3FF 55%,#12A9D8);box-shadow:0 10px 34px -10px rgba(35,211,255,.6);transition:filter var(--r1) var(--c1),transform var(--r1) var(--c1)}
-.btn:hover{filter:brightness(1.1)} .btn:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.1)}} .btn:active{transform:scale(.97)}
 .btn[aria-disabled]{cursor:not-allowed}
 .btn-s{min-height:44px;padding:0 20px;font-size:13px;box-shadow:none}
 
@@ -1470,11 +1470,11 @@ button.btn{border:0;cursor:pointer;font-family:inherit} .con-lista{overflow:hidd
 .calma :is(.gente img,.reloj .mano,.reloj .mano img,.dia li){transition:none!important}
 .aula-e .av-n u{text-decoration:none}
 @media (min-width:961px){.aula-v{--w:min(calc((100% - 56px)/3),calc((var(--ve) - 262px)*.4612),270px)}}
-@media (max-width:960px) and (max-height:600px) and (orientation:portrait){.aula{padding-top:20px;padding-bottom:calc(var(--hoja) + 40px);gap:8px} .aula h2{font-size:20px} .aula-t>p:not(.solo-lector){font-size:14px;margin-top:5px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--ve) - 268px)*.4612))} .aula-e>p{margin:4px 0 2px}}
+@media (max-width:960px) and (max-height:600px) and (orientation:portrait){.aula{padding-top:20px;padding-bottom:calc(var(--hoja) + 40px);gap:8px} .aula h2{font-size:20px} .aula-t>p:not(.solo-lector){font-size:14px;margin-top:5px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--vv) - 268px)*.4612))} .aula-e>p{margin:4px 0 2px}}
 @media (min-width:961px){.aula{padding-bottom:calc(var(--hoja) + 58px)} .aula-v{--w:min(calc((100% - 56px)/3),calc((var(--ve) - 284px)*.4612),270px)}}
-@media (max-width:960px) and (orientation:portrait){.aula{padding-bottom:calc(var(--hoja) + 46px)} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--ve) - 276px)*.4612),250px)}}
+@media (max-width:960px) and (orientation:portrait){.aula{padding-bottom:calc(var(--hoja) + 46px)} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--vv) - 276px)*.4612),250px)}}
 .aula-v img{background:#0F1A28}
-@media (max-width:960px) and (min-height:601px) and (orientation:portrait){.aula{padding-top:26px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--ve) - 288px)*.4612),250px)}}
+@media (max-width:960px) and (min-height:601px) and (orientation:portrait){.aula{padding-top:26px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--vv) - 288px)*.4612),250px)}}
 /* beneficio de fundador: el descuento se lee en negro y el mes va en una línea para que todo entre en celular */
 #reserva .fi-des strong{color:#0A1118;font-weight:700}
 @media (max-width:700px) and (orientation:portrait){.ficha .pr-m{display:flex;flex-direction:row;align-items:baseline;gap:.24em;white-space:nowrap;font-size:clamp(34px,11vw,48px)!important;line-height:1.1} .ficha .pr-m :is(b,span){display:inline;font-size:1em}}
@@ -1521,3 +1521,16 @@ html body #reserva .ficha ol{--ic:36px;--ai:clamp(4px,1.3svh,14px);display:grid;
 html body #reserva .ficha li:not(:last-child)::before{left:calc(var(--ic)/2 - .5px);top:calc(50% + var(--ic)/2 + 4px);bottom:auto;height:calc(100% - var(--ic) + var(--ai) - 8px)}
 html.cerrada body #reserva .ficha ol{display:none}
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){html body #reserva .ficha ol{--ic:28px;--ai:2px}}
+
+/* reducir movimiento: las pantallas se funden; durante el fundido la página sigue respondiendo */
+::view-transition{pointer-events:none} ::view-transition-group(*){animation-duration:0s}
+.calma .cab{view-transition-name:cabecera} .calma.de-pestana #inicio :is(p.flexi.on>span,.casa.on .intro h1){view-transition-name:rotulo}
+::view-transition-old(*){animation:vt-sale .11s ease both;mix-blend-mode:normal} ::view-transition-new(*){animation:vt-entra .3s cubic-bezier(.32,.72,0,1) .12s both;mix-blend-mode:normal}
+::view-transition-old(cabecera){animation:none;opacity:0} ::view-transition-new(cabecera){animation:none}
+.de-pestana::view-transition-old(root),.de-pestana::view-transition-new(root){animation-duration:.38s;animation-delay:0s;animation-timing-function:ease;mix-blend-mode:plus-lighter}
+@keyframes vt-sale{to{opacity:0}} @keyframes vt-entra{from{opacity:0}}
+/* enlaces del pie: más área para el dedo, sin moverlos */
+.base a:not(.botones a){position:relative} .base a:not(.botones a)::after{content:"";position:absolute;inset:-14px -4px}
+
+/* doctores de pie: lo que ocupan las barras del navegador queda libre abajo, así todo entra con ellas a la vista */
+@media (max-width:960px) and (orientation:portrait){.aula{--bn:min(var(--dif,0px),84px);--vv:calc(var(--ve) - var(--bn));border-bottom:var(--bn) solid transparent;background-clip:border-box}}
