@@ -25,7 +25,7 @@ h1,h2,.h1k{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:99px;cursor:pointer;
   font:700 15px/1.2 var(--tit);color:#00131B;text-decoration:none;text-align:center;
   background:linear-gradient(110deg,#5BE4FF,#23D3FF 55%,#12A9D8);box-shadow:0 10px 34px -10px rgba(35,211,255,.6);transition:filter var(--r1) var(--c1),transform var(--r1) var(--c1)}
-.btn:hover{filter:brightness(1.1)} .btn:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.1)}} .btn:active{transform:scale(.97)}
 .btn[aria-disabled]{cursor:not-allowed}
 .btn-s{min-height:44px;padding:0 20px;font-size:13px;box-shadow:none}
 
@@ -970,7 +970,7 @@ html:not(.est-blanco) .resto .faq{min-height:var(--ve);padding-block:44px 24px;a
 @media (max-width:960px) and (min-height:501px){html.preventa{--cab:calc(90px + var(--sa))} :root{--m:calc(76px + var(--sa))}
   .preventa .cab{padding-top:calc(var(--fr) + var(--sa))} .preventa .franja{box-sizing:border-box;height:calc(var(--fr) + var(--sa));padding-top:var(--sa)}}
 /* de miembro fundador hacia abajo: una sola pieza seguida, scroll libre y preguntas que abren hacia abajo */
-.of-2,.fin,.faq,.base{scroll-snap-align:none!important}
+.of-2,.fin,.base{scroll-snap-align:none!important}
 .oferta .of{min-height:0;padding:clamp(34px,6svh,64px) 0 clamp(26px,4svh,44px);border-bottom:0!important} .oferta .of-2{min-height:0;padding:0 0 clamp(34px,6svh,64px)}
 html:not(.est-blanco) .resto .faq{min-height:0;align-content:start;padding-block:clamp(34px,6svh,64px) 34px;border-bottom:0} .faq{overflow-anchor:none}
 footer.pie{display:block;min-height:0} div.pie .fin{min-height:0!important}
@@ -1470,11 +1470,11 @@ button.btn{border:0;cursor:pointer;font-family:inherit} .con-lista{overflow:hidd
 .calma :is(.gente img,.reloj .mano,.reloj .mano img,.dia li){transition:none!important}
 .aula-e .av-n u{text-decoration:none}
 @media (min-width:961px){.aula-v{--w:min(calc((100% - 56px)/3),calc((var(--ve) - 262px)*.4612),270px)}}
-@media (max-width:960px) and (max-height:600px) and (orientation:portrait){.aula{padding-top:20px;padding-bottom:calc(var(--hoja) + 40px);gap:8px} .aula h2{font-size:20px} .aula-t>p:not(.solo-lector){font-size:14px;margin-top:5px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--ve) - 268px)*.4612))} .aula-e>p{margin:4px 0 2px}}
+@media (max-width:960px) and (max-height:600px) and (orientation:portrait){.aula{padding-top:20px;padding-bottom:calc(var(--hoja) + 40px);gap:8px} .aula h2{font-size:20px} .aula-t>p:not(.solo-lector){font-size:14px;margin-top:5px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--vv) - 268px)*.4612))} .aula-e>p{margin:4px 0 2px}}
 @media (min-width:961px){.aula{padding-bottom:calc(var(--hoja) + 58px)} .aula-v{--w:min(calc((100% - 56px)/3),calc((var(--ve) - 284px)*.4612),270px)}}
-@media (max-width:960px) and (orientation:portrait){.aula{padding-bottom:calc(var(--hoja) + 46px)} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--ve) - 276px)*.4612),250px)}}
+@media (max-width:960px) and (orientation:portrait){.aula{padding-bottom:calc(var(--hoja) + 46px)} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--vv) - 276px)*.4612),250px)}}
 .aula-v img{background:#0F1A28}
-@media (max-width:960px) and (min-height:601px) and (orientation:portrait){.aula{padding-top:26px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--ve) - 288px)*.4612),250px)}}
+@media (max-width:960px) and (min-height:601px) and (orientation:portrait){.aula{padding-top:26px} .aula-v{--w:min(calc((100% - 20px)/3),calc((var(--vv) - 288px)*.4612),250px)}}
 /* beneficio de fundador: el descuento se lee en negro y el mes va en una línea para que todo entre en celular */
 #reserva .fi-des strong{color:#0A1118;font-weight:700}
 @media (max-width:700px) and (orientation:portrait){.ficha .pr-m{display:flex;flex-direction:row;align-items:baseline;gap:.24em;white-space:nowrap;font-size:clamp(34px,11vw,48px)!important;line-height:1.1} .ficha .pr-m :is(b,span){display:inline;font-size:1em}}
@@ -1512,3 +1512,61 @@ html body .cab .btn{padding-top:1.5px} @media (min-width:961px){html body .cab .
 .lista.escribe .li-c{margin-top:8px} .lista.escribe .li-c span{margin-bottom:4px;font-size:12px} .lista.escribe .li-c input{height:42px} .lista.escribe .li-ok{margin-top:10px;font-size:11.5px;line-height:1.4} .lista.escribe .li-e{margin-top:8px;font-size:12px} .lista.escribe .btn{min-height:44px;margin-top:10px;font-size:15px}
 .lista.escribe{padding-block:12px} .lista.escribe .li-c{margin-top:6px} .lista.escribe .li-e{margin-top:6px;line-height:1.3} .lista.escribe .btn{margin-top:8px}
 .li-fin h2{white-space:pre-line;font-size:clamp(15.5px,5.1vw,23px);line-height:1.18}
+/* portada → Entrenamiento: el fondo es una capa aparte, para que se vaya antes que el teléfono */
+.demo .pista-hero #inicio{background:none} .pista-hero #inicio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--fo,1);background:radial-gradient(60% 60% at 50% 0,rgba(35,211,255,.22),transparent),var(--noche)} .pista-hero #inicio::before,#inicio .abanico::after{opacity:var(--fo,1)}
+@media (max-width:960px){.pista-hero #inicio::after{background:radial-gradient(130% 40% at 50% 0,rgba(35,211,255,.12),transparent),var(--noche)}}
+#inicio .hs>.hs-f{visibility:hidden;z-index:2}
+/* fundadores: los cuatro pasos miden lo mismo; la línea va de ícono a ícono */
+html body #reserva .ficha ol{--ic:36px;--ai:clamp(4px,1.3svh,14px);display:grid;grid-auto-rows:1fr;row-gap:var(--ai)} html body #reserva .ficha li{align-items:center;padding-bottom:0!important}
+html body #reserva .ficha li:not(:last-child)::before{left:calc(var(--ic)/2 - .5px);top:calc(50% + var(--ic)/2 + 4px);bottom:auto;height:calc(100% - var(--ic) + var(--ai) - 8px)}
+html.cerrada body #reserva .ficha ol{display:none}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){html body #reserva .ficha ol{--ic:28px;--ai:2px}}
+
+/* reducir movimiento: las pantallas se funden; durante el fundido la página sigue respondiendo */
+::view-transition{pointer-events:none} ::view-transition-group(*){animation-duration:0s}
+.calma .cab{view-transition-name:cabecera} .calma.de-pestana #inicio :is(p.flexi.on>span,.casa.on .intro h1){view-transition-name:rotulo}
+::view-transition-old(*){animation:vt-sale .11s ease both;mix-blend-mode:normal} ::view-transition-new(*){animation:vt-entra .3s cubic-bezier(.32,.72,0,1) .12s both;mix-blend-mode:normal}
+::view-transition-old(cabecera){animation:none;opacity:0} ::view-transition-new(cabecera){animation:none}
+.de-pestana::view-transition-old(root),.de-pestana::view-transition-new(root){animation-duration:.38s;animation-delay:0s;animation-timing-function:ease;mix-blend-mode:plus-lighter}
+@keyframes vt-sale{to{opacity:0}} @keyframes vt-entra{from{opacity:0}}
+/* enlaces del pie: más área para el dedo, sin moverlos */
+.base a:not(.botones a){position:relative} .base a:not(.botones a)::after{content:"";position:absolute;inset:-14px -4px}
+
+/* doctores de pie: lo que ocupan las barras del navegador queda libre abajo, así todo entra con ellas a la vista */
+@media (max-width:960px) and (orientation:portrait){.aula{--bn:min(var(--dif,0px),84px);--vv:calc(var(--ve) - var(--bn));border-bottom:var(--bn) solid transparent;background-clip:border-box}}
+
+/* cierre: con un gesto desde fundadores se ven juntas las preguntas, el logo y las redes; lo legal queda debajo */
+@media (min-width:961px){
+  html:not(.est-blanco) .resto .faq{min-height:calc(var(--ve) - 214px);padding-block:clamp(20px,4.4svh,48px) 14px}
+  html .faq summary{padding-block:clamp(8px,1.55svh,17px);font-size:clamp(15px,2.1svh,17px)}
+  html .pie .base{padding-block:14px 18px;gap:12px 40px} .pie .aviso-l{padding-top:14px;font-size:12.5px;line-height:1.5} .pie .firma-l{margin-top:-6px}
+}
+@media (max-width:960px) and (orientation:portrait){
+  html:not(.est-blanco) .resto .faq{padding-block:clamp(16px,3.2svh,40px) 6px}
+  html .resto .faq h2{margin-bottom:clamp(2px,.8svh,10px)}
+  html .faq summary{padding-block:clamp(8px,1.62svh,15px);font-size:clamp(12.4px,3.45vw,17px);line-height:1.35}
+  html .pie .base{gap:clamp(12px,2.2svh,22px);padding-top:clamp(12px,2.4svh,26px)}
+}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(.est-blanco) .resto .faq{padding-top:clamp(20px,3.6svh,40px)}
+  html .pie .base{display:flex;flex-flow:row wrap;justify-content:space-between;align-items:center;gap:clamp(12px,2.2svh,22px) 0}
+  html .pie .base .marca{flex:none;width:auto} html .pie .base .por{font-size:clamp(11.5px,3.3vw,15px)} html .pie .base .botones{flex:none;width:auto;gap:8px;margin:0}
+}
+
+@media (max-width:700px) and (orientation:portrait){html .pie .base .por{font-size:clamp(9.6px,2.95vw,14px)!important} html .pie .base .botones a{width:44px;height:44px} html body .resto .faq h2{font-size:min(5.4vw,24px)!important}}
+@media (max-width:700px) and (max-height:600px) and (orientation:portrait){html .faq summary{padding-block:6.5px} html:not(.est-blanco) .resto .faq{padding-top:18px} html .pie .base{padding-top:10px} html .pie .base .botones a{width:42px;height:42px}}
+
+/* cupos bajo 1 mes gratis: lo pequeño arriba, el número entre dos líneas finas que se desvanecen */
+#reserva .pr-c{margin:clamp(9px,1.6svh,16px) 0 0;text-align:center;color:#3F4C58} #reserva .pr-c span{display:block;font-size:clamp(11px,2.9vw,12.5px);line-height:1.3}
+#reserva .pr-c b{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px;font:700 clamp(13.5px,3.75vw,16px)/1.3 var(--tit);letter-spacing:-.035em;white-space:nowrap;color:#0A1118}
+#reserva .pr-c b::before,#reserva .pr-c b::after{content:"";flex:0 1 44px;height:1px;background:linear-gradient(90deg,transparent,rgba(10,17,24,.5))} #reserva .pr-c b::after{transform:scaleX(-1)}
+@media (min-width:961px){#reserva .pr-c{align-self:stretch}}
+@media (max-width:700px) and (max-height:700px) and (orientation:portrait){#reserva .pr-c{margin-top:7px} #reserva .pr-c span{font-size:11px;line-height:1.2} #reserva .pr-c b{margin-top:0;line-height:1.2} html:not(.cerrada) body .ficha ol{margin-top:10px}}
+.cerrada .pr-c{display:none}
+
+/* registro: la X es discreta y no aparece marcada al abrir; con el teclado sí se marca */
+.lista h2:focus{outline:none}
+.lista .li-x{background:none;box-shadow:none;border:0;color:#5A6875} .lista .li-x svg{width:18px;height:18px} @media (hover:hover){.lista .li-x:hover{color:#0A1118}}
+/* con los cupos arriba, la caja se compacta un poco para entrar completa en una pantalla */
+@media (max-width:700px) and (min-height:601px) and (max-height:700px) and (orientation:portrait){html:not(.cerrada) body .ficha{padding-block:14px 8px} html:not(.cerrada) body .ficha li{padding-bottom:4px} html:not(.cerrada) body .ficha li:last-child{padding-bottom:0} html:not(.cerrada) body #reserva .ficha .btn{min-height:44px;margin-top:9px!important}}
+@media (max-width:700px) and (min-height:701px) and (orientation:portrait){html:not(.cerrada) body .ficha{padding-block:clamp(16px,2.6svh,30px) clamp(10px,1.7svh,22px)} html:not(.cerrada) body .ficha .pr-m{margin-top:clamp(6px,1.5svh,22px)!important} html:not(.cerrada) body .ficha ol{margin-top:clamp(12px,2svh,26px)} html:not(.cerrada) body #reserva .ficha .btn{margin-top:clamp(10px,1.7svh,20px)!important}}
