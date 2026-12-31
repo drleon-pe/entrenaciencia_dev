@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       // Kinesis es la página principal (sitio estático en public/kinesis/). La portada anterior está en la rama respaldo-pagina-principal.
       { source: '/', destination: '/kinesis/index.html' },
       { source: '/kinesis', destination: '/kinesis/index.html' },
+      { source: '/dr-gonzalo-leon', destination: '/kinesis/dr-gonzalo-leon.html' }, // perfil indexable
       // Dirección para el bio y los anuncios: misma página; Google sigue viendo una sola gracias al canonical a /
       { source: '/app', destination: '/kinesis/index.html' },
       { source: '/app/:red(ig|tt)', destination: '/kinesis/index.html' }, // bio de Instagram y TikTok; el origen lo anota medicion.js

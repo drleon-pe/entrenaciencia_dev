@@ -38,7 +38,7 @@
 
 ## Datos estructurados
 - Solo datos visibles y verdaderos. Nada de calificaciones, reseñas, precios o cifras sin fuente.
-- `/`: Organization + WebSite (ya puestos). Guías: Article + BreadcrumbList. Perfiles: ProfilePage.
+- `/`: Organization + WebSite + Person del Dr. León (ya puestos). Guías: Article + BreadcrumbList. Perfiles: ProfilePage.
 - No usar FAQPage ni SearchAction para ganar espacio: Google ya no los muestra.
 - Revisar la galería de Google antes de sumar un tipo.
 
@@ -64,6 +64,7 @@
 | `/` | App de entrenamiento y nutrición (Kinesis) | Indexable, en el sitemap |
 | `/kinesis` | La misma página | canonical a `/` |
 | `/app` | La misma página, para el bio y los anuncios | canonical a `/` |
+| `/dr-gonzalo-leon` | Quién es el Dr. Gonzalo León (ProfilePage + Person) | Indexable, en el sitemap. Archivo: `app/dr-gonzalo-leon.html` |
 | `/kinesis/legal.html` | Términos y privacidad | noindex |
 | `/neurociencia`, `/calculadora`, `/vsl` y pagos antiguos | Curso y calculadora | Suspendidas: redirección temporal a `/` |
 | `/guiaperderpeso`, `/guiaproteina` | Guías en PDF | Abiertas, no indexan |
