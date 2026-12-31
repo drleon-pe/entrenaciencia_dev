@@ -665,18 +665,19 @@ if ('IntersectionObserver' in window) {
   // hasta dónde manda el paso con el dedo: miembro fundador; con el celular acostado, Aprende
   const techo = () => { const e = baja.matches ? dia : of; return Math.min(document.documentElement.scrollHeight - innerHeight, Math.round(e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0))); };
   let dedo = null;
-  addEventListener('touchstart', e => { dedo = e.touches.length > 1 || (visualViewport?.scale || 1) > 1.02 || e.target.closest?.('#menu,#lista') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, mio: null, hecho: false }; }, { passive: true });
+  addEventListener('touchstart', e => { dedo = e.touches.length > 1 || (visualViewport?.scale || 1) > 1.02 || e.target.closest?.('#menu,#lista') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, mio: null, hecho: false, de: scrollY }; }, { passive: true });
   const mueve = e => {
     if (!dedo || dedo.mio === false) return; if (e.touches.length > 1) { dedo = null; return; }
     const dy = dedo.y - e.touches[0].clientY, dx = dedo.x - e.touches[0].clientX, d = dy > 0 ? 1 : -1, y = scrollY;
     if (dedo.mio === null) {
       if (!dy && !dx) return;
-      if (Math.abs(dx) > Math.abs(dy) * 1.3) dedo.hecho = true; // de lado: lo atiende el teléfono
-      dedo.mio = dedo.hecho ? y <= finHero() + 1 : y <= finHero() + 1 ? !(d < 0 && y <= 1) : d < 0 ? y <= techo() + 4 : y < techo() - 4;
+      // el pulgar casi nunca sale derecho: aunque empiece de lado, el gesto es de la página. Si se suelta, el navegador la desliza libre y se corre
+      dedo.mio = Math.abs(dx) > Math.abs(dy) * 1.3 ? y <= techo() + 4 : y <= finHero() + 1 ? !(d < 0 && y <= 1) : d < 0 ? y <= techo() + 4 : y < techo() - 4;
       if (!dedo.mio) return;
     }
     if (e.cancelable) e.preventDefault();
-    if (!dedo.hecho && Math.abs(dy) >= 14) { dedo.hecho = true; avanza(d); }
+    if (!dedo.hecho && y <= finHero() + 1 && Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.3) dedo.hecho = true; // de lado en la portada: lo atiende el teléfono
+    if (!dedo.hecho && Math.abs(dy) >= 14 && Math.abs(dy) > Math.abs(dx) * .7) { dedo.hecho = true; avanza(d); }
   };
   // de miembro fundador hacia abajo el scroll es el del navegador
   let puesto = false; const escucha = () => { const z = scrollY <= techo() + 200; if (z !== puesto) { puesto = z; document[z ? 'addEventListener' : 'removeEventListener']('touchmove', mueve, { passive: false }); } };
@@ -689,8 +690,8 @@ if ('IntersectionObserver' in window) {
   // al subir desde las preguntas la página frena antes de llegar a la caja: toma la velocidad que trae y se detiene sin pasarse ni retroceder
   let antes = scrollY, cuando = performance.now(), rapidez = 0, para; const tactil = matchMedia('(any-pointer:coarse)');
   ['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => {
-    const h = dedo?.hecho, afuera = dedo?.mio === false; dedo = null; const y = scrollY, T = techo();
-    if (afuera && destino === null && y < T - 1 && y > finHero() + 1) { porDedo = true; iba = null; ir(y < T - 40 ? puntos().filter(p => p < T - 4).pop() : T, Math.min(0, rapidez)); return; }
+    const h = dedo?.hecho, afuera = dedo?.mio === false, de = dedo?.de; dedo = null; const y = scrollY, T = techo();
+    if (afuera && destino === null && y < T - 1 && y > finHero() + 1) { porDedo = true; iba = null; ir(y < T - 40 && de < T + 60 ? puntos().filter(p => p < T - 4 && p <= y + 4).pop() ?? T : T, Math.min(0, rapidez)); return; }
     if (!h) encuadra();
   }, { passive: true }));
   addEventListener('scroll', () => {

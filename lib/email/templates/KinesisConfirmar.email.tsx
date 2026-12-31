@@ -51,7 +51,7 @@ u + .body .fijo-b{background:#000;mix-blend-mode:difference}
             </Link>
             {!cerrada && (
               <>
-                <Img src={`${RAIZ}/correo-ventajas.jpg`} width="536" alt="1 mes gratis (los demás tendrán 2 semanas) y 50% de descuento en tus primeros 6 meses"
+                <Img src={`${RAIZ}/correo-ventajas-2.jpg`} width="536" alt="1 mes gratis y 50% de descuento en tu primer año"
                   style={{ display: 'block', width: '100%', height: 'auto', margin: '44px auto 0', color: '#FFFFFF', fontSize: 17, lineHeight: '26px', textAlign: 'center' }} />
                 <Fijo><Text className="claro" style={{ color: CLARO, fontSize: 15, lineHeight: '24px', textAlign: 'center', maxWidth: 420, margin: '28px auto 0' }}>
                   <strong className="blanco" style={{ color: '#FFFFFF' }}>El 1 de febrero</strong> te enviamos el enlace para descargar la app, con tu descuento, y el del grupo privado de{'\u00a0'}WhatsApp.
