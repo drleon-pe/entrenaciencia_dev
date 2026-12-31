@@ -627,7 +627,7 @@ if ('IntersectionObserver' in window) {
     const B = bloques.filter(b => getComputedStyle(b).scrollSnapAlign !== 'none').map(b => ({ b, y: b.getBoundingClientRect().top + scrollY, m: parseFloat(getComputedStyle(b).scrollMarginTop) || 0 }));
     B.forEach(({ b, y, m }, i) => {
       const ve = innerHeight - m, sobra = (B[i + 1]?.y ?? total) - y - ve, a = y - m; P.push(a);
-      if (b.matches('.oferta')) { const f = b.querySelector('.ficha'), falta = f.offsetHeight + (f.getBoundingClientRect().top - b.getBoundingClientRect().top) + 12 - ve; if (falta > 8 && falta < ve) P.push(a + falta); return; } // la caja de fundadores: solo si no entra completa
+      if (b.matches('.oferta')) { const f = b.querySelector('.ficha'), falta = (() => { let t = f.offsetHeight + 8 - ve; for (let e = f; e && e !== b; e = e.offsetParent) t += e.offsetTop; return t; })(); if (falta > 8 && falta < ve) P.push(a + falta); return; } // la caja de fundadores: solo si no entra completa
       if (sobra > 40 + barras) for (let k = 1, n = Math.ceil(sobra / (ve * .8)); k <= n; k++) P.push(a + sobra * k / n);
     });
     return P.map(p => Math.round(Math.min(p, total - innerHeight))).sort((a, b) => a - b);
