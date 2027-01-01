@@ -845,3 +845,31 @@ if ('IntersectionObserver' in window) {
 
 // al abrir el menú se adelantan las pantallas, por si se salta a una sección lejana
 document.getElementById('abre-menu')?.addEventListener('pointerdown', () => document.querySelectorAll('.demo-pista .pant>img[data-src]').forEach(cargar), { once: true });
+
+/* ---------- «Analizando»: la foto y sus cuatro círculos se pintan juntos en un solo lienzo.
+   Como piezas aparte, el iPhone las movía por su cuenta y quedaban flotando ---------- */
+(() => {
+  const dos = document.querySelector('.dos'), ana = dos?.querySelector('.ana'), foto = ana?.querySelector('img'), lienzo = ana?.querySelector('canvas'), x = lienzo?.getContext('2d'); if (!x) return;
+  const chico = matchMedia('(max-width:960px)'), sitio = () => chico.matches ? [357, [215.5, 258.5, 301.5, 344.5]] : [342.5, [592, 641, 694, 747]];
+  const entre = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), suave = t => t * t * (3 - 2 * t); let cuadro = 0, visto = -1, de = '';
+  const pinta = p => { // p: por dónde va el ciclo, de 0 a 100
+    if (!foto.complete || !foto.naturalWidth) return; const [cx, filas] = sitio(), T = Math.PI * 2;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(foto, 0, 0, 786, 1704); x.scale(2, 2); x.lineCap = x.lineJoin = 'round';
+    filas.forEach((y, i) => {
+      const a = 45 + i * 9.5, b = a + 8, cierra = suave(entre(p, a, b)), lleno = entre(p, b, b + 1.5), trazo = entre(p, b + .5, b + 3);
+      x.save(); x.translate(cx, y); x.globalAlpha = .62 * (1 - entre(p, a, a + 1.5)); x.fillStyle = '#05070b'; x.fillRect(-338, -19, 318, 38); x.globalAlpha = 1;
+      x.lineWidth = 2.4; x.strokeStyle = 'rgba(35,211,255,.22)'; x.beginPath(); x.arc(0, 0, 10, 0, T); x.stroke();
+      const g = entre(p, 40, b) * T * (i + 1) - T / 4; x.strokeStyle = '#23d3ff'; x.beginPath(); x.arc(0, 0, 10, g, g + T * (.25 + .75 * cierra)); x.stroke();
+      if (lleno) { x.globalAlpha = lleno; x.fillStyle = '#23d3ff'; x.beginPath(); x.arc(0, 0, 11.2, 0, T); x.fill(); x.globalAlpha = 1; }
+      if (trazo) { x.lineWidth = 2.6; x.strokeStyle = '#000'; x.setLineDash([11 * trazo, 40]); x.beginPath(); x.moveTo(-4.6, .4); x.lineTo(-1.6, 3.4); x.lineTo(4.8, -3); x.stroke(); }
+      x.restore();
+    });
+  };
+  const sigue = () => {
+    const m = ana.getAnimations?.()[0], t = m?.currentTime, p = t == null ? 100 : Math.max(0, t - 250) % 6400 / 64, q = p < 38 ? 38 : Math.min(p, 90);
+    if (q !== visto || de !== foto.currentSrc) { pinta(q); if (foto.complete && foto.naturalWidth) { visto = q; de = foto.currentSrc; } }
+    cuadro = dos.classList.contains('toca') ? requestAnimationFrame(sigue) : 0;
+  };
+  new MutationObserver(() => { if (!cuadro && dos.classList.contains('toca')) sigue(); }).observe(dos, { attributes: true, attributeFilter: ['class'] });
+  foto.addEventListener('load', () => { visto = -1; if (!cuadro) sigue(); }); sigue();
+})();
