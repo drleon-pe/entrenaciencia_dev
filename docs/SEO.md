@@ -74,3 +74,10 @@ Ideas para crecer, una intención por página: `/guias/perder-grasa`, `/guias/pr
 ## Fechas que vencen
 - **16 ene 2027:** cierran los cupos. Cambiar la description y og:description de `/`, que hablan de reservar cupo.
 - **1 feb 2027:** sale la app. Cambiar textos de lanzamiento y evaluar los datos estructurados de la app con precio y calificaciones reales.
+
+## Buscadores con IA (AEO, GEO, AIO)
+- `app/llms.txt` se publica en `/llms.txt`. Es un resumen; ningún buscador garantiza que lo lea. Si cambia una fecha, la oferta o una función, se cambia también ahí.
+- `FAQPage` lo arma `scripts/preparar-kinesis.py` con las preguntas visibles. No se escribe a mano.
+- `MobileApplication` describe la app. Sin calificaciones ni precio hasta que existan de verdad.
+- Cada pregunta nueva se responde en la primera frase, con las palabras que usa la gente.
+- El 16 de enero y el 1 de febrero de 2027 hay que actualizar la página, `llms.txt` y `MobileApplication`.

@@ -1554,3 +1554,5 @@ html.cerrada body #reserva .ficha ol{display:none}
 /* con los cupos arriba, la caja se compacta un poco para entrar completa en una pantalla */
 @media (max-width:700px) and (min-height:601px) and (max-height:700px) and (orientation:portrait){html:not(.cerrada) body .ficha{padding-block:14px 8px} html:not(.cerrada) body .ficha li{padding-bottom:4px} html:not(.cerrada) body .ficha li:last-child{padding-bottom:0} html:not(.cerrada) body #reserva .ficha .btn{min-height:44px;margin-top:9px!important}}
 @media (max-width:700px) and (min-height:701px) and (orientation:portrait){html:not(.cerrada) body .ficha{padding-block:clamp(16px,2.6svh,30px) clamp(10px,1.7svh,22px)} html:not(.cerrada) body .ficha .pr-m{margin-top:clamp(6px,1.5svh,22px)!important} html:not(.cerrada) body .ficha ol{margin-top:clamp(12px,2svh,26px)} html:not(.cerrada) body #reserva .ficha .btn{margin-top:clamp(10px,1.7svh,20px)!important}}
+/* nueve preguntas: en computadora, filas un poco más bajas para que entren con el pie */
+@media (min-width:961px){html .resto .faq summary{padding-block:clamp(6px,1.02svh,14px)}}

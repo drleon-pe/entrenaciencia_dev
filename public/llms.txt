@@ -1,0 +1,24 @@
+# Kinesis, de Entrena con Ciencia
+
+> Kinesis es una app de entrenamiento y nutrición basados en ciencia, creada por Entrena con Ciencia junto al Dr. Gonzalo León, su director médico. Está en desarrollo y sale el 1 de febrero de 2027 para iPhone y Android.
+
+## Qué hace
+- Entrenamiento: arma un programa según tu equipo disponible, tu experiencia, tus músculos prioritarios y tu tiempo. Te dice cuánto peso cargar en cada serie.
+- Nutrición: calcula cuántas calorías y qué macros comer para llegar a tu objetivo. Registras tu comida con la voz y una foto.
+- Coach: acorta la sesión si tienes poco tiempo, adapta el entrenamiento si viajas y te recomienda qué pedir en un restaurante.
+- Suplementos: te avisa cuándo tomarlos.
+- Aprende: el equipo te explica la teoría detrás de tu plan.
+
+## Estado y acceso
+- Todavía no se puede descargar.
+- Hay 100 cupos de fundador. Incluyen un mes gratis y 50% de descuento en el primer año. La reserva no pide tarjeta y cierra el 15 de enero de 2027.
+- Kinesis no diagnostica ni trata enfermedades y no reemplaza a un profesional de salud.
+
+## Páginas
+- [Kinesis](https://www.entrenaciencia.com/): la app, el grupo de fundadores y las preguntas frecuentes.
+- [Dr. Gonzalo León](https://www.entrenaciencia.com/dr-gonzalo-leon): médico cirujano por la UPC, cofundador y director médico de Entrena con Ciencia.
+
+## Contacto
+- contacto@entrenaciencia.com
+- Instagram: https://www.instagram.com/entrena.con.ciencia/
+- TikTok: https://www.tiktok.com/@entrenaciencia
